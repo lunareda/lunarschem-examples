@@ -1,0 +1,69 @@
+# FerroSchem examples
+
+Five complete analog and mixed-signal circuits designed in [FerroSchem](https://ferroeda.org) on
+the open-source SkyWater SKY130 process, simulated with ngspice. Each one starts from device
+characterization, builds its sub-blocks, puts the full circuit together, and checks it against a
+written specification at seven process, supply and temperature corners.
+
+| Example | What it is | Headline results (typical, all corners pass) |
+| :--- | :--- | :--- |
+| [two-stage-opamp](two-stage-opamp/) | Two-stage Miller op-amp, 1.8 V, 2 pF load, with a 5-transistor OTA as its first step | 77 dB gain, 38 MHz unity-gain frequency, 74° phase margin, 130 µA |
+| [bandgap-reference](bandgap-reference/) | Bandgap voltage reference with its own error amplifier and start-up circuit | 1.180 V, 8 ppm/°C from −40 to 125 °C, 26 µA |
+| [buck-converter](buck-converter/) | Synchronous step-down converter, 5 V to 1.8 V at 1 A, 1 MHz, transistor-level controller | 96 % efficiency at 0.5 A, 3 mV ripple, 61° loop phase margin |
+| [ldo-regulator](ldo-regulator/) | Low-dropout regulator, 2.2-3.6 V in, 1.8 V out, 0 to 50 mA | 95 mV dropout at 50 mA, 9 mV dip on a 1-50 mA step, 40 µA quiescent |
+| [ring-oscillator-divider](ring-oscillator-divider/) | Ring oscillator clocking a divide-by-two flip-flop, from SKY130 standard cells | 0.81 GHz clock, divides by exactly two at every corner |
+
+![The two-stage op-amp open in FerroSchem: the circuit, and its step response in the waveform viewer](two-stage-opamp/results/ferroschem-window.png)
+
+## What you need
+
+- FerroSchem (desktop app, web app or `ferroschem-cli`), from [ferroeda.org](https://ferroeda.org).
+- ngspice. The FerroSchem desktop installers include it.
+- The SKY130 PDK (`sky130A`), with `$PDK_ROOT` pointing at the folder that holds it. The examples
+  were checked with open_pdks snapshot `354ca965b3ea7bc881dc849e27f00d1e1d7a2376`, which the
+  `ciel` PDK manager installs with
+  `ciel enable --pdk-family sky130 354ca965b3ea7bc881dc849e27f00d1e1d7a2376`. The ring oscillator
+  also needs the `sky130_fd_sc_hd` standard-cell library, which that command includes.
+
+## Open an example
+
+1. Open an example's folder in FerroSchem as a workspace (Open Workspace... on the Start page,
+   or `ferroschem-desktop <folder>`).
+2. Open a testbench in its `tb/` folder and press Run. The waveforms open below the schematic.
+3. Right-click the circuit instance (`X1`) and choose Descend into Subcircuit to see the circuit
+   and probe its nets.
+
+Each example's README explains the design step by step, with the numbers from its
+characterization runs, and links its verification results.
+
+## Check every specification
+
+```sh
+python3 scripts/verify.py                    # every example at every corner
+python3 scripts/verify.py ldo-regulator      # one example
+python3 scripts/verify.py --corners tt       # nominal corner only, quicker
+```
+
+`verify.py` nets each testbench with `ferroschem-cli`, sets the corner the way FerroSchem's own
+corner runs do (model section, temperature and supply from `ferroschem.toml`), runs ngspice and
+compares every `.meas` result with the limits in the example's `specs.toml`. It writes
+`results.md` in each example. Inside an example, `ferroschem-cli test` runs the quicker signal
+checks listed under `[testbenches]` in its `ferroschem.toml`.
+
+## What these examples do not cover
+
+They are schematic-level designs. There is no layout, so no parasitic extraction, and no Monte
+Carlo mismatch analysis; resistor and capacitor process spread is discussed where it matters.
+Elements that are off-chip or come from another block (supplies, references, loads, the buck
+converter's inductor and capacitor) are ideal testbench elements, listed in each README.
+
+## How the examples are built
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the folder layout, the design flow, and the drawing
+and simulation rules every example follows.
+
+## Licences
+
+Designs, testbenches and scripts are licensed under GPL-3.0-or-later ([LICENSE](LICENSE)).
+Written text, figures and screenshots are licensed under CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
+The SKY130 PDK is not part of this repository; it is published under the Apache-2.0 licence.

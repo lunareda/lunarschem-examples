@@ -1,0 +1,16 @@
+# FerroSchem examples: one workspace per circuit. Open a circuit's folder in FerroSchem, or open
+# this folder to see them all. Paths for one machine only go in ferroschem.local.toml, which is
+# not committed.
+
+[workspace]
+schema = 1
+members = [
+  "two-stage-opamp",
+  "bandgap-reference",
+  "buck-converter",
+  "ldo-regulator",
+  "ring-oscillator-divider",
+]
+
+[pdk]
+name = "sky130"

@@ -1,0 +1,139 @@
+# Specification of the ring oscillator and divide-by-two. Every spec runs at all seven corners in
+# ferroschem.toml (tt; ss and ff at -40 and 125 °C with the supply 10 % low and high; sf; fs).
+# Checked with: python3 ../scripts/verify.py ring-oscillator-divider
+
+# --- Characterization (step 1): bounds that the sizing in README.md relies on ---------------
+
+[[spec]]
+name = "Clock inverter delay, fan-out of one"
+testbench = "char/char_inv_delay.fsch"
+measure = "tpd_fo1"
+unit = "ps"
+scale = 1e12
+max = 90
+
+[[spec]]
+name = "Clock inverter delay, fan-out of four"
+testbench = "char/char_inv_delay.fsch"
+measure = "tpd_fo4"
+unit = "ps"
+scale = 1e12
+max = 160
+
+[[spec]]
+name = "Flip-flop clk-to-q at 0.3 GHz"
+testbench = "char/char_dff_toggle.fsch"
+measure = "tcq"
+unit = "ps"
+scale = 1e12
+max = 450
+
+[[spec]]
+name = "Flip-flop fastest toggle clock"
+testbench = "char/char_dff_toggle.fsch"
+measure = "fmax"
+unit = "GHz"
+scale = 1e-9
+min = 1.5
+
+# --- Sub-blocks (step 2) -------------------------------------------------------------------------
+
+[[spec]]
+name = "Delay stage propagation delay"
+testbench = "tb/tb_dly_inv.fsch"
+measure = "tpd_stage"
+unit = "ps"
+scale = 1e12
+min = 110
+max = 550
+
+[[spec]]
+name = "Ring alone: clk frequency"
+testbench = "tb/tb_ring_osc.fsch"
+measure = "fclk"
+unit = "MHz"
+scale = 1e-6
+min = 300
+max = 1500
+
+[[spec]]
+name = "Ring alone: start-up time from power-up"
+testbench = "tb/tb_ring_osc.fsch"
+measure = "tstart"
+unit = "ns"
+scale = 1e9
+max = 15
+
+[[spec]]
+name = "Ring alone: clk duty cycle"
+testbench = "tb/tb_ring_osc.fsch"
+measure = "duty_clk"
+unit = "%"
+min = 40
+max = 60
+
+# --- Full circuit (step 3) -----------------------------------------------------------------------
+
+[[spec]]
+name = "clk frequency"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "fclk"
+unit = "MHz"
+scale = 1e-6
+min = 300
+max = 1500
+
+[[spec]]
+name = "Division ratio f(clk) / f(q), 16 clk periods"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "div_ratio"
+min = 1.99
+max = 2.01
+
+[[spec]]
+name = "clk duty cycle"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "duty_clk"
+unit = "%"
+min = 40
+max = 60
+
+[[spec]]
+name = "q duty cycle"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "duty_q"
+unit = "%"
+min = 45
+max = 55
+
+[[spec]]
+name = "Flip-flop clk-to-q in the circuit"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "tcq"
+unit = "ps"
+scale = 1e12
+max = 450
+
+[[spec]]
+name = "Toggle margin: fastest flip-flop clock / clk frequency"
+testbench = "tb/tb_toggle_margin.fsch"
+measure = "toggle_margin"
+min = 3
+
+[[spec]]
+name = "Average supply current, typical"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "idd"
+unit = "µA"
+scale = 1e6
+max = 200
+corners = ["tt"]
+note = "the typical bound; the next spec bounds every corner"
+
+[[spec]]
+name = "Average supply current, every corner"
+testbench = "tb/tb_ring_divider_meas.fsch"
+measure = "idd"
+unit = "µA"
+scale = 1e6
+max = 300

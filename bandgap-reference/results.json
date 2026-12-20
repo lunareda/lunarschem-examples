@@ -1,0 +1,316 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "spec": "Output voltage at the corner supply",
+      "unit": "V",
+      "limit": "1.16 to 1.2",
+      "min": 1.17434,
+      "max": 1.18371,
+      "typical": 1.17988,
+      "corners": {
+        "tt": 1.17988,
+        "ss_hot": 1.18371,
+        "ss_cold": 1.18134,
+        "ff_hot": 1.17434,
+        "ff_cold": 1.1764,
+        "sf": 1.17946,
+        "fs": 1.18035
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_dc.fsch",
+      "note": "1.18 V \u00b1 2 %, untrimmed"
+    },
+    {
+      "spec": "Temperature coefficient, -40 to 125 \u00b0C, typical process",
+      "unit": "ppm/\u00b0C",
+      "limit": "\u2264 30",
+      "min": 8.02456,
+      "max": 8.02456,
+      "typical": 8.02456,
+      "corners": {
+        "tt": 8.02456
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_temp.fsch",
+      "note": "box method; the testbench sweeps temperature itself, so this runs once per process corner"
+    },
+    {
+      "spec": "Temperature coefficient, -40 to 125 \u00b0C, other process corners",
+      "unit": "ppm/\u00b0C",
+      "limit": "\u2264 60",
+      "min": 7.86174,
+      "max": 16.7753,
+      "typical": null,
+      "corners": {
+        "ss_hot": 12.1658,
+        "ff_hot": 16.7753,
+        "sf": 7.86174,
+        "fs": 8.0792
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_temp.fsch",
+      "note": "the sweep sets the temperature; ss_hot runs the ss models at 1.62 V, ff_hot the ff models at 1.98 V"
+    },
+    {
+      "spec": "Line regulation, 1.62 to 1.98 V",
+      "unit": "mV/V",
+      "limit": "-5 to 5",
+      "min": 0.806709,
+      "max": 2.58303,
+      "typical": 1.32181,
+      "corners": {
+        "tt": 1.32181,
+        "ss_hot": 2.50657,
+        "ss_cold": 0.834054,
+        "ff_hot": 2.58303,
+        "ff_cold": 0.806709,
+        "sf": 1.27342,
+        "fs": 1.40822
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_dc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "PSRR at 1 kHz",
+      "unit": "dB",
+      "limit": "\u2265 40",
+      "min": 43.2593,
+      "max": 69.5662,
+      "typical": 59.5412,
+      "corners": {
+        "tt": 59.5412,
+        "ss_hot": 43.2593,
+        "ss_cold": 54.1001,
+        "ff_hot": 60.974,
+        "ff_cold": 69.5662,
+        "sf": 59.7598,
+        "fs": 59.1213
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_psrr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Supply current",
+      "unit": "\u00b5A",
+      "limit": "\u2264 50",
+      "min": 20.5638,
+      "max": 33.653099999999995,
+      "typical": 26.185100000000002,
+      "corners": {
+        "tt": 26.185100000000002,
+        "ss_hot": 32.6103,
+        "ss_cold": 20.5638,
+        "ff_hot": 33.653099999999995,
+        "ff_cold": 21.2708,
+        "sf": 26.2375,
+        "fs": 26.131
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_dc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Start-up circuit released (v(st))",
+      "unit": "V",
+      "limit": "\u2264 0.1",
+      "min": 0.014487,
+      "max": 0.037873,
+      "typical": 0.0226804,
+      "corners": {
+        "tt": 0.0226804,
+        "ss_hot": 0.037873,
+        "ss_cold": 0.0172252,
+        "ff_hot": 0.0319447,
+        "ff_cold": 0.014487,
+        "sf": 0.0183871,
+        "fs": 0.0289696
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_dc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Start-up, 1 \u00b5s supply ramp: final vref (no zero-current state)",
+      "unit": "V",
+      "limit": "\u2265 1.15",
+      "min": 1.17434,
+      "max": 1.18371,
+      "typical": 1.17988,
+      "corners": {
+        "tt": 1.17988,
+        "ss_hot": 1.18371,
+        "ss_cold": 1.18134,
+        "ff_hot": 1.17434,
+        "ff_cold": 1.1764,
+        "sf": 1.17946,
+        "fs": 1.18035
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_startup.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Start-up, 1 \u00b5s supply ramp: vref within 1 % from 20 \u00b5s after the ramp",
+      "unit": "%",
+      "limit": "\u2264 1",
+      "min": 1.61962e-07,
+      "max": 7.09944e-07,
+      "typical": 6.75976e-07,
+      "corners": {
+        "tt": 6.75976e-07,
+        "ss_hot": 3.96157e-07,
+        "ss_cold": 2.72552e-07,
+        "ff_hot": 7.09944e-07,
+        "ff_cold": 5.4756e-07,
+        "sf": 1.61962e-07,
+        "fs": 4.53025e-07
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_startup.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Start-up, 1 ms supply ramp: final vref (no zero-current state)",
+      "unit": "V",
+      "limit": "\u2265 1.15",
+      "min": 1.17434,
+      "max": 1.18371,
+      "typical": 1.17988,
+      "corners": {
+        "tt": 1.17988,
+        "ss_hot": 1.18371,
+        "ss_cold": 1.18134,
+        "ff_hot": 1.17434,
+        "ff_cold": 1.1764,
+        "sf": 1.17946,
+        "fs": 1.18035
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_startup_slow.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Start-up, 1 ms supply ramp: vref within 1 % from 20 \u00b5s after the ramp",
+      "unit": "%",
+      "limit": "\u2264 1",
+      "min": 1.85127e-06,
+      "max": 5.16455e-06,
+      "typical": 4.60572e-06,
+      "corners": {
+        "tt": 4.60572e-06,
+        "ss_hot": 1.85127e-06,
+        "ss_cold": 5.10162e-06,
+        "ff_hot": 4.41318e-06,
+        "ff_cold": 3.07552e-06,
+        "sf": 4.06337e-06,
+        "fs": 5.16455e-06
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_startup_slow.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Loop gain at DC",
+      "unit": "dB",
+      "limit": "\u2265 50",
+      "min": 63.8007,
+      "max": 73.592,
+      "typical": 71.6052,
+      "corners": {
+        "tt": 71.6052,
+        "ss_hot": 64.7409,
+        "ss_cold": 72.4439,
+        "ff_hot": 63.8007,
+        "ff_cold": 73.592,
+        "sf": 70.6442,
+        "fs": 71.4621
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_loop.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Loop phase margin",
+      "unit": "\u00b0",
+      "limit": "\u2265 45",
+      "min": 53.0764,
+      "max": 55.355,
+      "typical": 53.6478,
+      "corners": {
+        "tt": 53.6478,
+        "ss_hot": 53.1781,
+        "ss_cold": 55.355,
+        "ff_hot": 53.1433,
+        "ff_cold": 54.9458,
+        "sf": 53.0764,
+        "fs": 54.3111
+      },
+      "pass": true,
+      "testbench": "tb/tb_bandgap_loop.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Error amplifier: DC gain",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 67.1762,
+      "max": 76.4488,
+      "typical": 75.1196,
+      "corners": {
+        "tt": 75.1196,
+        "ss_hot": 68.9564,
+        "ss_cold": 75.2179,
+        "ff_hot": 67.1762,
+        "ff_cold": 76.4488,
+        "sf": 74.5799,
+        "fs": 75.0939
+      },
+      "pass": true,
+      "testbench": "tb/tb_bgr_amp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Error amplifier: unity-gain frequency (core gates as load)",
+      "unit": "MHz",
+      "limit": "\u2265 0.5",
+      "min": 0.668486,
+      "max": 1.28575,
+      "typical": 0.9583689999999999,
+      "corners": {
+        "tt": 0.9583689999999999,
+        "ss_hot": 0.74683,
+        "ss_cold": 1.28575,
+        "ff_hot": 0.668486,
+        "ff_cold": 1.1162699999999999,
+        "sf": 1.0858999999999999,
+        "fs": 0.812581
+      },
+      "pass": true,
+      "testbench": "tb/tb_bgr_amp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Error amplifier: systematic input offset",
+      "unit": "\u00b5V",
+      "limit": "-200 to 200",
+      "min": -39.1844,
+      "max": 6.97463,
+      "typical": -22.13,
+      "corners": {
+        "tt": -22.13,
+        "ss_hot": 6.97463,
+        "ss_cold": -23.59,
+        "ff_hot": -17.1793,
+        "ff_cold": -39.1844,
+        "sf": -24.3813,
+        "fs": -20.9802
+      },
+      "pass": true,
+      "testbench": "tb/tb_bgr_amp_dc.fsch",
+      "note": ""
+    }
+  ]
+}

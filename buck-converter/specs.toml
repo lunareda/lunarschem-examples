@@ -1,0 +1,188 @@
+# Specification of the synchronous buck converter, checked by scripts/verify.py at every corner
+# in ferroschem.toml (supply = input voltage: 5.0 V nominal, 4.5 V at ss, 5.5 V at ff).
+
+# ---- regulation, closed loop (transistor-level controller and power stage)
+[[spec]]
+name = "Output voltage at 1.0 A"
+testbench = "tb/tb_buck_steady.fsch"
+measure = "vout_avg"
+unit = "V"
+min = 1.746
+max = 1.854
+
+[[spec]]
+name = "Output ripple at 1.0 A (peak to peak)"
+testbench = "tb/tb_buck_steady.fsch"
+measure = "ripple_pp"
+unit = "mV"
+scale = 1000
+max = 18
+
+[[spec]]
+name = "Output voltage at 0.5 A"
+testbench = "tb/tb_efficiency.fsch"
+measure = "vout_avg"
+unit = "V"
+min = 1.746
+max = 1.854
+
+[[spec]]
+name = "Output voltage at 0.1 A"
+testbench = "tb/tb_light_load.fsch"
+measure = "vout_avg"
+unit = "V"
+min = 1.746
+max = 1.854
+
+[[spec]]
+name = "Efficiency at 0.5 A"
+testbench = "tb/tb_efficiency.fsch"
+measure = "eff_pct"
+unit = "%"
+min = 88
+
+[[spec]]
+name = "Load step 0.25 to 0.75 A: undershoot"
+testbench = "tb/tb_load_step.fsch"
+measure = "undershoot_pct"
+unit = "%"
+max = 3
+
+[[spec]]
+name = "Load step: output 20 us after the step"
+testbench = "tb/tb_load_step.fsch"
+measure = "v_20us"
+unit = "V"
+min = 1.782
+max = 1.818
+note = "within 1 % of 1.8 V 20 us after the step, a stricter form of the 50 us recovery target"
+
+[[spec]]
+name = "Start-up: final output voltage"
+testbench = "tb/tb_startup.fsch"
+measure = "vout_final"
+unit = "V"
+min = 1.746
+max = 1.854
+
+[[spec]]
+name = "Start-up: overshoot"
+testbench = "tb/tb_startup.fsch"
+measure = "overshoot_pct"
+unit = "%"
+max = 3
+
+# ---- loop stability (transistor-level compensator, averaged power stage)
+[[spec]]
+name = "Loop crossover frequency at 1.0 A"
+testbench = "tb/tb_loop_gain.fsch"
+measure = "fc_hz"
+unit = "kHz"
+scale = 0.001
+min = 30
+max = 120
+
+[[spec]]
+name = "Phase margin at 1.0 A"
+testbench = "tb/tb_loop_gain.fsch"
+measure = "pm_deg"
+unit = "deg"
+min = 45
+
+[[spec]]
+name = "Gain margin at 1.0 A"
+testbench = "tb/tb_loop_gain.fsch"
+measure = "gm_db"
+unit = "dB"
+min = 10
+
+[[spec]]
+name = "Phase margin at 0.1 A"
+testbench = "tb/tb_loop_gain_light.fsch"
+measure = "pm_deg"
+unit = "deg"
+min = 45
+
+# ---- sub-blocks
+[[spec]]
+name = "Error amplifier DC gain"
+testbench = "tb/tb_error_amp_ac.fsch"
+measure = "gain_db"
+unit = "dB"
+min = 50
+
+[[spec]]
+name = "Error amplifier unity-gain bandwidth"
+testbench = "tb/tb_error_amp_ac.fsch"
+measure = "gbw_hz"
+unit = "MHz"
+scale = 1e-6
+min = 3
+
+[[spec]]
+name = "Error amplifier phase margin (5 pF load)"
+testbench = "tb/tb_error_amp_ac.fsch"
+measure = "pm_deg"
+unit = "deg"
+min = 60
+
+[[spec]]
+name = "PWM comparator delay, ramp crossing to HS off"
+testbench = "tb/tb_comparator.fsch"
+measure = "tpd_off"
+unit = "ns"
+scale = 1e9
+max = 30
+
+[[spec]]
+name = "PWM comparator delay, ramp reset to HS on"
+testbench = "tb/tb_comparator.fsch"
+measure = "tpd_on"
+unit = "ns"
+scale = 1e9
+max = 30
+
+[[spec]]
+name = "Dead time, HS off to LS on (1 A)"
+testbench = "tb/tb_deadtime.fsch"
+measure = "td_hs_off_ls_on"
+unit = "ns"
+scale = 1e9
+min = 3
+max = 30
+
+[[spec]]
+name = "Dead time, LS off to HS on (1 A)"
+testbench = "tb/tb_deadtime.fsch"
+measure = "td_ls_off_hs_on"
+unit = "ns"
+scale = 1e9
+min = 3
+max = 30
+
+[[spec]]
+name = "Low-side gate bounce when sw rises"
+testbench = "tb/tb_deadtime.fsch"
+measure = "ls_bounce"
+unit = "V"
+max = 0.6
+note = "below the low-side threshold (0.68 V at ss, 125 degC, from char_mos_analog)"
+
+# ---- power switches (characterization at 125 degC; the bench sweeps temperature itself)
+[[spec]]
+name = "High-side switch MP on-resistance at 125 degC"
+testbench = "char/char_ron.fsch"
+measure = "ron_mp_hot_mohm"
+unit = "mOhm"
+max = 130
+corners = ["tt", "ss_hot", "ff_cold", "sf", "fs"]
+note = "temperature is swept in the bench (.dc temp), so one run per process and supply corner"
+
+[[spec]]
+name = "Low-side switch MN on-resistance at 125 degC"
+testbench = "char/char_ron.fsch"
+measure = "ron_mn_hot_mohm"
+unit = "mOhm"
+max = 90
+corners = ["tt", "ss_hot", "ff_cold", "sf", "fs"]
+note = "temperature is swept in the bench (.dc temp), so one run per process and supply corner"

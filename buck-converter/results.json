@@ -1,0 +1,461 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "spec": "Output voltage at 1.0 A",
+      "unit": "V",
+      "limit": "1.75 to 1.85",
+      "min": 1.78594,
+      "max": 1.80277,
+      "typical": 1.79832,
+      "corners": {
+        "tt": 1.79832,
+        "ss_hot": 1.78594,
+        "ss_cold": 1.79781,
+        "ff_hot": 1.79592,
+        "ff_cold": 1.80277,
+        "sf": 1.79871,
+        "fs": 1.79688
+      },
+      "pass": true,
+      "testbench": "tb/tb_buck_steady.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Output ripple at 1.0 A (peak to peak)",
+      "unit": "mV",
+      "limit": "\u2264 18",
+      "min": 2.62474,
+      "max": 3.4363599999999996,
+      "typical": 2.93529,
+      "corners": {
+        "tt": 2.93529,
+        "ss_hot": 3.09745,
+        "ss_cold": 2.62474,
+        "ff_hot": 3.4363599999999996,
+        "ff_cold": 2.94537,
+        "sf": 2.88024,
+        "fs": 3.04388
+      },
+      "pass": true,
+      "testbench": "tb/tb_buck_steady.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Output voltage at 0.5 A",
+      "unit": "V",
+      "limit": "1.75 to 1.85",
+      "min": 1.79339,
+      "max": 1.8018,
+      "typical": 1.7994,
+      "corners": {
+        "tt": 1.7994,
+        "ss_hot": 1.79339,
+        "ss_cold": 1.7988,
+        "ff_hot": 1.79808,
+        "ff_cold": 1.8018,
+        "sf": 1.79915,
+        "fs": 1.79814
+      },
+      "pass": true,
+      "testbench": "tb/tb_efficiency.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Output voltage at 0.1 A",
+      "unit": "V",
+      "limit": "1.75 to 1.85",
+      "min": 1.79823,
+      "max": 1.80025,
+      "typical": 1.79939,
+      "corners": {
+        "tt": 1.79939,
+        "ss_hot": 1.79897,
+        "ss_cold": 1.80025,
+        "ff_hot": 1.79823,
+        "ff_cold": 1.79933,
+        "sf": 1.80019,
+        "fs": 1.79893
+      },
+      "pass": true,
+      "testbench": "tb/tb_light_load.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Efficiency at 0.5 A",
+      "unit": "%",
+      "limit": "\u2265 88",
+      "min": 94.7469,
+      "max": 96.5082,
+      "typical": 95.9448,
+      "corners": {
+        "tt": 95.9448,
+        "ss_hot": 94.7469,
+        "ss_cold": 95.6813,
+        "ff_hot": 96.0156,
+        "ff_cold": 96.5082,
+        "sf": 95.8818,
+        "fs": 95.7676
+      },
+      "pass": true,
+      "testbench": "tb/tb_efficiency.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Load step 0.25 to 0.75 A: undershoot",
+      "unit": "%",
+      "limit": "\u2264 3",
+      "min": 1.19698,
+      "max": 1.51824,
+      "typical": 1.389,
+      "corners": {
+        "tt": 1.389,
+        "ss_hot": 1.2368,
+        "ss_cold": 1.19698,
+        "ff_hot": 1.51824,
+        "ff_cold": 1.36207,
+        "sf": 1.3907,
+        "fs": 1.36893
+      },
+      "pass": true,
+      "testbench": "tb/tb_load_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Load step: output 20 us after the step",
+      "unit": "V",
+      "limit": "1.78 to 1.82",
+      "min": 1.79047,
+      "max": 1.79256,
+      "typical": 1.79135,
+      "corners": {
+        "tt": 1.79135,
+        "ss_hot": 1.79121,
+        "ss_cold": 1.79256,
+        "ff_hot": 1.79069,
+        "ff_cold": 1.79173,
+        "sf": 1.79096,
+        "fs": 1.79047
+      },
+      "pass": true,
+      "testbench": "tb/tb_load_step.fsch",
+      "note": "within 1 % of 1.8 V 20 us after the step, a stricter form of the 50 us recovery target"
+    },
+    {
+      "spec": "Start-up: final output voltage",
+      "unit": "V",
+      "limit": "1.75 to 1.85",
+      "min": 1.79854,
+      "max": 1.8046,
+      "typical": 1.80221,
+      "corners": {
+        "tt": 1.80221,
+        "ss_hot": 1.8046,
+        "ss_cold": 1.8006,
+        "ff_hot": 1.80234,
+        "ff_cold": 1.79854,
+        "sf": 1.80157,
+        "fs": 1.80259
+      },
+      "pass": true,
+      "testbench": "tb/tb_startup.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Start-up: overshoot",
+      "unit": "%",
+      "limit": "\u2264 3",
+      "min": 0.0805316,
+      "max": 0.452003,
+      "typical": 0.102331,
+      "corners": {
+        "tt": 0.102331,
+        "ss_hot": 0.413936,
+        "ss_cold": 0.0805316,
+        "ff_hot": 0.452003,
+        "ff_cold": 0.0852358,
+        "sf": 0.113177,
+        "fs": 0.110029
+      },
+      "pass": true,
+      "testbench": "tb/tb_startup.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Loop crossover frequency at 1.0 A",
+      "unit": "kHz",
+      "limit": "30 to 120",
+      "min": 62.3696,
+      "max": 74.55510000000001,
+      "typical": 68.6044,
+      "corners": {
+        "tt": 68.6044,
+        "ss_hot": 62.658,
+        "ss_cold": 74.55510000000001,
+        "ff_hot": 62.3696,
+        "ff_cold": 73.9945,
+        "sf": 68.6694,
+        "fs": 68.5602
+      },
+      "pass": true,
+      "testbench": "tb/tb_loop_gain.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Phase margin at 1.0 A",
+      "unit": "deg",
+      "limit": "\u2265 45",
+      "min": 58.3828,
+      "max": 61.0121,
+      "typical": 60.567,
+      "corners": {
+        "tt": 60.567,
+        "ss_hot": 60.1264,
+        "ss_cold": 58.3828,
+        "ff_hot": 61.0121,
+        "ff_cold": 59.6409,
+        "sf": 60.4313,
+        "fs": 60.6381
+      },
+      "pass": true,
+      "testbench": "tb/tb_loop_gain.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Gain margin at 1.0 A",
+      "unit": "dB",
+      "limit": "\u2265 10",
+      "min": 19.187,
+      "max": 25.4621,
+      "typical": 22.3349,
+      "corners": {
+        "tt": 22.3349,
+        "ss_hot": 21.475,
+        "ss_cold": 19.187,
+        "ff_hot": 25.4621,
+        "ff_cold": 22.5414,
+        "sf": 21.8696,
+        "fs": 22.5812
+      },
+      "pass": true,
+      "testbench": "tb/tb_loop_gain.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Phase margin at 0.1 A",
+      "unit": "deg",
+      "limit": "\u2265 45",
+      "min": 56.9887,
+      "max": 59.3632,
+      "typical": 59.0645,
+      "corners": {
+        "tt": 59.0645,
+        "ss_hot": 58.4834,
+        "ss_cold": 56.9887,
+        "ff_hot": 59.3632,
+        "ff_cold": 58.2407,
+        "sf": 58.93,
+        "fs": 59.1346
+      },
+      "pass": true,
+      "testbench": "tb/tb_loop_gain_light.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Error amplifier DC gain",
+      "unit": "dB",
+      "limit": "\u2265 50",
+      "min": 52.9798,
+      "max": 62.2547,
+      "typical": 58.4648,
+      "corners": {
+        "tt": 58.4648,
+        "ss_hot": 52.9798,
+        "ss_cold": 60.0404,
+        "ff_hot": 54.6909,
+        "ff_cold": 62.2547,
+        "sf": 59.8308,
+        "fs": 56.777
+      },
+      "pass": true,
+      "testbench": "tb/tb_error_amp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Error amplifier unity-gain bandwidth",
+      "unit": "MHz",
+      "limit": "\u2265 3",
+      "min": 4.1386899999999995,
+      "max": 16.096799999999998,
+      "typical": 8.29703,
+      "corners": {
+        "tt": 8.29703,
+        "ss_hot": 4.1386899999999995,
+        "ss_cold": 8.1295,
+        "ff_hot": 7.20262,
+        "ff_cold": 16.096799999999998,
+        "sf": 8.22753,
+        "fs": 8.06814
+      },
+      "pass": true,
+      "testbench": "tb/tb_error_amp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Error amplifier phase margin (5 pF load)",
+      "unit": "deg",
+      "limit": "\u2265 60",
+      "min": 76.4927,
+      "max": 88.4657,
+      "typical": 87.0272,
+      "corners": {
+        "tt": 87.0272,
+        "ss_hot": 76.4927,
+        "ss_cold": 88.4657,
+        "ff_hot": 84.7229,
+        "ff_cold": 84.0501,
+        "sf": 87.3805,
+        "fs": 86.6577
+      },
+      "pass": true,
+      "testbench": "tb/tb_error_amp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "PWM comparator delay, ramp crossing to HS off",
+      "unit": "ns",
+      "limit": "\u2264 30",
+      "min": -0.171497,
+      "max": 7.54609,
+      "typical": 4.39213,
+      "corners": {
+        "tt": 4.39213,
+        "ss_hot": 3.37364,
+        "ss_cold": 7.54609,
+        "ff_hot": -0.171497,
+        "ff_cold": 4.07453,
+        "sf": 5.94609,
+        "fs": 2.48384
+      },
+      "pass": true,
+      "testbench": "tb/tb_comparator.fsch",
+      "note": ""
+    },
+    {
+      "spec": "PWM comparator delay, ramp reset to HS on",
+      "unit": "ns",
+      "limit": "\u2264 30",
+      "min": 4.04957,
+      "max": 6.1519200000000005,
+      "typical": 4.95639,
+      "corners": {
+        "tt": 4.95639,
+        "ss_hot": 5.502540000000001,
+        "ss_cold": 6.1519200000000005,
+        "ff_hot": 4.04957,
+        "ff_cold": 4.4492199999999995,
+        "sf": 5.46465,
+        "fs": 4.50134
+      },
+      "pass": true,
+      "testbench": "tb/tb_comparator.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Dead time, HS off to LS on (1 A)",
+      "unit": "ns",
+      "limit": "3 to 30",
+      "min": 10.2727,
+      "max": 14.949,
+      "typical": 11.4742,
+      "corners": {
+        "tt": 11.4742,
+        "ss_hot": 14.949,
+        "ss_cold": 12.7693,
+        "ff_hot": 10.5383,
+        "ff_cold": 10.2727,
+        "sf": 12.3644,
+        "fs": 10.8962
+      },
+      "pass": true,
+      "testbench": "tb/tb_deadtime.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Dead time, LS off to HS on (1 A)",
+      "unit": "ns",
+      "limit": "3 to 30",
+      "min": 11.612,
+      "max": 26.3265,
+      "typical": 15.679,
+      "corners": {
+        "tt": 15.679,
+        "ss_hot": 26.3265,
+        "ss_cold": 17.663,
+        "ff_hot": 14.879,
+        "ff_cold": 11.612,
+        "sf": 16.6176,
+        "fs": 15.5434
+      },
+      "pass": true,
+      "testbench": "tb/tb_deadtime.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Low-side gate bounce when sw rises",
+      "unit": "V",
+      "limit": "\u2264 0.6",
+      "min": 0.159427,
+      "max": 0.464235,
+      "typical": 0.276976,
+      "corners": {
+        "tt": 0.276976,
+        "ss_hot": 0.29417,
+        "ss_cold": 0.265185,
+        "ff_hot": 0.279887,
+        "ff_cold": 0.246395,
+        "sf": 0.159427,
+        "fs": 0.464235
+      },
+      "pass": true,
+      "testbench": "tb/tb_deadtime.fsch",
+      "note": "below the low-side threshold (0.68 V at ss, 125 degC, from char_mos_analog)"
+    },
+    {
+      "spec": "High-side switch MP on-resistance at 125 degC",
+      "unit": "mOhm",
+      "limit": "\u2264 130",
+      "min": 82.7792,
+      "max": 120.419,
+      "typical": 98.687,
+      "corners": {
+        "tt": 98.687,
+        "ss_hot": 120.419,
+        "ff_cold": 82.7792,
+        "sf": 113.125,
+        "fs": 87.1527
+      },
+      "pass": true,
+      "testbench": "char/char_ron.fsch",
+      "note": "temperature is swept in the bench (.dc temp), so one run per process and supply corner"
+    },
+    {
+      "spec": "Low-side switch MN on-resistance at 125 degC",
+      "unit": "mOhm",
+      "limit": "\u2264 90",
+      "min": 40.9144,
+      "max": 80.0509,
+      "typical": 56.3898,
+      "corners": {
+        "tt": 56.3898,
+        "ss_hot": 79.7382,
+        "ff_cold": 40.9144,
+        "sf": 42.7234,
+        "fs": 80.0509
+      },
+      "pass": true,
+      "testbench": "char/char_ron.fsch",
+      "note": "temperature is swept in the bench (.dc temp), so one run per process and supply corner"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+# Specification of the 1.8 V, 50 mA low-dropout regulator. Every limit is checked at all seven
+# corners of ferroschem.toml by scripts/verify.py. Targets and their reasons are in README.md.
+
+# ---- output accuracy and regulation ----
+[[spec]]
+name = "Output voltage, highest, load 0 to 50 mA"
+testbench = "tb/tb_ldo_load_reg.fsch"
+measure = "vout_max"
+unit = "V"
+max = 1.836
+
+[[spec]]
+name = "Output voltage, lowest, load 0 to 50 mA"
+testbench = "tb/tb_ldo_load_reg.fsch"
+measure = "vout_min"
+unit = "V"
+min = 1.764
+
+[[spec]]
+name = "Load regulation, 1 mA to 50 mA"
+testbench = "tb/tb_ldo_load_reg.fsch"
+measure = "load_reg"
+unit = "mV/mA"
+max = 0.5
+
+[[spec]]
+name = "Line regulation, VIN 2.2 V to 3.6 V, 50 mA"
+testbench = "tb/tb_ldo_line_reg.fsch"
+measure = "line_reg"
+unit = "mV/V"
+scale = 1000
+max = 5
+note = "The testbench sweeps VIN over the whole input range itself; the corner sets process and temperature."
+
+[[spec]]
+name = "Output voltage, lowest, VIN 2.2 V to 3.6 V, 50 mA"
+testbench = "tb/tb_ldo_line_reg.fsch"
+measure = "vline_min"
+unit = "V"
+min = 1.764
+note = "The testbench sweeps VIN over the whole input range itself; the corner sets process and temperature."
+
+[[spec]]
+name = "Dropout voltage at 50 mA"
+testbench = "tb/tb_ldo_dropout.fsch"
+measure = "dropout"
+unit = "mV"
+scale = 1000
+max = 200
+
+[[spec]]
+name = "Quiescent current, no load"
+testbench = "tb/tb_ldo_load_reg.fsch"
+measure = "iq"
+unit = "uA"
+scale = 1e6
+max = 100
+
+[[spec]]
+name = "Ground current at 50 mA"
+testbench = "tb/tb_ldo_load_reg.fsch"
+measure = "ignd_full"
+unit = "uA"
+scale = 1e6
+max = 500
+
+# ---- dynamics ----
+[[spec]]
+name = "PSRR at 1 kHz, 50 mA"
+testbench = "tb/tb_ldo_psrr.fsch"
+measure = "psrr_1k"
+unit = "dB"
+scale = -1
+min = 40
+
+[[spec]]
+name = "PSRR at 100 kHz, 50 mA"
+testbench = "tb/tb_ldo_psrr.fsch"
+measure = "psrr_100k"
+unit = "dB"
+scale = -1
+min = 30
+
+[[spec]]
+name = "Load step 1 mA to 50 mA in 100 ns: undershoot"
+testbench = "tb/tb_ldo_load_step.fsch"
+measure = "undershoot"
+unit = "mV"
+scale = 1000
+max = 100
+
+[[spec]]
+name = "Load step: deviation from final value, 21 us to 30 us after the step"
+testbench = "tb/tb_ldo_load_step.fsch"
+measure = "settle_err"
+unit = "mV"
+scale = 1000
+max = 1
+
+[[spec]]
+name = "Loop phase margin, no load"
+testbench = "tb/tb_ldo_loop_0ma.fsch"
+measure = "phase_margin"
+unit = "deg"
+min = 45
+
+[[spec]]
+name = "Loop phase margin, 1 mA"
+testbench = "tb/tb_ldo_loop_1ma.fsch"
+measure = "phase_margin"
+unit = "deg"
+min = 45
+
+[[spec]]
+name = "Loop phase margin, 50 mA"
+testbench = "tb/tb_ldo_loop_50ma.fsch"
+measure = "phase_margin"
+unit = "deg"
+min = 45
+
+[[spec]]
+name = "Loop gain at DC, 50 mA"
+testbench = "tb/tb_ldo_loop_50ma.fsch"
+measure = "loop_gain_db"
+unit = "dB"
+min = 40
+
+[[spec]]
+name = "Loop unity-gain frequency, 50 mA"
+testbench = "tb/tb_ldo_loop_50ma.fsch"
+measure = "ugf"
+unit = "MHz"
+scale = 1e-6
+min = 0.5
+
+[[spec]]
+name = "Start-up time to 98 % of 1.8 V (VIN ramp 0 V to supply in 100 us)"
+testbench = "tb/tb_ldo_startup.fsch"
+measure = "t_up"
+unit = "us"
+scale = 1e6
+max = 150
+
+[[spec]]
+name = "Start-up overshoot: peak output voltage"
+testbench = "tb/tb_ldo_startup.fsch"
+measure = "v_peak"
+unit = "V"
+max = 1.836
+
+# ---- error amplifier on its own ----
+[[spec]]
+name = "Error amplifier gain at 10 Hz (13 pF gate load)"
+testbench = "tb/tb_ldo_ea_ac.fsch"
+measure = "gain_db"
+unit = "dB"
+min = 30
+
+[[spec]]
+name = "Error amplifier unity-gain frequency (13 pF gate load)"
+testbench = "tb/tb_ldo_ea_ac.fsch"
+measure = "ugf"
+unit = "MHz"
+scale = 1e-6
+min = 10
+
+[[spec]]
+name = "Error amplifier gate drive, largest source-gate voltage"
+testbench = "tb/tb_ldo_ea_dc.fsch"
+measure = "vsg_max"
+unit = "V"
+min = 1.6
+
+[[spec]]
+name = "Error amplifier gate drive, smallest source-gate voltage"
+testbench = "tb/tb_ldo_ea_dc.fsch"
+measure = "vsg_min"
+unit = "V"
+max = 0.9

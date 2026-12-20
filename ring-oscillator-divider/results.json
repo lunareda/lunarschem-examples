@@ -1,0 +1,319 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "spec": "Clock inverter delay, fan-out of one",
+      "unit": "ps",
+      "limit": "\u2264 90",
+      "min": 21.2994,
+      "max": 66.26910000000001,
+      "typical": 34.1291,
+      "corners": {
+        "tt": 34.1291,
+        "ss_hot": 62.992799999999995,
+        "ss_cold": 66.26910000000001,
+        "ff_hot": 23.0204,
+        "ff_cold": 21.2994,
+        "sf": 36.0128,
+        "fs": 33.214000000000006
+      },
+      "pass": true,
+      "testbench": "char/char_inv_delay.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Clock inverter delay, fan-out of four",
+      "unit": "ps",
+      "limit": "\u2264 160",
+      "min": 43.306799999999996,
+      "max": 119.213,
+      "typical": 65.7231,
+      "corners": {
+        "tt": 65.7231,
+        "ss_hot": 118.503,
+        "ss_cold": 119.213,
+        "ff_hot": 48.798199999999994,
+        "ff_cold": 43.306799999999996,
+        "sf": 78.2488,
+        "fs": 65.5373
+      },
+      "pass": true,
+      "testbench": "char/char_inv_delay.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Flip-flop clk-to-q at 0.3 GHz",
+      "unit": "ps",
+      "limit": "\u2264 450",
+      "min": 96.3269,
+      "max": 340.10999999999996,
+      "typical": 161.224,
+      "corners": {
+        "tt": 161.224,
+        "ss_hot": 320.34299999999996,
+        "ss_cold": 340.10999999999996,
+        "ff_hot": 103.098,
+        "ff_cold": 96.3269,
+        "sf": 169.11599999999999,
+        "fs": 157.802
+      },
+      "pass": true,
+      "testbench": "char/char_dff_toggle.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Flip-flop fastest toggle clock",
+      "unit": "GHz",
+      "limit": "\u2265 1.5",
+      "min": 1.8135100000000002,
+      "max": 6.2407900000000005,
+      "typical": 3.7612500000000004,
+      "corners": {
+        "tt": 3.7612500000000004,
+        "ss_hot": 2.01802,
+        "ss_cold": 1.8135100000000002,
+        "ff_hot": 5.92269,
+        "ff_cold": 6.2407900000000005,
+        "sf": 3.3219200000000004,
+        "fs": 4.011830000000001
+      },
+      "pass": true,
+      "testbench": "char/char_dff_toggle.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Delay stage propagation delay",
+      "unit": "ps",
+      "limit": "110 to 550",
+      "min": 127.748,
+      "max": 388.007,
+      "typical": 202.409,
+      "corners": {
+        "tt": 202.409,
+        "ss_hot": 372.55899999999997,
+        "ss_cold": 388.007,
+        "ff_hot": 141.415,
+        "ff_cold": 127.748,
+        "sf": 220.536,
+        "fs": 202.28
+      },
+      "pass": true,
+      "testbench": "tb/tb_dly_inv.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Ring alone: clk frequency",
+      "unit": "MHz",
+      "limit": "300 to 1500",
+      "min": 427.991,
+      "max": 1301.96,
+      "typical": 821.8209999999999,
+      "corners": {
+        "tt": 821.8209999999999,
+        "ss_hot": 446.226,
+        "ss_cold": 427.991,
+        "ff_hot": 1177.0,
+        "ff_cold": 1301.96,
+        "sf": 753.23,
+        "fs": 822.126
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_osc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Ring alone: start-up time from power-up",
+      "unit": "ns",
+      "limit": "\u2264 15",
+      "min": 1.21907,
+      "max": 9.04047,
+      "typical": 1.47789,
+      "corners": {
+        "tt": 1.47789,
+        "ss_hot": 1.9010900000000002,
+        "ss_cold": 9.04047,
+        "ff_hot": 1.23573,
+        "ff_cold": 1.21907,
+        "sf": 1.49608,
+        "fs": 1.46795
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_osc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Ring alone: clk duty cycle",
+      "unit": "%",
+      "limit": "40 to 60",
+      "min": 49.4792,
+      "max": 50.4341,
+      "typical": 49.9939,
+      "corners": {
+        "tt": 49.9939,
+        "ss_hot": 50.1069,
+        "ss_cold": 49.7608,
+        "ff_hot": 50.291,
+        "ff_cold": 49.9342,
+        "sf": 49.4792,
+        "fs": 50.4341
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_osc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "clk frequency",
+      "unit": "MHz",
+      "limit": "300 to 1500",
+      "min": 421.505,
+      "max": 1281.1,
+      "typical": 809.163,
+      "corners": {
+        "tt": 809.163,
+        "ss_hot": 439.613,
+        "ss_cold": 421.505,
+        "ff_hot": 1158.6399999999999,
+        "ff_cold": 1281.1,
+        "sf": 741.409,
+        "fs": 809.555
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Division ratio f(clk) / f(q), 16 clk periods",
+      "unit": "",
+      "limit": "1.99 to 2.01",
+      "min": 2.0,
+      "max": 2.0,
+      "typical": 2.0,
+      "corners": {
+        "tt": 2.0,
+        "ss_hot": 2.0,
+        "ss_cold": 2.0,
+        "ff_hot": 2.0,
+        "ff_cold": 2.0,
+        "sf": 2.0,
+        "fs": 2.0
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": ""
+    },
+    {
+      "spec": "clk duty cycle",
+      "unit": "%",
+      "limit": "40 to 60",
+      "min": 49.3164,
+      "max": 50.5404,
+      "typical": 49.9851,
+      "corners": {
+        "tt": 49.9851,
+        "ss_hot": 50.1271,
+        "ss_cold": 49.7286,
+        "ff_hot": 50.3582,
+        "ff_cold": 49.9042,
+        "sf": 49.3164,
+        "fs": 50.5404
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": ""
+    },
+    {
+      "spec": "q duty cycle",
+      "unit": "%",
+      "limit": "45 to 55",
+      "min": 47.9087,
+      "max": 49.7375,
+      "typical": 49.0132,
+      "corners": {
+        "tt": 49.0132,
+        "ss_hot": 48.6236,
+        "ss_cold": 47.9087,
+        "ff_hot": 49.7375,
+        "ff_cold": 49.3707,
+        "sf": 49.0085,
+        "fs": 49.6389
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Flip-flop clk-to-q in the circuit",
+      "unit": "ps",
+      "limit": "\u2264 450",
+      "min": 115.92399999999999,
+      "max": 369.656,
+      "typical": 186.21,
+      "corners": {
+        "tt": 186.21,
+        "ss_hot": 357.10400000000004,
+        "ss_cold": 369.656,
+        "ff_hot": 129.999,
+        "ff_cold": 115.92399999999999,
+        "sf": 228.88,
+        "fs": 187.854
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Toggle margin: fastest flip-flop clock / clk frequency",
+      "unit": "",
+      "limit": "\u2265 3",
+      "min": 4.30257,
+      "max": 5.13975,
+      "typical": 4.64821,
+      "corners": {
+        "tt": 4.64821,
+        "ss_hot": 4.59016,
+        "ss_cold": 4.30257,
+        "ff_hot": 5.13975,
+        "ff_cold": 4.8714,
+        "sf": 4.48044,
+        "fs": 4.95546
+      },
+      "pass": true,
+      "testbench": "tb/tb_toggle_margin.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Average supply current, typical",
+      "unit": "\u00b5A",
+      "limit": "\u2264 200",
+      "min": 147.42499999999998,
+      "max": 147.42499999999998,
+      "typical": 147.42499999999998,
+      "corners": {
+        "tt": 147.42499999999998
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": "the typical bound; the next spec bounds every corner"
+    },
+    {
+      "spec": "Average supply current, every corner",
+      "unit": "\u00b5A",
+      "limit": "\u2264 300",
+      "min": 66.5592,
+      "max": 250.90000000000003,
+      "typical": 147.42499999999998,
+      "corners": {
+        "tt": 147.42499999999998,
+        "ss_hot": 73.7745,
+        "ss_cold": 66.5592,
+        "ff_hot": 241.40699999999998,
+        "ff_cold": 250.90000000000003,
+        "sf": 139.786,
+        "fs": 138.279
+      },
+      "pass": true,
+      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "note": ""
+    }
+  ]
+}

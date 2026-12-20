@@ -1,0 +1,56 @@
+# FerroSchem workspace: ring oscillator and divide-by-two. Paths for one machine only go in ferroschem.local.toml.
+
+[workspace]
+schema = 1
+
+[project]
+name = "ring-oscillator-divider"
+
+[pdk]
+name = "sky130"
+corner = "tt"
+
+[libraries]
+search_paths = ["designs"]
+
+# Process, supply and temperature corners. `supply` sets `.param supply` in each testbench.
+[corners.tt]
+lib = "tt"
+temperature = 27
+supply = 1.8
+
+[corners.ss_hot]
+lib = "ss"
+temperature = 125
+supply = 1.62
+
+[corners.ss_cold]
+lib = "ss"
+temperature = -40
+supply = 1.62
+
+[corners.ff_hot]
+lib = "ff"
+temperature = 125
+supply = 1.98
+
+[corners.ff_cold]
+lib = "ff"
+temperature = -40
+supply = 1.98
+
+[corners.sf]
+lib = "sf"
+temperature = 27
+supply = 1.8
+
+[corners.fs]
+lib = "fs"
+temperature = 27
+supply = 1.8
+
+# `ferroschem-cli test`: the showcase run must stay within the rails (small overshoot allowed).
+[testbenches.showcase]
+file = "tb/tb_ring_divider.fsch"
+corners = ["tt", "ss_cold", "ff_cold"]
+limits = { "v(clk)" = { min = -0.3, max = 2.3 }, "v(q)" = { min = -0.3, max = 2.3 } }

@@ -1,0 +1,505 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "spec": "Open-loop DC gain",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 74.8799,
+      "max": 77.6364,
+      "typical": 76.7041,
+      "corners": {
+        "tt": 76.7041,
+        "ss_hot": 74.8799,
+        "ss_cold": 76.2609,
+        "ff_hot": 75.3618,
+        "ff_cold": 77.2593,
+        "sf": 77.6364,
+        "fs": 75.635
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Unity-gain frequency",
+      "unit": "MHz",
+      "limit": "\u2265 20",
+      "min": 29.2444,
+      "max": 50.060199999999995,
+      "typical": 37.960899999999995,
+      "corners": {
+        "tt": 37.960899999999995,
+        "ss_hot": 29.2444,
+        "ss_cold": 45.355,
+        "ff_hot": 31.557,
+        "ff_cold": 50.060199999999995,
+        "sf": 39.2771,
+        "fs": 36.5213
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Phase margin",
+      "unit": "deg",
+      "limit": "\u2265 60",
+      "min": 71.5774,
+      "max": 77.0953,
+      "typical": 73.7195,
+      "corners": {
+        "tt": 73.7195,
+        "ss_hot": 71.5774,
+        "ss_cold": 76.9188,
+        "ff_hot": 72.0616,
+        "ff_cold": 77.0953,
+        "sf": 72.2401,
+        "fs": 75.4944
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_ac.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Open-loop gain at input common mode 0.8 V",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 75.4096,
+      "max": 77.9731,
+      "typical": 77.0121,
+      "corners": {
+        "tt": 77.0121,
+        "ss_hot": 75.4605,
+        "ss_cold": 77.3542,
+        "ff_hot": 75.4096,
+        "ff_cold": 77.3993,
+        "sf": 77.9731,
+        "fs": 75.9406
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_icmr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Unity-gain frequency at input common mode 0.8 V",
+      "unit": "MHz",
+      "limit": "\u2265 20",
+      "min": 27.278399999999998,
+      "max": 46.112899999999996,
+      "typical": 35.3635,
+      "corners": {
+        "tt": 35.3635,
+        "ss_hot": 27.278399999999998,
+        "ss_cold": 38.2551,
+        "ff_hot": 30.1727,
+        "ff_cold": 46.112899999999996,
+        "sf": 37.297,
+        "fs": 32.414699999999996
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_icmr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Open-loop gain at input common mode 1.1 V",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 67.8025,
+      "max": 76.7045,
+      "typical": 75.5396,
+      "corners": {
+        "tt": 75.5396,
+        "ss_hot": 72.5557,
+        "ss_cold": 67.8025,
+        "ff_hot": 74.88,
+        "ff_cold": 76.7045,
+        "sf": 75.9976,
+        "fs": 74.7413
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_icmr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Unity-gain frequency at input common mode 1.1 V",
+      "unit": "MHz",
+      "limit": "\u2265 20",
+      "min": 29.7471,
+      "max": 52.0683,
+      "typical": 38.895199999999996,
+      "corners": {
+        "tt": 38.895199999999996,
+        "ss_hot": 29.7471,
+        "ss_cold": 45.353899999999996,
+        "ff_hot": 32.041199999999996,
+        "ff_cold": 52.0683,
+        "sf": 39.8356,
+        "fs": 37.7149
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_icmr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Open-loop gain at output 0.2 V",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 64.6464,
+      "max": 71.5393,
+      "typical": 69.2036,
+      "corners": {
+        "tt": 69.2036,
+        "ss_hot": 64.6464,
+        "ss_cold": 70.782,
+        "ff_hot": 65.0418,
+        "ff_cold": 71.5393,
+        "sf": 70.0192,
+        "fs": 68.2756
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_swing.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Open-loop gain at output VDD - 0.2 V",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 66.808,
+      "max": 71.9533,
+      "typical": 70.4835,
+      "corners": {
+        "tt": 70.4835,
+        "ss_hot": 66.808,
+        "ss_cold": 70.9315,
+        "ff_hot": 67.3919,
+        "ff_cold": 71.9533,
+        "sf": 70.9557,
+        "fs": 70.0141
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_swing.fsch",
+      "note": ""
+    },
+    {
+      "spec": "CMRR at 10 Hz",
+      "unit": "dB",
+      "limit": "\u2265 60",
+      "min": 69.2768,
+      "max": 77.6263,
+      "typical": 73.8757,
+      "corners": {
+        "tt": 73.8757,
+        "ss_hot": 71.0108,
+        "ss_cold": 73.7462,
+        "ff_hot": 74.407,
+        "ff_cold": 75.6914,
+        "sf": 77.6263,
+        "fs": 69.2768
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_cmrr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "PSRR (VDD) at 10 Hz",
+      "unit": "dB",
+      "limit": "\u2265 50",
+      "min": 71.1484,
+      "max": 80.6734,
+      "typical": 78.93,
+      "corners": {
+        "tt": 78.93,
+        "ss_hot": 75.5386,
+        "ss_cold": 71.1484,
+        "ff_hot": 79.4247,
+        "ff_cold": 80.6734,
+        "sf": 79.4375,
+        "fs": 77.8932
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_psrr.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Slew rate, rising",
+      "unit": "V/us",
+      "limit": "\u2265 10",
+      "min": 25.4837,
+      "max": 30.176299999999998,
+      "typical": 28.186999999999998,
+      "corners": {
+        "tt": 28.186999999999998,
+        "ss_hot": 25.4837,
+        "ss_cold": 29.9516,
+        "ff_hot": 26.0662,
+        "ff_cold": 30.176299999999998,
+        "sf": 28.325,
+        "fs": 27.885299999999997
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Slew rate, falling",
+      "unit": "V/us",
+      "limit": "\u2265 10",
+      "min": 19.1584,
+      "max": 21.364,
+      "typical": 20.2757,
+      "corners": {
+        "tt": 20.2757,
+        "ss_hot": 19.1584,
+        "ss_cold": 20.8117,
+        "ff_hot": 19.7024,
+        "ff_cold": 21.364,
+        "sf": 20.618399999999998,
+        "fs": 19.8961
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "1 % settling, 0.2 V rising step",
+      "unit": "ns",
+      "limit": "\u2264 200",
+      "min": 18.433699999999998,
+      "max": 20.1692,
+      "typical": 18.7469,
+      "corners": {
+        "tt": 18.7469,
+        "ss_hot": 20.1692,
+        "ss_cold": 19.2533,
+        "ff_hot": 19.7008,
+        "ff_cold": 19.173,
+        "sf": 18.433699999999998,
+        "fs": 19.356
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "1 % settling, 0.2 V falling step",
+      "unit": "ns",
+      "limit": "\u2264 200",
+      "min": 15.942800000000002,
+      "max": 35.3803,
+      "typical": 29.6786,
+      "corners": {
+        "tt": 29.6786,
+        "ss_hot": 35.3803,
+        "ss_cold": 26.3447,
+        "ff_hot": 32.0647,
+        "ff_cold": 15.942800000000002,
+        "sf": 28.6214,
+        "fs": 31.098599999999998
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Overshoot, 0.2 V step",
+      "unit": "%",
+      "limit": "\u2264 5",
+      "min": 0.0081457,
+      "max": 0.337265,
+      "typical": 0.143466,
+      "corners": {
+        "tt": 0.143466,
+        "ss_hot": 0.337265,
+        "ss_cold": 0.0081457,
+        "ff_hot": 0.304216,
+        "ff_cold": 0.0255239,
+        "sf": 0.145596,
+        "fs": 0.131626
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Systematic input offset",
+      "unit": "mV",
+      "limit": "-2 to 2",
+      "min": -0.11434000000000001,
+      "max": -0.0361526,
+      "typical": -0.0750795,
+      "corners": {
+        "tt": -0.0750795,
+        "ss_hot": -0.0955182,
+        "ss_cold": -0.11434000000000001,
+        "ff_hot": -0.0361526,
+        "ff_cold": -0.0609137,
+        "sf": -0.0674689,
+        "fs": -0.0868316
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_dc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Supply current (bias included)",
+      "unit": "uA",
+      "limit": "\u2264 300",
+      "min": 128.74699999999999,
+      "max": 130.877,
+      "typical": 129.87099999999998,
+      "corners": {
+        "tt": 129.87099999999998,
+        "ss_hot": 129.94,
+        "ss_cold": 128.74699999999999,
+        "ff_hot": 130.877,
+        "ff_cold": 129.82,
+        "sf": 130.488,
+        "fs": 129.168
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_dc.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Drawn buffer: 1 % settling, 0.1 V step",
+      "unit": "ns",
+      "limit": "\u2264 200",
+      "min": 18.5693,
+      "max": 20.8323,
+      "typical": 19.115599999999997,
+      "corners": {
+        "tt": 19.115599999999997,
+        "ss_hot": 20.1515,
+        "ss_cold": 20.8323,
+        "ff_hot": 19.532400000000003,
+        "ff_cold": 20.2957,
+        "sf": 18.5693,
+        "fs": 20.084
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_buffer_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "Drawn buffer: overshoot, 0.1 V step",
+      "unit": "%",
+      "limit": "\u2264 5",
+      "min": -0.11434,
+      "max": -0.00432994,
+      "typical": -0.0742226,
+      "corners": {
+        "tt": -0.0742226,
+        "ss_hot": -0.0352777,
+        "ss_cold": -0.11434,
+        "ff_hot": -0.00432994,
+        "ff_cold": -0.0609118,
+        "sf": -0.0666756,
+        "fs": -0.0859281
+      },
+      "pass": true,
+      "testbench": "tb/tb_opamp_buffer_step.fsch",
+      "note": ""
+    },
+    {
+      "spec": "5T OTA: open-loop DC gain",
+      "unit": "dB",
+      "limit": "\u2265 30",
+      "min": 34.6441,
+      "max": 37.8023,
+      "typical": 37.3912,
+      "corners": {
+        "tt": 37.3912,
+        "ss_hot": 35.8626,
+        "ss_cold": 34.6441,
+        "ff_hot": 37.7215,
+        "ff_cold": 37.8023,
+        "sf": 37.7018,
+        "fs": 36.8579
+      },
+      "pass": true,
+      "testbench": "tb/tb_ota5t_dc.fsch",
+      "note": "The single stage reaches only 35 to 40 dB, which is why a second stage follows."
+    },
+    {
+      "spec": "5T OTA: slew rate, rising",
+      "unit": "V/us",
+      "limit": "\u2265 8",
+      "min": 9.95561,
+      "max": 12.022599999999999,
+      "typical": 11.1707,
+      "corners": {
+        "tt": 11.1707,
+        "ss_hot": 9.95561,
+        "ss_cold": 10.9048,
+        "ff_hot": 11.1009,
+        "ff_cold": 12.022599999999999,
+        "sf": 11.3347,
+        "fs": 10.9839
+      },
+      "pass": true,
+      "testbench": "tb/tb_ota5t_buffer.fsch",
+      "note": "Set from I5 / (CL + parasitics) = 30 uA / 2.3 pF = 13 V/us, measured from 20 % to 80 % of the step."
+    },
+    {
+      "spec": "5T OTA: slew rate, falling",
+      "unit": "V/us",
+      "limit": "\u2265 8",
+      "min": 10.328999999999999,
+      "max": 12.034899999999999,
+      "typical": 11.4307,
+      "corners": {
+        "tt": 11.4307,
+        "ss_hot": 10.328999999999999,
+        "ss_cold": 11.590399999999999,
+        "ff_hot": 10.6816,
+        "ff_cold": 12.034899999999999,
+        "sf": 11.741299999999999,
+        "fs": 11.0383
+      },
+      "pass": true,
+      "testbench": "tb/tb_ota5t_buffer.fsch",
+      "note": "Set from I5 / (CL + parasitics) = 30 uA / 2.3 pF = 13 V/us, measured from 20 % to 80 % of the step."
+    },
+    {
+      "spec": "Bias: vbias at IREF = 10 uA",
+      "unit": "V",
+      "limit": "0.5 to 0.85",
+      "min": 0.592654,
+      "max": 0.721992,
+      "typical": 0.663441,
+      "corners": {
+        "tt": 0.663441,
+        "ss_hot": 0.642319,
+        "ss_cold": 0.721992,
+        "ff_hot": 0.592654,
+        "ff_cold": 0.67753,
+        "sf": 0.631624,
+        "fs": 0.695592
+      },
+      "pass": true,
+      "testbench": "tb/tb_bias.fsch",
+      "note": "Operating-point check: the unit NMOS sits in moderate inversion, so vbias stays a little above Vth."
+    },
+    {
+      "spec": "Bias: tail copy (3 units) at 0.3 V drain",
+      "unit": "x IREF",
+      "limit": "2.7 to 3.1",
+      "min": 2.85522,
+      "max": 2.90229,
+      "typical": 2.87992,
+      "corners": {
+        "tt": 2.87992,
+        "ss_hot": 2.89312,
+        "ss_cold": 2.85522,
+        "ff_hot": 2.90229,
+        "ff_cold": 2.86213,
+        "sf": 2.88696,
+        "fs": 2.87419
+      },
+      "pass": true,
+      "testbench": "tb/tb_bias.fsch",
+      "note": ""
+    }
+  ]
+}
