@@ -36,6 +36,18 @@ written specification at seven process, supply and temperature corners.
 Each example's README explains the design step by step, with the numbers from its
 characterization runs, and links its verification results.
 
+## Layouts
+
+Each example has a `layout/` folder with GDS layouts of its blocks. Open one in FerroSchem to view
+it, and use Checks there for DRC, LVS and parasitic extraction, or run `ferroschem-cli drc`, `lvs`
+and `pex`: each README has the commands and the results. These need Magic, Netgen or KLayout:
+
+| Check | Tools |
+| :--- | :--- |
+| DRC | KLayout or Magic |
+| LVS | Netgen with Magic, or KLayout |
+| Parasitic extraction | Magic |
+
 ## Check every specification
 
 ```sh
@@ -52,10 +64,12 @@ checks listed under `[testbenches]` in its `ferroschem.toml`.
 
 ## What these examples do not cover
 
-They are schematic-level designs. There is no layout, so no parasitic extraction, and no Monte
-Carlo mismatch analysis; resistor and capacitor process spread is discussed where it matters.
-Elements that are off-chip or come from another block (supplies, references, loads, the buck
-converter's inductor and capacitor) are ideal testbench elements, listed in each README.
+The specifications are checked on the schematics; the layouts were simulated only in the runs each
+README names, at the typical corner. The assembled buck converter chip has no layout, only its
+blocks. There is no Monte Carlo mismatch analysis; resistor and capacitor process spread is
+discussed where it matters. Elements that are off-chip or come from another block (supplies,
+references, loads, the buck converter's inductor and capacitor) are ideal testbench elements,
+listed in each README.
 
 ## How the examples are built
 

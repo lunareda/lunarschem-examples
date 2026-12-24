@@ -20,7 +20,7 @@ instance properties: VPWR = VPB = `VDD`, VGND = VNB = ground.
 ## Target specification
 
 Set before the design, from the use as an on-chip test clock that a standard-cell flip-flop must be
-able to follow at every corner, with room for layout parasitics that are not simulated here.
+able to follow at every corner, with room for layout parasitics (see Layout).
 Every number is checked at all seven corners (tt; ss and ff at -40 °C and 125 °C with the supply
 10 % low and high; sf; fs) by `specs.toml`.
 
@@ -199,11 +199,36 @@ From [`results.md`](results.md), written by `scripts/verify.py`:
 | Average supply current, typical | ≤ 200 µA | 147.4 µA | 147.4 to 147.4 µA | pass |
 | Average supply current, every corner | ≤ 300 µA | 147.4 µA | 66.6 to 250.9 µA | pass |
 
+## Layout
+
+`layout/` holds one delay stage `dly_inv`, the ring `ring_osc` and the full circuit
+`ring_divider`, placed and wired from the SKY130 (`sky130A`) standard cells.
+
+From a terminal, in this folder:
+
+```sh
+ferroschem-cli drc layout/ring_divider.gds --pdk sky130A
+ferroschem-cli lvs layout/ring_divider.gds tb/tb_ring_divider.fsch --schematic-cell ring_divider --pdk sky130A
+ferroschem-cli pex layout/ring_divider.gds --pdk sky130A --testbench tb/tb_ring_divider.fsch --plot post.png
+```
+
+KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC is
+clean too.
+
+LVS of `ring_osc` and `ring_divider` starts from the testbench, because the testbench's `STDCELLS`
+block brings in the standard cells.
+
+Extraction finds 43 fF of wiring capacitance in `ring_divider` (201 capacitors), and the extracted
+transistors also carry their drain and source junctions, which the standard-cell netlist leaves
+out. At tt this lowers the clock from 809 MHz to about 550 MHz, and `q` still divides it by two.
+The plot of the command above does not show this yet: with the layout the ring starts with three
+edges running round it at once, which looks like a faster, uneven clock between 4 ns and 11.5 ns.
+By 40 ns one edge is left. Use `.tran 2p 60n 40n` in the testbench to see the settled clock.
+
 ## Limitations
 
-- Schematic only: no layout, so no wiring capacitance or resistance. Wiring on the ring nodes
-  would lower the clock frequency by an amount that is not known here; the toggle margin of 4.3
-  leaves room for it.
+- The specification is checked on the schematic. The layout was simulated at tt only, with its
+  wiring capacitance and without wiring resistance.
 - No Monte Carlo mismatch and no jitter or phase-noise analysis; the corners cover global process,
   supply and temperature only.
 - The supply is an ideal source with no resistance or noise. A free-running ring's frequency moves

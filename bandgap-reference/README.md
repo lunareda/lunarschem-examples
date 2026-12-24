@@ -168,9 +168,9 @@ the input common mode comes from a PNP at the core current.
   from 0.300 V to 0.546 V (+1.49 mV/K). Sweeping the length of R2 in `tb/tb_bandgap_temp.fsch`
   gives the smallest box tempco at L = 192.5 µm (95.0 kΩ, R2/R1 = 6.71): 8 ppm/°C, with
   vref = 1.180 V. ±2.5 µm changes the tempco to 17 to 21 ppm/°C.
-* **PMOS.** `pfet_01v8_lvt`, 4 × 32 µm / 8 µm per branch. A first version with 2 × 24 / 6 met
-  every target at tt but gave 37 dB PSRR at the ss corner, 125 °C, 1.62 V, where M3 has only
-  0.44 V across it; the longer and wider device gives 43 dB there.
+* **PMOS.** `pfet_01v8_lvt`, 4 × 32 µm / 8 µm per branch, each in two 16 µm fingers (`nf=2`). A
+  first version with 2 × 24 / 6 met every target at tt but gave 37 dB PSRR at the ss corner, 125
+  °C, 1.62 V, where M3 has only 0.44 V across it; the longer and wider device gives 43 dB there.
 * **PNPs.** Q1 and Q3 one device each, Q2 eight in parallel (m = 8). The collectors are the
   substrate, so base and collector both go to ground.
 * **Start-up.** RS = 600 kΩ pulls st up (3 µA); MS1 (1 / 1) and MS2 (1 / 0.5) are small NMOS.
@@ -236,24 +236,45 @@ once per process corner: tt, sf and fs at 1.8 V, ss at 1.62 V (the `ss_hot` corn
 | Specification | Limit | Typical (tt) | Worst case over corners | Result |
 | :--- | :---: | :---: | :---: | :---: |
 | Output voltage at the corner supply | 1.16 to 1.2 V | 1.18 V | 1.17 to 1.18 V | pass |
-| Temperature coefficient, -40 to 125 °C, typical process | ≤ 30 ppm/°C | 8.02 ppm/°C | 8.02 to 8.02 ppm/°C | pass |
+| Temperature coefficient, -40 to 125 °C, typical process | ≤ 30 ppm/°C | 8.03 ppm/°C | 8.03 to 8.03 ppm/°C | pass |
 | Temperature coefficient, -40 to 125 °C, other process corners | ≤ 60 ppm/°C | - ppm/°C | 7.86 to 16.8 ppm/°C | pass |
-| Line regulation, 1.62 to 1.98 V | -5 to 5 mV/V | 1.32 mV/V | 0.807 to 2.58 mV/V | pass |
+| Line regulation, 1.62 to 1.98 V | -5 to 5 mV/V | 1.32 mV/V | 0.806 to 2.58 mV/V | pass |
 | PSRR at 1 kHz | ≥ 40 dB | 59.5 dB | 43.3 to 69.6 dB | pass |
 | Supply current | ≤ 50 µA | 26.2 µA | 20.6 to 33.7 µA | pass |
 | Start-up circuit released (v(st)) | ≤ 0.1 V | 0.0227 V | 0.0145 to 0.0379 V | pass |
 | Start-up, 1 µs supply ramp: final vref (no zero-current state) | ≥ 1.15 V | 1.18 V | 1.17 to 1.18 V | pass |
-| Start-up, 1 µs supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 6.76e-07 % | 1.62e-07 to 7.1e-07 % | pass |
+| Start-up, 1 µs supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 3.44e-07 % | 8.49e-08 to 7.05e-07 % | pass |
 | Start-up, 1 ms supply ramp: final vref (no zero-current state) | ≥ 1.15 V | 1.18 V | 1.17 to 1.18 V | pass |
-| Start-up, 1 ms supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 4.61e-06 % | 1.85e-06 to 5.16e-06 % | pass |
-| Loop gain at DC | ≥ 50 dB | 71.6 dB | 63.8 to 73.6 dB | pass |
-| Loop phase margin | ≥ 45 ° | 53.6 ° | 53.1 to 55.4 ° | pass |
+| Start-up, 1 ms supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 1.52e-06 % | 1.52e-06 to 4.64e-06 % | pass |
+| Loop gain at DC | ≥ 50 dB | 72.3 dB | 60.4 to 73 dB | pass |
+| Loop phase margin | ≥ 45 ° | 53.9 ° | 53.3 to 55.6 ° | pass |
 | Error amplifier: DC gain | ≥ 60 dB | 75.1 dB | 67.2 to 76.4 dB | pass |
-| Error amplifier: unity-gain frequency (core gates as load) | ≥ 0.5 MHz | 0.958 MHz | 0.668 to 1.29 MHz | pass |
-| Error amplifier: systematic input offset | -200 to 200 µV | -22.1 µV | -39.2 to 6.97 µV | pass |
+| Error amplifier: unity-gain frequency (core gates as load) | ≥ 0.5 MHz | 0.96 MHz | 0.669 to 1.29 MHz | pass |
+| Error amplifier: systematic input offset | -200 to 200 µV | -22.1 µV | -39.2 to 6.99 µV | pass |
 
 The output voltage spans 1.174 V (ff, 125 °C) to 1.184 V (ss, 125 °C), 1.180 V at tt, so
 the untrimmed spread over these corners is −0.5 % to +0.3 %.
+
+## Layout
+
+`layout/` holds the error amplifier `bgr_amp` and the full reference `bandgap`, drawn in the
+SKY130 (`sky130A`) layers.
+
+From a terminal, in this folder:
+
+```sh
+ferroschem-cli drc layout/bandgap.gds --pdk sky130A
+ferroschem-cli lvs layout/bandgap.gds designs/bandgap.fsch --pdk sky130A
+ferroschem-cli pex layout/bandgap.gds --pdk sky130A --testbench tb/tb_bandgap_startup.fsch --plot post.png
+```
+
+KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
+reports only `rpm.1` ("Width of RPM/URPM < 1.27um") on `bandgap`, on the 0.35 µm wide poly
+resistors; KLayout's SKY130 rules accept the same shapes.
+
+The last command extracts the wiring capacitance (58 capacitors, 1.49 pF together) and runs the
+testbench twice, as drawn and with the layout. At tt both start up within a few microseconds and
+settle at the same vref.
 
 ## Ideal elements and limitations
 
@@ -265,7 +286,8 @@ the untrimmed spread over these corners is −0.5 % to +0.3 %.
   with the same devices and sizes and opens it between A1's output (vgo) and the PMOS gates
   (vg); MD1 to MD4 give vgo the load of those gates. Its operating point matches the closed-loop
   circuit (vref 1.1799 V in both at tt).
-* No layout and no parasitic extraction.
+* The specification is checked on the schematic; with the wiring capacitance of the layout only the
+  start-up run was made, at tt.
 * No Monte Carlo mismatch. Mismatch of the input pair of A1, of Q1/Q2 and of R1/R2 adds to ΔVeb
   and is multiplied by about 6.7 at the output: 1 mV of amplifier offset moves vref by 6.7 mV. A
   product would trim R2 or use a chopped or offset-cancelled amplifier.

@@ -226,6 +226,33 @@ The weakest points are the PSRR and the DC loop gain at VIN = 2.2 V and 125 °C 
 41 dB): with 400 mV of headroom the pass device is close to triode there. At 3.3 V and 3.6 V the
 PSRR is at least 55.8 dB in every corner.
 
+## Layout
+
+`layout/` holds the error amplifier `ldo_ea` and the regulator `ldo`, drawn in the SKY130
+(`sky130A`) layers. The 1 µF output capacitor COUT is an external part, so it is not drawn, and
+`lvs_ignore=open` on it in `designs/ldo.fsch` leaves it out of LVS.
+
+From a terminal, in this folder:
+
+```sh
+ferroschem-cli drc layout/ldo.gds --pdk sky130A --tool magic
+ferroschem-cli drc layout/ldo.gds --pdk sky130A --tool klayout --timeout 3600
+ferroschem-cli lvs layout/ldo.gds designs/ldo.fsch --pdk sky130A
+ferroschem-cli pex layout/ldo.gds --pdk sky130A -o ldo_extracted.spice
+```
+
+KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
+reports only `rpm.1` ("Width of RPM/URPM < 1.27um") on both, on the 0.35 µm wide poly resistors;
+KLayout's SKY130 rules accept the same shapes.
+
+KLayout's DRC of `ldo` takes about 40 minutes because of the large pass device, longer than the
+default limit of 10 minutes, hence `--timeout`.
+
+The extracted `ldo` (90 capacitors, 5.4 pF together) has no output capacitor, and without one the
+regulator oscillates. To simulate it with `--testbench`, first add `CEXT vout 0 1u` to the code
+block of a copy of the testbench. With it, `tb/tb_ldo_startup.fsch` starts up and settles at the
+same output voltage as the schematic at tt.
+
 ## Ideal elements and limitations
 
 - Ideal testbench elements: the input source VIN, the 1.2 V reference VREF (in a real chip it
@@ -241,9 +268,10 @@ PSRR is at least 55.8 dB in every corner.
 - The loop-gain testbenches cannot break the loop inside the `X1` instance, so they draw the
   regulator again from the same parts (EA, MPASS 512 × 20 µm / 0.5 µm, R1 5 µm, R2 10.3 µm).
   These sizes must be kept equal to `designs/ldo.fsch` when the design changes.
-- No layout, no parasitic extraction, no Monte Carlo mismatch. Input-pair mismatch adds offset
-  to VOUT (VOUT moves by 1.5 times the input offset); the ± 2 % window has at least 15 mV of
-  margin left for it. The amplifier and pass device are not checked for safe-operating-area or ESD.
+- The specification is checked on the schematic; with the layout only the start-up run was made,
+  at tt. No Monte Carlo mismatch: input-pair mismatch adds offset to VOUT (VOUT moves by 1.5 times
+  the input offset); the ± 2 % window has at least 15 mV of margin left for it. The amplifier and
+  pass device are not checked for safe-operating-area or ESD.
 - In dropout the gate driver saturates and the ground current rises to about 0.4 mA at 50 mA
   (tt); a current limit and thermal shutdown are not part of this design.
 - The poly-resistor model has a voltage coefficient that lets the simulator find false operating
@@ -261,6 +289,7 @@ PSRR is at least 55.8 dB in every corner.
                            capacitance; gm/Id of the NMOS and PMOS; the poly divider over temperature
     designs/ldo.fsch       the regulator (EA, MPASS, R1, R2, COUT) and its symbol ldo.fsym
     designs/ldo_ea.fsch    the error amplifier and its symbol ldo_ea.fsym
+    layout/                ldo.gds and ldo_ea.gds
     tb/                    testbenches (table above)
     results/               plots made with FerroSchem
     results.md, results.json   written by scripts/verify.py

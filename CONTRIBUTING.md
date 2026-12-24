@@ -14,6 +14,7 @@ Each circuit is a FerroSchem workspace of its own:
   README.md         what the circuit is, how it was designed, and the results
   char/             device characterization testbenches (step 1)
   designs/          the circuit and its sub-blocks: schematics (.fsch) and symbols (.fsym)
+  layout/           layouts (.gds) of the circuit and its sub-blocks, named like the schematics
   tb/               testbenches for the sub-blocks and the full circuit
   results/          plots made with FerroSchem for the README
   results.md        the verification results written by scripts/verify.py (and results.json)
@@ -30,6 +31,10 @@ Each circuit is a FerroSchem workspace of its own:
 3. **Design the full circuit** from the sub-blocks, simulate it, and check every specification.
 4. **Verify across corners.** `scripts/verify.py` runs every specification at every process,
    supply and temperature corner in `ferroschem.toml` and writes `results.md`.
+5. **Draw the layout.** One `.gds` per block in `layout/`, with the schematic's cell and pin names.
+   DRC (KLayout and Magic) and LVS (Netgen and KLayout) are run on each, and the README names every
+   message that is left and why. Parts that are not on the chip get `lvs_ignore=open` in the
+   schematic. Extract the wiring and simulate at least one testbench with it.
 
 ## Simulation rules
 
@@ -61,7 +66,7 @@ Schematics are drawn to be read:
 ## Words
 
 Describe features and methods, not products. The only tools named are the open-source ones the
-examples use: FerroSchem, ngspice and Icarus Verilog, and the SKY130 PDK.
+examples use: FerroSchem, ngspice, Icarus Verilog, Magic, Netgen and KLayout, and the SKY130 PDK.
 
 ## Licences
 

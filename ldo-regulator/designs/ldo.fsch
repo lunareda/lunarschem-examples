@@ -26,7 +26,7 @@
   (wire (from -220 60) (to -220 -150))
   (wire (from -220 -150) (to -160 -150))
   (instance "devices/lab_wire.sym" (at -120 60) (rot 0) (flip false) (prop "name" "lw5") (prop "lab" "fb"))
-  (instance "devices/capa.sym" (at 480 0) (rot 0) (flip false) (prop "name" "COUT") (prop "value" "1u") (prop "m" "1") (hidden_label 2))
+  (instance "devices/capa.sym" (at 480 0) (rot 0) (flip false) (prop "name" "COUT") (prop "value" "1u") (prop "m" "1") (prop "lvs_ignore" "open") (hidden_label 2))
   (wire (from 480 -60) (to 480 -30))
   (wire (from 480 30) (to 480 60))
   (instance "devices/gnd.sym" (at 480 60) (rot 0) (flip false) (prop "name" "lg6") (prop "lab" "0"))

@@ -216,6 +216,26 @@ single stage drives the 2 pF load directly.
 
 ![Drawn buffer: 0.8 V to 0.9 V step](results/opamp_buffer_step.png)
 
+## Layout
+
+`layout/` holds `bias`, `ota5t`, `opamp` and `opamp_buffer`, drawn in the SKY130 (`sky130A`) layers.
+
+From a terminal, in this folder:
+
+```sh
+ferroschem-cli drc layout/opamp.gds --pdk sky130A   # KLayout; Magic with --tool magic
+ferroschem-cli lvs layout/opamp.gds designs/opamp.fsch --pdk sky130A
+ferroschem-cli pex layout/opamp.gds --pdk sky130A --testbench tb/tb_opamp_ac.fsch --plot post.png
+```
+
+KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
+reports only `rpm.1` ("Width of RPM/URPM < 1.27um") on `opamp` and `opamp_buffer`, on the 0.35 µm
+wide poly resistors; KLayout's SKY130 rules accept the same shapes.
+
+The last command extracts the wiring capacitance (39 capacitors, 231 fF together, for `opamp`) and
+runs the testbench twice, as drawn and with the layout. At tt the gain and phase curves of the two
+runs lie on top of each other up to about 100 MHz, past the unity-gain frequency.
+
 ## Files
 
 | Folder | Files |
@@ -223,6 +243,7 @@ single stage drives the 2 pF load directly.
 | `char/` | `char_nfet_gmid`, `char_pfet_gmid` (gm/Id, gm·ro, Id/W), `char_nfet_output`, `char_pfet_output` (output curves), `char_passives` (RZ and CC) |
 | `designs/` | `bias` (MB), `ota5t` (5T OTA buffer), `opamp` (two-stage op-amp, ports vin, vinn, vout, vbias), `opamp_buffer` (the same op-amp as a unity-gain buffer with CL, drawn like the reference); each with a `.fsym` symbol |
 | `tb/` | `tb_bias`, `tb_ota5t_buffer`, `tb_ota5t_dc`, `tb_opamp_ac`, `tb_opamp_icmr`, `tb_opamp_swing`, `tb_opamp_cmrr`, `tb_opamp_psrr`, `tb_opamp_step`, `tb_opamp_dc`, `tb_opamp_buffer_step` |
+| `layout/` | `bias`, `ota5t`, `opamp`, `opamp_buffer` (`.gds`) |
 | `results/` | the plots in this file, made with `ferroschem-cli sim --plot`, and the schematic pictures |
 
 ## Running it
@@ -244,8 +265,8 @@ python3 ../scripts/verify.py two-stage-opamp --jobs 2  # the full specification,
 
 ## Limitations
 
-- Schematic-level simulation only: no layout, so no wiring capacitance or resistance beyond the
-  device models; the margins (PM ≥ 71°, UGF ≥ 29 MHz) leave room for it, but it is not checked.
+- The specification is checked on the schematic. With the wiring capacitance of the layout only
+  the runs named under Layout were made, at tt, and wiring resistance is not included.
 - No mismatch: there is no Monte Carlo run, so the offset in the table is the systematic part
   only; the random offset from device mismatch is not simulated.
 - Ideal testbench elements: the supply VSUP, the 10 µA reference current IREF (so the bias

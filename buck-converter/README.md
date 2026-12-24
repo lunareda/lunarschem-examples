@@ -285,6 +285,30 @@ Summary of `python3 ../scripts/verify.py buck-converter` (all checks pass):
 Each value is a `.meas` result simulated with ngspice from FerroSchem's netlist; every corner is
 listed in [results.md](results.md).
 
+## Layout
+
+`layout/` holds the blocks of the controller, drawn in the SKY130 (`sky130A`) layers:
+`gate_driver_hs`, `gate_driver_ls`, `deadtime`, `pwm_comparator`, `error_amp`, `compensator`,
+`nand2_hv` and `nor2_hv`. The assembled chip (`pwm_controller` and `buck` with its power switches)
+is not drawn, and the inductor and output capacitor are off-chip parts.
+
+From a terminal, in this folder:
+
+```sh
+ferroschem-cli drc layout/pwm_comparator.gds --pdk sky130A
+ferroschem-cli lvs layout/pwm_comparator.gds designs/pwm_comparator.fsch --pdk sky130A
+ferroschem-cli pex layout/pwm_comparator.gds --pdk sky130A --testbench tb/tb_comparator.fsch --plot post.png
+```
+
+KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
+reports only `rpm.1` ("Width of RPM/URPM < 1.27um") on `deadtime`, `pwm_comparator`, `error_amp`
+and `compensator`, on the 0.35 µm wide poly resistors; KLayout's SKY130 rules accept the same
+shapes.
+
+The last command extracts the wiring capacitance (55 capacitors, 112 fF together, for
+`pwm_comparator`) and runs the testbench twice, as drawn and with the layout. At tt the comparator
+switches off about 10 ns to 20 ns later with the layout.
+
 ## Files
 
 | Folder | Files |
@@ -292,6 +316,7 @@ listed in [results.md](results.md).
 | `designs/` | `buck` (top, as in the reference drawing), `pwm_controller`, `compensator`, `error_amp`, `pwm_comparator`, `deadtime`, `nand2_hv`, `nor2_hv`, `gate_driver_hs`, `gate_driver_ls`, and the off-chip `inductor` and `capacitor` models; each a `.fsch` with its `.fsym` |
 | `char/` | `char_ron`, `char_gate_charge`, `char_inverter_delay`, `char_mos_analog`, `char_poly_resistor`, `char_mim_cap` |
 | `tb/` | `tb_error_amp_ac`, `tb_comparator`, `tb_deadtime` (dead-time generator, drivers and switches with a 1 A load current), `tb_power_stage_ol` (open-loop power stage at fixed duty), `tb_loop_gain`, `tb_loop_gain_light`, `tb_buck_steady`, `tb_efficiency`, `tb_light_load`, `tb_load_step`, `tb_startup` |
+| `layout/` | the eight blocks named under Layout (`.gds`) |
 | `results/` | plots made with `ferroschem-cli sim --plot` and the schematic renderings |
 
 ## Limitations
@@ -301,9 +326,10 @@ listed in [results.md](results.md).
   the inductor, the output capacitor, the load and the load-step current source. The loop-gain
   benches use an averaged model of the modulator and power stage (behavioral source, ideal
   resistor), and the dead-time bench replaces the inductor by a 1 A current source.
-- No layout: no parasitic resistance, capacitance or inductance of the wiring, the package or
-  the board. Without loop inductance the switch-node edges are far faster (0.1 ns to 0.4 ns)
-  than in silicon, and there is no ringing on the switch node or the gates.
+- Only blocks have a layout, and the specification is checked on the schematic: no parasitic
+  resistance, capacitance or inductance of the wiring, the package or the board. Without loop
+  inductance the switch-node edges are far faster (0.1 ns to 0.4 ns) than in silicon, and there is
+  no ringing on the switch node or the gates.
 - No Monte Carlo mismatch. The SKY130 process corners used here move the MOSFETs only; the poly
   resistors and MIM capacitors keep their typical values at every corner, so the compensation
   time constants and the dead-time RC are not varied by these runs. A separate run of
