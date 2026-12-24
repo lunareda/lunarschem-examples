@@ -1,9 +1,10 @@
 # FerroSchem examples
 
-Five complete analog and mixed-signal circuits designed in [FerroSchem](https://ferroeda.org) on
-the open-source SkyWater SKY130 process, simulated with ngspice. Each one starts from device
-characterization, builds its sub-blocks, puts the full circuit together, and checks it against a
-written specification at seven process, supply and temperature corners.
+Six analog and mixed-signal circuits designed in [FerroSchem](https://ferroeda.org) on
+the open-source SkyWater SKY130 process, simulated with ngspice. The first five start from device
+characterization, build their sub-blocks, put the full circuit together, and check it against a
+written specification at seven process, supply and temperature corners. The sixth starts from
+Verilog and goes all the way to a chip layout.
 
 | Example | What it is | Headline results (typical, all corners pass) |
 | :--- | :--- | :--- |
@@ -12,6 +13,7 @@ written specification at seven process, supply and temperature corners.
 | [buck-converter](buck-converter/) | Synchronous step-down converter, 5 V to 1.8 V at 1 A, 1 MHz, transistor-level controller | 96 % efficiency at 0.5 A, 3 mV ripple, 61° loop phase margin |
 | [ldo-regulator](ldo-regulator/) | Low-dropout regulator, 2.2-3.6 V in, 1.8 V out, 0 to 50 mA | 95 mV dropout at 50 mA, 9 mV dip on a 1-50 mA step, 40 µA quiescent |
 | [ring-oscillator-divider](ring-oscillator-divider/) | Ring oscillator clocking a divide-by-two flip-flop, from SKY130 standard cells | 0.81 GHz clock, divides by exactly two at every corner |
+| [pwm-led-driver](pwm-led-driver/) | Pulse width modulator in Verilog, made into a standard-cell layout and placed beside a transistor output stage | 5/16 duty within 0.1 % at every corner, chip layout DRC clean and LVS matched |
 
 ![The two-stage op-amp open in FerroSchem: the circuit, and its step response in the waveform viewer](two-stage-opamp/results/ferroschem-window.png)
 
@@ -24,6 +26,9 @@ written specification at seven process, supply and temperature corners.
   `ciel` PDK manager installs with
   `ciel enable --pdk-family sky130 354ca965b3ea7bc881dc849e27f00d1e1d7a2376`. The ring oscillator
   also needs the `sky130_fd_sc_hd` standard-cell library, which that command includes.
+- For `pwm-led-driver`: Icarus Verilog for its testbench and the mixed run, and
+  [LibreLane](https://librelane.readthedocs.io) to make its digital layout again. The finished
+  layout is in the folder, so LibreLane is optional.
 
 ## Open an example
 

@@ -20,6 +20,11 @@ Each circuit is a FerroSchem workspace of its own:
   results.md        the verification results written by scripts/verify.py (and results.json)
 ```
 
+An example that starts from Verilog has `rtl/` and `test/` in place of `char/`, and the finished
+layout of each digital block in `layout/<module>/`. Its limits are `[testbenches]` in
+`ferroschem.toml`, checked by `ferroschem-cli test`, which runs the Verilog together with the circuit;
+`scripts/verify.py` runs ngspice alone and cannot.
+
 ## Design flow
 
 1. **Characterize the devices.** Sweep the transistors (and resistors, capacitors or bipolar
@@ -66,7 +71,8 @@ Schematics are drawn to be read:
 ## Words
 
 Describe features and methods, not products. The only tools named are the open-source ones the
-examples use: FerroSchem, ngspice, Icarus Verilog, Magic, Netgen and KLayout, and the SKY130 PDK.
+examples use: FerroSchem, ngspice, Icarus Verilog, LibreLane, OpenROAD, Yosys, Magic, Netgen and
+KLayout, and the SKY130 PDK.
 
 ## Licences
 

@@ -10,6 +10,7 @@ members = [
   "buck-converter",
   "ldo-regulator",
   "ring-oscillator-divider",
+  "pwm-led-driver",
 ]
 
 [pdk]
