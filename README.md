@@ -1,6 +1,6 @@
 # FerroSchem examples
 
-Six analog and mixed-signal circuits designed in [FerroSchem](https://ferroeda.org) on
+Six analog and mixed-signal circuits designed in [FerroSchem](https://ferromicro.org) on
 the open-source SkyWater SKY130 process, simulated with ngspice. The first five start from device
 characterization, build their sub-blocks, put the full circuit together, and check it against a
 written specification at seven process, supply and temperature corners. The sixth starts from
@@ -19,7 +19,7 @@ Verilog and goes all the way to a chip layout.
 
 ## What you need
 
-- FerroSchem (desktop app, web app or `ferroschem-cli`), from [ferroeda.org](https://ferroeda.org).
+- FerroSchem (desktop app, web app or `ferroschem-cli`), from [ferromicro.org](https://ferromicro.org).
 - ngspice. The FerroSchem desktop installers include it.
 - The SKY130 PDK (`sky130A`), with `$PDK_ROOT` pointing at the folder that holds it. The examples
   were checked with open_pdks snapshot `354ca965b3ea7bc881dc849e27f00d1e1d7a2376`, which the
