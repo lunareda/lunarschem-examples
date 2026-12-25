@@ -221,6 +221,10 @@ def verify_workspace(ws: Path, only: list[str] | None, jobs: int, timeout: int) 
     if only:
         for s in specs:
             s.corners = [c for c in s.corners if c in only]
+        # A limit for other corners only is not checked, so it does not fail either.
+        specs = [s for s in specs if s.corners]
+        if not specs:
+            sys.exit(f"verify: {ws.name}: no check for the corners {', '.join(only)}")
 
     netlists: dict[str, str] = {}
     for tb in sorted({s.testbench for s in specs}):
