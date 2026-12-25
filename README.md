@@ -1,10 +1,10 @@
 # FerroSchem examples
 
-Six analog and mixed-signal circuits designed in [FerroSchem](https://ferromicro.org) on
+Seven designs, analog, digital and mixed-signal, made in [FerroSchem](https://ferromicro.org) on
 the open-source SkyWater SKY130 process, simulated with ngspice. The first five start from device
 characterization, build their sub-blocks, put the full circuit together, and check it against a
 written specification at seven process, supply and temperature corners. The sixth starts from
-Verilog and goes all the way to a chip layout.
+Verilog and goes all the way to a chip layout, and the seventh is Verilog alone.
 
 | Example | What it is | Headline results (typical, all corners pass) |
 | :--- | :--- | :--- |
@@ -14,6 +14,7 @@ Verilog and goes all the way to a chip layout.
 | [ldo-regulator](ldo-regulator/) | Low-dropout regulator, 2.2-3.6 V in, 1.8 V out, 0 to 50 mA | 95 mV dropout at 50 mA, 9 mV dip on a 1-50 mA step, 40 µA quiescent |
 | [ring-oscillator-divider](ring-oscillator-divider/) | Ring oscillator clocking a divide-by-two flip-flop, from SKY130 standard cells | 0.81 GHz clock, divides by exactly two at every corner |
 | [pwm-led-driver](pwm-led-driver/) | Pulse width modulator in Verilog, made into a standard-cell layout and placed beside a transistor output stage | 5/16 duty within 0.1 % at every corner, chip layout DRC clean and LVS matched |
+| [pwm-controller](pwm-controller/) | Three pulse width modulators for a colour LED, in Verilog alone | Both testbenches pass |
 
 ![The two-stage op-amp open in FerroSchem: the circuit, and its step response in the waveform viewer](two-stage-opamp/results/ferroschem-window.png)
 

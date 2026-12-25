@@ -1,0 +1,19 @@
+# Three PWM channels in Verilog, a design without a schematic.
+
+[workspace]
+schema = 1
+
+[project]
+name = "pwm-controller"
+
+[pdk]
+name = "sky130A"
+
+[digital]
+sources = ["rtl/*.v", "tb/*.v"]
+default_testbench = "tb_pwm_rgb"
+
+[digital.layout]
+top = "pwm_rgb"
+clock_port = "clk"
+clock_period_ns = 20
