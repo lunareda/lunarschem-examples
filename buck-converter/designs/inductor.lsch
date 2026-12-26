@@ -1,0 +1,13 @@
+(lunarschem_sch
+  (version 1)
+  (wire (from 0 -100) (to 60 -100))
+  (wire (from 60 -100) (to 60 -60))
+  (wire (from 60 0) (to 60 20))
+  (wire (from 60 80) (to 60 120))
+  (wire (from 60 120) (to 0 120))
+  (text "off-chip 2.2 uH inductor model" (layer text) (at -20 -160) (rot 0) (flip false) (scale 0.25 0.25))
+  (instance "devices/iopin.sym" (at 0 -100) (rot 0) (flip false) (prop "name" "p0") (prop "lab" "p"))
+  (instance "devices/ind.sym" (at 60 -30) (rot 0) (flip false) (prop "name" "L1") (prop "value" "2.2u") (prop "m" "1") (hidden_label 2))
+  (instance "devices/res.sym" (at 60 50) (rot 0) (flip false) (prop "name" "RDCR") (prop "value" "30m") (prop "m" "1") (hidden_label 0) (hidden_label 1) (hidden_label 4))
+  (instance "devices/iopin.sym" (at 0 120) (rot 0) (flip false) (prop "name" "p3") (prop "lab" "m"))
+)

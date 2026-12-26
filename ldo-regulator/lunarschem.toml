@@ -1,0 +1,61 @@
+# LunarSchem workspace: low-dropout regulator. Paths for one machine only go in lunarschem.local.toml.
+
+[workspace]
+schema = 1
+
+[project]
+name = "ldo-regulator"
+
+[pdk]
+name = "sky130"
+corner = "tt"
+
+[libraries]
+search_paths = ["designs"]
+
+# Process, supply and temperature corners. `supply` sets `.param supply` in each testbench.
+[corners.tt]
+lib = "tt"
+temperature = 27
+supply = 3.3
+
+[corners.ss_hot]
+lib = "ss"
+temperature = 125
+supply = 2.2
+
+[corners.ss_cold]
+lib = "ss"
+temperature = -40
+supply = 2.2
+
+[corners.ff_hot]
+lib = "ff"
+temperature = 125
+supply = 3.6
+
+[corners.ff_cold]
+lib = "ff"
+temperature = -40
+supply = 3.6
+
+[corners.sf]
+lib = "sf"
+temperature = 27
+supply = 3.3
+
+[corners.fs]
+lib = "fs"
+temperature = 27
+supply = 3.3
+
+# Quick checks for `lunarschem-cli test` (the full specification is in specs.toml).
+[testbenches.load_step]
+file = "tb/tb_ldo_load_step.lsch"
+corners = ["tt"]
+limits = { "v(vout)" = { min = 1.764, max = 1.836 } }
+
+[testbenches.startup]
+file = "tb/tb_ldo_startup.lsch"
+corners = ["tt"]
+limits = { "v(vout)" = { max = 1.836 } }

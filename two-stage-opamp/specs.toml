@@ -1,17 +1,17 @@
 # Specification of the two-stage Miller op-amp. Every spec runs at all corners in
-# ferroschem.toml (tt, ss/ff at -40 and 125 degC with the supply 10 % low/high, sf, fs).
+# lunarschem.toml (tt, ss/ff at -40 and 125 degC with the supply 10 % low/high, sf, fs).
 # CL = 2 pF, IREF = 10 uA (ideal testbench source), input common mode 0.9 V unless named.
 
 [[spec]]
 name = "Open-loop DC gain"
-testbench = "tb/tb_opamp_ac.fsch"
+testbench = "tb/tb_opamp_ac.lsch"
 measure = "gain_db"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "Unity-gain frequency"
-testbench = "tb/tb_opamp_ac.fsch"
+testbench = "tb/tb_opamp_ac.lsch"
 measure = "ugf"
 unit = "MHz"
 scale = 1e-6
@@ -19,21 +19,21 @@ min = 20
 
 [[spec]]
 name = "Phase margin"
-testbench = "tb/tb_opamp_ac.fsch"
+testbench = "tb/tb_opamp_ac.lsch"
 measure = "pm"
 unit = "deg"
 min = 60
 
 [[spec]]
 name = "Open-loop gain at input common mode 0.8 V"
-testbench = "tb/tb_opamp_icmr.fsch"
+testbench = "tb/tb_opamp_icmr.lsch"
 measure = "gain_lo"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "Unity-gain frequency at input common mode 0.8 V"
-testbench = "tb/tb_opamp_icmr.fsch"
+testbench = "tb/tb_opamp_icmr.lsch"
 measure = "ugf_lo"
 unit = "MHz"
 scale = 1e-6
@@ -41,14 +41,14 @@ min = 20
 
 [[spec]]
 name = "Open-loop gain at input common mode 1.1 V"
-testbench = "tb/tb_opamp_icmr.fsch"
+testbench = "tb/tb_opamp_icmr.lsch"
 measure = "gain_hi"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "Unity-gain frequency at input common mode 1.1 V"
-testbench = "tb/tb_opamp_icmr.fsch"
+testbench = "tb/tb_opamp_icmr.lsch"
 measure = "ugf_hi"
 unit = "MHz"
 scale = 1e-6
@@ -56,35 +56,35 @@ min = 20
 
 [[spec]]
 name = "Open-loop gain at output 0.2 V"
-testbench = "tb/tb_opamp_swing.fsch"
+testbench = "tb/tb_opamp_swing.lsch"
 measure = "gain_vo_lo"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "Open-loop gain at output VDD - 0.2 V"
-testbench = "tb/tb_opamp_swing.fsch"
+testbench = "tb/tb_opamp_swing.lsch"
 measure = "gain_vo_hi"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "CMRR at 10 Hz"
-testbench = "tb/tb_opamp_cmrr.fsch"
+testbench = "tb/tb_opamp_cmrr.lsch"
 measure = "cmrr_db"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "PSRR (VDD) at 10 Hz"
-testbench = "tb/tb_opamp_psrr.fsch"
+testbench = "tb/tb_opamp_psrr.lsch"
 measure = "psrr_db"
 unit = "dB"
 min = 50
 
 [[spec]]
 name = "Slew rate, rising"
-testbench = "tb/tb_opamp_step.fsch"
+testbench = "tb/tb_opamp_step.lsch"
 measure = "sr_rise"
 unit = "V/us"
 scale = 1e-6
@@ -92,7 +92,7 @@ min = 10
 
 [[spec]]
 name = "Slew rate, falling"
-testbench = "tb/tb_opamp_step.fsch"
+testbench = "tb/tb_opamp_step.lsch"
 measure = "sr_fall"
 unit = "V/us"
 scale = 1e-6
@@ -100,7 +100,7 @@ min = 10
 
 [[spec]]
 name = "1 % settling, 0.2 V rising step"
-testbench = "tb/tb_opamp_step.fsch"
+testbench = "tb/tb_opamp_step.lsch"
 measure = "ts_rise"
 unit = "ns"
 scale = 1e9
@@ -108,7 +108,7 @@ max = 200
 
 [[spec]]
 name = "1 % settling, 0.2 V falling step"
-testbench = "tb/tb_opamp_step.fsch"
+testbench = "tb/tb_opamp_step.lsch"
 measure = "ts_fall"
 unit = "ns"
 scale = 1e9
@@ -116,14 +116,14 @@ max = 200
 
 [[spec]]
 name = "Overshoot, 0.2 V step"
-testbench = "tb/tb_opamp_step.fsch"
+testbench = "tb/tb_opamp_step.lsch"
 measure = "overshoot_pct"
 unit = "%"
 max = 5
 
 [[spec]]
 name = "Systematic input offset"
-testbench = "tb/tb_opamp_dc.fsch"
+testbench = "tb/tb_opamp_dc.lsch"
 measure = "vos"
 unit = "mV"
 scale = 1e3
@@ -132,7 +132,7 @@ max = 2
 
 [[spec]]
 name = "Supply current (bias included)"
-testbench = "tb/tb_opamp_dc.fsch"
+testbench = "tb/tb_opamp_dc.lsch"
 measure = "supply_current"
 unit = "uA"
 scale = 1e6
@@ -140,7 +140,7 @@ max = 300
 
 [[spec]]
 name = "Drawn buffer: 1 % settling, 0.1 V step"
-testbench = "tb/tb_opamp_buffer_step.fsch"
+testbench = "tb/tb_opamp_buffer_step.lsch"
 measure = "ts_1pct"
 unit = "ns"
 scale = 1e9
@@ -148,14 +148,14 @@ max = 200
 
 [[spec]]
 name = "Drawn buffer: overshoot, 0.1 V step"
-testbench = "tb/tb_opamp_buffer_step.fsch"
+testbench = "tb/tb_opamp_buffer_step.lsch"
 measure = "overshoot_pct"
 unit = "%"
 max = 5
 
 [[spec]]
 name = "5T OTA: open-loop DC gain"
-testbench = "tb/tb_ota5t_dc.fsch"
+testbench = "tb/tb_ota5t_dc.lsch"
 measure = "a0_db"
 unit = "dB"
 min = 30
@@ -163,7 +163,7 @@ note = "The single stage reaches only 35 to 40 dB, which is why a second stage f
 
 [[spec]]
 name = "5T OTA: slew rate, rising"
-testbench = "tb/tb_ota5t_buffer.fsch"
+testbench = "tb/tb_ota5t_buffer.lsch"
 measure = "sr_rise"
 unit = "V/us"
 scale = 1e-6
@@ -172,7 +172,7 @@ note = "Set from I5 / (CL + parasitics) = 30 uA / 2.3 pF = 13 V/us, measured fro
 
 [[spec]]
 name = "5T OTA: slew rate, falling"
-testbench = "tb/tb_ota5t_buffer.fsch"
+testbench = "tb/tb_ota5t_buffer.lsch"
 measure = "sr_fall"
 unit = "V/us"
 scale = 1e-6
@@ -181,7 +181,7 @@ note = "Set from I5 / (CL + parasitics) = 30 uA / 2.3 pF = 13 V/us, measured fro
 
 [[spec]]
 name = "Bias: vbias at IREF = 10 uA"
-testbench = "tb/tb_bias.fsch"
+testbench = "tb/tb_bias.lsch"
 measure = "vbias_10u"
 unit = "V"
 min = 0.5
@@ -190,7 +190,7 @@ note = "Operating-point check: the unit NMOS sits in moderate inversion, so vbia
 
 [[spec]]
 name = "Bias: tail copy (3 units) at 0.3 V drain"
-testbench = "tb/tb_bias.fsch"
+testbench = "tb/tb_bias.lsch"
 measure = "mirror_ratio"
 unit = "x IREF"
 min = 2.7

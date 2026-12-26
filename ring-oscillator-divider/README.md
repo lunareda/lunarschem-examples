@@ -7,13 +7,13 @@ simulated at transistor level with ngspice, at seven process, supply and tempera
 
 ![Ring oscillator and divide-by-two](results/schematic.png)
 
-In the FerroSchem desktop app, after pressing Run on `tb/tb_ring_divider.fsch` and descending into `X1`:
+In the LunarSchem desktop app, after pressing Run on `tb/tb_ring_divider.lsch` and descending into `X1`:
 
-![tb/tb_ring_divider.fsch after Run in FerroSchem, with the circuit above and the waveform viewer below](results/ferroschem-window.png)
+![tb/tb_ring_divider.lsch after Run in LunarSchem, with the circuit above and the waveform viewer below](results/lunarschem-window.png)
 
-The drawing is `designs/ring_divider.fsch`: three inverting delay stages `XINV1` to `XINV3` in a
+The drawing is `designs/ring_divider.lsch`: three inverting delay stages `XINV1` to `XINV3` in a
 ring (nodes `n1`, `n2`, `clk`) and the flip-flop `XDFF` (`dfxbp_1`, which has both Q and Q_N)
-clocked by `clk`, with `D` driven from `qb`. Each delay stage (`designs/dly_inv.fsch`) is a chain of
+clocked by `clk`, with `D` driven from `qb`. Each delay stage (`designs/dly_inv.lsch`) is a chain of
 seven `clkinv_1` clock inverters; the reason is given below. The cells' power pins are set by
 instance properties: VPWR = VPB = `VDD`, VGND = VNB = ground.
 
@@ -39,7 +39,7 @@ Every number is checked at all seven corners (tt; ss and ff at -40 °C and 125 �
 
 ### 1. Characterization (`char/`)
 
-**Clock inverter delay** (`char/char_inv_delay.fsch`). A `clkinv_1` (two 0.84/0.15 µm high-Vt PMOS
+**Clock inverter delay** (`char/char_inv_delay.lsch`). A `clkinv_1` (two 0.84/0.15 µm high-Vt PMOS
 in parallel, one 0.42/0.15 µm NMOS, so its rise and fall are about equal) is driven by another
 `clkinv_1` from an ideal step and loaded by one `clkinv_1` (fan-out of one, as inside a delay stage)
 or by a `clkinv_4` (fan-out of four). Delays are at half supply, averaged over rise and fall:
@@ -52,7 +52,7 @@ or by a `clkinv_4` (fan-out of four). Delays are at half supply, averaged over r
 The delay roughly triples from ff_cold to ss_cold. At 1.62 V the ss corner is slower at -40 °C
 than at 125 °C (the threshold voltage rise wins over the mobility gain).
 
-**Flip-flop clk-to-q and fastest toggle clock** (`char/char_dff_toggle.fsch`). The `dfxbp_1` is
+**Flip-flop clk-to-q and fastest toggle clock** (`char/char_dff_toggle.lsch`). The `dfxbp_1` is
 wired as a divider (D from Q_N) and clocked through a `clkinv_1` by a linear chirp that sweeps from
 0.25 GHz to 8 GHz in 40 ns. An ideal checker (two sample-and-hold pairs made of switches,
 capacitors and behavioural sources) stores `q` at every rising clock edge and compares it with
@@ -90,13 +90,13 @@ corner, because fmax × t_inv hardly changes over corners. Clock inverters (bala
 keep the clock duty cycle near 50 %. Slowing the ring with more cells, rather than with load
 capacitors, keeps sharp edges on every node, so the flip-flop's clock input switches quickly.
 
-**Delay stage** (`designs/dly_inv.fsch`, testbench `tb/tb_dly_inv.fsch`). Seven `clkinv_1` in
+**Delay stage** (`designs/dly_inv.lsch`, testbench `tb/tb_dly_inv.lsch`). Seven `clkinv_1` in
 series, loaded by the next stage as in the ring. Its delay is 202.4 ps at tt (127.7 to 388.0 ps
 over corners), so 28.9 ps per inverter: less than the 34.1 ps of the characterization because
 inside the chain each inverter sees the sharp edge of a fan-out-of-one driver. The predicted ring
 frequency 1 / (6 × 202.4 ps) is 823 MHz.
 
-**Ring alone** (`designs/ring_osc.fsch`, testbench `tb/tb_ring_osc.fsch`). 821.8 MHz at tt
+**Ring alone** (`designs/ring_osc.lsch`, testbench `tb/tb_ring_osc.lsch`). 821.8 MHz at tt
 (428 to 1302 MHz over corners), duty cycle 49.5 % to 50.4 %. The measured frequency is within
 0.2 % of the prediction from the stage delay.
 
@@ -123,7 +123,7 @@ with a margin of 1.7.
 
 ### 3. Full circuit
 
-`tb/tb_ring_divider_meas.fsch` powers up `X1` (`designs/ring_divider.fsch`) with a 5 fF load on
+`tb/tb_ring_divider_meas.lsch` powers up `X1` (`designs/ring_divider.lsch`) with a 5 fF load on
 `q` and measures after 10 ns, when every corner has started:
 
 | Quantity | tt | Over all corners |
@@ -133,7 +133,7 @@ with a margin of 1.7.
 | `clk` duty cycle | 50.0 % | 49.3 % to 50.5 % |
 | `q` duty cycle | 49.0 % | 47.9 % to 49.7 % |
 | Flip-flop clk-to-q (5 fF on `q`) | 186 ps | 116 to 370 ps |
-| Toggle margin (`tb/tb_toggle_margin.fsch`) | 4.65 | 4.30 to 5.14 |
+| Toggle margin (`tb/tb_toggle_margin.lsch`) | 4.65 | 4.30 to 5.14 |
 | Average supply current | 147.4 µA (265 µW) | 66.6 to 250.9 µA |
 
 The flip-flop's clock input lowers the ring frequency by 1.5 % against the ring alone. `q` is
@@ -141,7 +141,7 @@ slightly under 50 % because Q's rising edge comes later after its clock edge tha
 at tt, 49.0 % of the 2.47 ns q period means about 25 ps between the two clk-to-q delays. The supply current follows I = C_eff × VDD × f_clk:
 at tt, C_eff = 147.4 µA / (1.8 V × 809 MHz) = 101 fF for the 21 inverters and the flip-flop.
 
-The toggle margin is measured per corner in one deck (`tb/tb_toggle_margin.fsch`): the circuit
+The toggle margin is measured per corner in one deck (`tb/tb_toggle_margin.lsch`): the circuit
 `X1` gives `fclk`, and beside it a second `dfxbp_1` (`XREF`) on the same chirp and checker as in
 the characterization gives the flip-flop's fastest clock at the same corner. The margin is 4.30
 at the worst corner (ss_cold), close to the 5.0 predicted from the characterization (the chain
@@ -150,7 +150,7 @@ supply current was 250 µA at every corner; ff_cold drew 250.9 µA, so the bound
 200 µA at tt and 300 µA at every corner. The current scales with the clock frequency, which the
 specification allows to reach 1.5 GHz at the fast corner.
 
-The showcase testbench `tb/tb_ring_divider.fsch` runs `.tran 2p 11.5n 4n`: it saves `v(clk)` and
+The showcase testbench `tb/tb_ring_divider.lsch` runs `.tran 2p 11.5n 4n`: it saves `v(clk)` and
 `v(q)` from 4 ns, after start-up, and shows about six clock periods (11 s of simulation):
 
 ![clk and q at tt](results/waveform.png)
@@ -160,20 +160,20 @@ The showcase testbench `tb/tb_ring_divider.fsch` runs `.tran 2p 11.5n 4n`: it sa
 `hdl/ring_divider.v` is a behavioural model with the tt delays (202 ps per stage, 186 ps
 clk-to-q); `hdl/tb_ring_divider.v` checks that `q` toggles exactly once per rising `clk` edge,
 that `qb` is its complement and that the clock period is six stage delays, and stops with an
-error otherwise. Run it with Icarus Verilog through FerroSchem:
+error otherwise. Run it with Icarus Verilog through LunarSchem:
 
-    ferroschem-cli hdl sim 'hdl/*.v' --top tb_ring_divider --simulator icarus
+    lunarschem-cli hdl sim 'hdl/*.v' --top tb_ring_divider --simulator icarus
 
 ## How to run
 
-In FerroSchem, open this folder as a workspace (it sets the SKY130 PDK, the `designs` symbol
-library and the corners), open `tb/tb_ring_divider.fsch` and press Run; descend into `X1` to see
+In LunarSchem, open this folder as a workspace (it sets the SKY130 PDK, the `designs` symbol
+library and the corners), open `tb/tb_ring_divider.lsch` and press Run; descend into `X1` to see
 the circuit. The testbenches need the SKY130 PDK under `$PDK_ROOT`; the standard cells are included
 from it through the `STDCELLS` block in each testbench.
 
 From a terminal, in this folder:
 
-    ferroschem-cli test                                   # limits in ferroschem.toml
+    lunarschem-cli test                                   # limits in lunarschem.toml
     python3 ../scripts/verify.py ring-oscillator-divider  # every spec at every corner (about 15 min)
 
 ## Verification summary
@@ -207,9 +207,9 @@ From [`results.md`](results.md), written by `scripts/verify.py`:
 From a terminal, in this folder:
 
 ```sh
-ferroschem-cli drc layout/ring_divider.gds --pdk sky130A
-ferroschem-cli lvs layout/ring_divider.gds tb/tb_ring_divider.fsch --schematic-cell ring_divider --pdk sky130A
-ferroschem-cli pex layout/ring_divider.gds --pdk sky130A --testbench tb/tb_ring_divider.fsch --plot post.png
+lunarschem-cli drc layout/ring_divider.gds --pdk sky130A
+lunarschem-cli lvs layout/ring_divider.gds tb/tb_ring_divider.lsch --schematic-cell ring_divider --pdk sky130A
+lunarschem-cli pex layout/ring_divider.gds --pdk sky130A --testbench tb/tb_ring_divider.lsch --plot post.png
 ```
 
 KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC is

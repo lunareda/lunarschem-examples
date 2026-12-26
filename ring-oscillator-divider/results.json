@@ -18,7 +18,7 @@
         "fs": 33.214000000000006
       },
       "pass": true,
-      "testbench": "char/char_inv_delay.fsch",
+      "testbench": "char/char_inv_delay.lsch",
       "note": ""
     },
     {
@@ -38,7 +38,7 @@
         "fs": 65.5373
       },
       "pass": true,
-      "testbench": "char/char_inv_delay.fsch",
+      "testbench": "char/char_inv_delay.lsch",
       "note": ""
     },
     {
@@ -58,7 +58,7 @@
         "fs": 157.802
       },
       "pass": true,
-      "testbench": "char/char_dff_toggle.fsch",
+      "testbench": "char/char_dff_toggle.lsch",
       "note": ""
     },
     {
@@ -78,7 +78,7 @@
         "fs": 4.011830000000001
       },
       "pass": true,
-      "testbench": "char/char_dff_toggle.fsch",
+      "testbench": "char/char_dff_toggle.lsch",
       "note": ""
     },
     {
@@ -98,7 +98,7 @@
         "fs": 202.28
       },
       "pass": true,
-      "testbench": "tb/tb_dly_inv.fsch",
+      "testbench": "tb/tb_dly_inv.lsch",
       "note": ""
     },
     {
@@ -118,7 +118,7 @@
         "fs": 822.126
       },
       "pass": true,
-      "testbench": "tb/tb_ring_osc.fsch",
+      "testbench": "tb/tb_ring_osc.lsch",
       "note": ""
     },
     {
@@ -138,7 +138,7 @@
         "fs": 1.46795
       },
       "pass": true,
-      "testbench": "tb/tb_ring_osc.fsch",
+      "testbench": "tb/tb_ring_osc.lsch",
       "note": ""
     },
     {
@@ -158,7 +158,7 @@
         "fs": 50.4341
       },
       "pass": true,
-      "testbench": "tb/tb_ring_osc.fsch",
+      "testbench": "tb/tb_ring_osc.lsch",
       "note": ""
     },
     {
@@ -178,7 +178,7 @@
         "fs": 809.555
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": ""
     },
     {
@@ -198,7 +198,7 @@
         "fs": 2.0
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": ""
     },
     {
@@ -218,7 +218,7 @@
         "fs": 50.5404
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": ""
     },
     {
@@ -238,7 +238,7 @@
         "fs": 49.6389
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": ""
     },
     {
@@ -258,7 +258,7 @@
         "fs": 187.854
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": ""
     },
     {
@@ -278,7 +278,7 @@
         "fs": 4.95546
       },
       "pass": true,
-      "testbench": "tb/tb_toggle_margin.fsch",
+      "testbench": "tb/tb_toggle_margin.lsch",
       "note": ""
     },
     {
@@ -292,7 +292,7 @@
         "tt": 147.42499999999998
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": "the typical bound; the next spec bounds every corner"
     },
     {
@@ -312,7 +312,7 @@
         "fs": 138.279
       },
       "pass": true,
-      "testbench": "tb/tb_ring_divider_meas.fsch",
+      "testbench": "tb/tb_ring_divider_meas.lsch",
       "note": ""
     }
   ]

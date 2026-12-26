@@ -14,7 +14,7 @@ colour, and three pulse width modulators make its red, green and blue parts.
 
 Icarus Verilog is needed.
 
-    ferroschem-cli hdl test
+    lunarschem-cli hdl test
 
 In the app: open this folder as a workspace, then press **Run All** under **Tests** in the Digital
 panel. **Run** opens the waveforms of the chosen testbench, and **Beside** in the editor shows the source next

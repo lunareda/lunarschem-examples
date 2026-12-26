@@ -18,7 +18,7 @@
         "fs": 1.18035
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_dc.fsch",
+      "testbench": "tb/tb_bandgap_dc.lsch",
       "note": "1.18 V \u00b1 2 %, untrimmed"
     },
     {
@@ -32,7 +32,7 @@
         "tt": 8.02539
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_temp.fsch",
+      "testbench": "tb/tb_bandgap_temp.lsch",
       "note": "box method; the testbench sweeps temperature itself, so this runs once per process corner"
     },
     {
@@ -49,7 +49,7 @@
         "fs": 8.07659
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_temp.fsch",
+      "testbench": "tb/tb_bandgap_temp.lsch",
       "note": "the sweep sets the temperature; ss_hot runs the ss models at 1.62 V, ff_hot the ff models at 1.98 V"
     },
     {
@@ -69,7 +69,7 @@
         "fs": 1.40703
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_dc.fsch",
+      "testbench": "tb/tb_bandgap_dc.lsch",
       "note": ""
     },
     {
@@ -89,7 +89,7 @@
         "fs": 59.1251
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_psrr.fsch",
+      "testbench": "tb/tb_bandgap_psrr.lsch",
       "note": ""
     },
     {
@@ -109,7 +109,7 @@
         "fs": 26.131
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_dc.fsch",
+      "testbench": "tb/tb_bandgap_dc.lsch",
       "note": ""
     },
     {
@@ -129,7 +129,7 @@
         "fs": 0.0289698
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_dc.fsch",
+      "testbench": "tb/tb_bandgap_dc.lsch",
       "note": ""
     },
     {
@@ -149,7 +149,7 @@
         "fs": 1.18035
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_startup.fsch",
+      "testbench": "tb/tb_bandgap_startup.lsch",
       "note": ""
     },
     {
@@ -169,7 +169,7 @@
         "fs": 6.76058e-07
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_startup.fsch",
+      "testbench": "tb/tb_bandgap_startup.lsch",
       "note": ""
     },
     {
@@ -189,7 +189,7 @@
         "fs": 1.18035
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_startup_slow.fsch",
+      "testbench": "tb/tb_bandgap_startup_slow.lsch",
       "note": ""
     },
     {
@@ -209,7 +209,7 @@
         "fs": 3.00306e-06
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_startup_slow.fsch",
+      "testbench": "tb/tb_bandgap_startup_slow.lsch",
       "note": ""
     },
     {
@@ -229,7 +229,7 @@
         "fs": 71.465
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_loop.fsch",
+      "testbench": "tb/tb_bandgap_loop.lsch",
       "note": ""
     },
     {
@@ -249,7 +249,7 @@
         "fs": 54.481
       },
       "pass": true,
-      "testbench": "tb/tb_bandgap_loop.fsch",
+      "testbench": "tb/tb_bandgap_loop.lsch",
       "note": ""
     },
     {
@@ -269,7 +269,7 @@
         "fs": 75.0914
       },
       "pass": true,
-      "testbench": "tb/tb_bgr_amp_ac.fsch",
+      "testbench": "tb/tb_bgr_amp_ac.lsch",
       "note": ""
     },
     {
@@ -289,7 +289,7 @@
         "fs": 0.8130029999999999
       },
       "pass": true,
-      "testbench": "tb/tb_bgr_amp_ac.fsch",
+      "testbench": "tb/tb_bgr_amp_ac.lsch",
       "note": ""
     },
     {
@@ -309,7 +309,7 @@
         "fs": -20.9675
       },
       "pass": true,
-      "testbench": "tb/tb_bgr_amp_dc.fsch",
+      "testbench": "tb/tb_bgr_amp_dc.lsch",
       "note": ""
     }
   ]

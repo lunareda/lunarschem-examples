@@ -1,6 +1,6 @@
 # Machine-local settings and simulation output
-ferroschem.local.toml
+lunarschem.local.toml
 *.raw
 *.log
-.ferroschem/
+.lunarschem/
 __pycache__/

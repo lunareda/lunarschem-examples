@@ -1,7 +1,7 @@
 # Verification results
 
 Written by `scripts/verify.py`; do not edit by hand. Each value is the `.meas` result of
-the testbench named, simulated with ngspice from FerroSchem's netlist at every corner.
+the testbench named, simulated with ngspice from LunarSchem's netlist at every corner.
 
 | Specification | Limit | Typical (tt) | Worst case over corners | Result |
 | :--- | :---: | :---: | :---: | :---: |

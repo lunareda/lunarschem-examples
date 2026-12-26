@@ -3,7 +3,7 @@
 
 [[spec]]
 name = "Output voltage at the corner supply"
-testbench = "tb/tb_bandgap_dc.fsch"
+testbench = "tb/tb_bandgap_dc.lsch"
 measure = "vref_nom"
 unit = "V"
 min = 1.1564
@@ -12,7 +12,7 @@ note = "1.18 V ± 2 %, untrimmed"
 
 [[spec]]
 name = "Temperature coefficient, -40 to 125 °C, typical process"
-testbench = "tb/tb_bandgap_temp.fsch"
+testbench = "tb/tb_bandgap_temp.lsch"
 measure = "tc_ppm"
 unit = "ppm/°C"
 max = 30
@@ -21,7 +21,7 @@ note = "box method; the testbench sweeps temperature itself, so this runs once p
 
 [[spec]]
 name = "Temperature coefficient, -40 to 125 °C, other process corners"
-testbench = "tb/tb_bandgap_temp.fsch"
+testbench = "tb/tb_bandgap_temp.lsch"
 measure = "tc_ppm"
 unit = "ppm/°C"
 max = 60
@@ -30,7 +30,7 @@ note = "the sweep sets the temperature; ss_hot runs the ss models at 1.62 V, ff_
 
 [[spec]]
 name = "Line regulation, 1.62 to 1.98 V"
-testbench = "tb/tb_bandgap_dc.fsch"
+testbench = "tb/tb_bandgap_dc.lsch"
 measure = "line_mv_per_v"
 unit = "mV/V"
 min = -5
@@ -38,7 +38,7 @@ max = 5
 
 [[spec]]
 name = "PSRR at 1 kHz"
-testbench = "tb/tb_bandgap_psrr.fsch"
+testbench = "tb/tb_bandgap_psrr.lsch"
 measure = "psrr_1k"
 unit = "dB"
 scale = -1
@@ -46,7 +46,7 @@ min = 40
 
 [[spec]]
 name = "Supply current"
-testbench = "tb/tb_bandgap_dc.fsch"
+testbench = "tb/tb_bandgap_dc.lsch"
 measure = "idd"
 unit = "µA"
 scale = -1e6
@@ -54,63 +54,63 @@ max = 50
 
 [[spec]]
 name = "Start-up circuit released (v(st))"
-testbench = "tb/tb_bandgap_dc.fsch"
+testbench = "tb/tb_bandgap_dc.lsch"
 measure = "vst"
 unit = "V"
 max = 0.1
 
 [[spec]]
 name = "Start-up, 1 µs supply ramp: final vref (no zero-current state)"
-testbench = "tb/tb_bandgap_startup.fsch"
+testbench = "tb/tb_bandgap_startup.lsch"
 measure = "vfin"
 unit = "V"
 min = 1.15
 
 [[spec]]
 name = "Start-up, 1 µs supply ramp: vref within 1 % from 20 µs after the ramp"
-testbench = "tb/tb_bandgap_startup.fsch"
+testbench = "tb/tb_bandgap_startup.lsch"
 measure = "dev_pct"
 unit = "%"
 max = 1
 
 [[spec]]
 name = "Start-up, 1 ms supply ramp: final vref (no zero-current state)"
-testbench = "tb/tb_bandgap_startup_slow.fsch"
+testbench = "tb/tb_bandgap_startup_slow.lsch"
 measure = "vfin"
 unit = "V"
 min = 1.15
 
 [[spec]]
 name = "Start-up, 1 ms supply ramp: vref within 1 % from 20 µs after the ramp"
-testbench = "tb/tb_bandgap_startup_slow.fsch"
+testbench = "tb/tb_bandgap_startup_slow.lsch"
 measure = "dev_pct"
 unit = "%"
 max = 1
 
 [[spec]]
 name = "Loop gain at DC"
-testbench = "tb/tb_bandgap_loop.fsch"
+testbench = "tb/tb_bandgap_loop.lsch"
 measure = "loop_gain_db"
 unit = "dB"
 min = 50
 
 [[spec]]
 name = "Loop phase margin"
-testbench = "tb/tb_bandgap_loop.fsch"
+testbench = "tb/tb_bandgap_loop.lsch"
 measure = "pm_deg"
 unit = "°"
 min = 45
 
 [[spec]]
 name = "Error amplifier: DC gain"
-testbench = "tb/tb_bgr_amp_ac.fsch"
+testbench = "tb/tb_bgr_amp_ac.lsch"
 measure = "gain_db"
 unit = "dB"
 min = 60
 
 [[spec]]
 name = "Error amplifier: unity-gain frequency (core gates as load)"
-testbench = "tb/tb_bgr_amp_ac.fsch"
+testbench = "tb/tb_bgr_amp_ac.lsch"
 measure = "ugf"
 unit = "MHz"
 scale = 1e-6
@@ -118,7 +118,7 @@ min = 0.5
 
 [[spec]]
 name = "Error amplifier: systematic input offset"
-testbench = "tb/tb_bgr_amp_dc.fsch"
+testbench = "tb/tb_bgr_amp_dc.lsch"
 measure = "vos_uv"
 unit = "µV"
 min = -200

@@ -3,9 +3,9 @@
 """Check every example against its specifications, across process, voltage and temperature.
 
 For each workspace given (all of them when none is), this reads `specs.toml`, nets each
-testbench with FerroSchem (`ferroschem-cli netlist`), sets the corner the way FerroSchem's own
+testbench with LunarSchem (`lunarschem-cli netlist`), sets the corner the way LunarSchem's own
 corner runs do (model library section, `.temp`, and the `supply` and other `.param` values from
-`[corners.*]` in `ferroschem.toml`), runs ngspice in batch mode and reads the `.meas` results.
+`[corners.*]` in `lunarschem.toml`), runs ngspice in batch mode and reads the `.meas` results.
 It writes `results.md` and `results.json` in each workspace and exits non-zero when a check
 fails.
 
@@ -14,7 +14,7 @@ fails.
     python3 scripts/verify.py --corners tt        # nominal corner only (quick)
     python3 scripts/verify.py --jobs 8            # run more simulations at once
 
-Needs Python 3.11 or newer, `ferroschem-cli` and `ngspice` on PATH (or FERROSCHEM_CLI and
+Needs Python 3.11 or newer, `lunarschem-cli` and `ngspice` on PATH (or LUNARSCHEM_CLI and
 NGSPICE set), and the SKY130 PDK under $PDK_ROOT.
 """
 
@@ -74,9 +74,9 @@ def load_toml(path: Path) -> dict:
 
 
 def load_corners(ws: Path) -> dict[str, Corner]:
-    """Corners from the repository's ferroschem.toml, then the workspace's own (which win)."""
+    """Corners from the repository's lunarschem.toml, then the workspace's own (which win)."""
     corners: dict[str, Corner] = {}
-    for cfg in (ROOT / "ferroschem.toml", ws / "ferroschem.toml"):
+    for cfg in (ROOT / "lunarschem.toml", ws / "lunarschem.toml"):
         if not cfg.exists():
             continue
         for name, c in load_toml(cfg).get("corners", {}).items():
@@ -138,13 +138,13 @@ MEAS_NAME = re.compile(r"^\.meas(?:ure)?\s+\w+\s+([A-Za-z_][\w.]*)", re.M | re.I
 
 
 def ngspice_env(ngspice: str) -> dict:
-    """FerroSchem's ngspice start-up script finds its code models through FERROSCHEM_NGSPICE_LIB."""
+    """LunarSchem's ngspice start-up script finds its code models through LUNARSCHEM_NGSPICE_LIB."""
     env = dict(os.environ)
-    if "FERROSCHEM_NGSPICE_LIB" not in env:
+    if "LUNARSCHEM_NGSPICE_LIB" not in env:
         prefix = Path(ngspice).resolve().parent.parent
         for lib in (prefix / "lib" / "ngspice", prefix / "lib64" / "ngspice"):
             if lib.is_dir():
-                env["FERROSCHEM_NGSPICE_LIB"] = str(lib)
+                env["LUNARSCHEM_NGSPICE_LIB"] = str(lib)
                 break
     return env
 
@@ -210,7 +210,7 @@ def limit_text(spec: Spec) -> str:
 
 
 def verify_workspace(ws: Path, only: list[str] | None, jobs: int, timeout: int) -> bool:
-    cli = tool("FERROSCHEM_CLI", "ferroschem-cli")
+    cli = tool("LUNARSCHEM_CLI", "lunarschem-cli")
     ngspice = tool("NGSPICE", "ngspice")
     pdk_root = os.environ.get("PDK_ROOT")
     if not pdk_root:
@@ -292,7 +292,7 @@ def write_report(ws: Path, rows: list[dict], used: list[str], corners: dict, ok:
         "# Verification results",
         "",
         "Written by `scripts/verify.py`; do not edit by hand. Each value is the `.meas` result of",
-        "the testbench named, simulated with ngspice from FerroSchem's netlist at every corner.",
+        "the testbench named, simulated with ngspice from LunarSchem's netlist at every corner.",
         "",
         "| Specification | Limit | Typical (tt) | Worst case over corners | Result |",
         "| :--- | :---: | :---: | :---: | :---: |",

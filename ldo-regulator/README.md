@@ -10,11 +10,11 @@ from 0 to 50 mA.
 
 ![LDO schematic](results/schematic.png)
 
-In the FerroSchem desktop app, after pressing Run on `tb/tb_ldo_load_step.fsch` and descending into `X1`:
+In the LunarSchem desktop app, after pressing Run on `tb/tb_ldo_load_step.lsch` and descending into `X1`:
 
-![tb/tb_ldo_load_step.fsch after Run in FerroSchem, with the circuit above and the waveform viewer below](results/ferroschem-window.png)
+![tb/tb_ldo_load_step.lsch after Run in LunarSchem, with the circuit above and the waveform viewer below](results/lunarschem-window.png)
 
-`designs/ldo.fsch`: the error amplifier `EA`, the pass device `MPASS`, the output divider `R1`,
+`designs/ldo.lsch`: the error amplifier `EA`, the pass device `MPASS`, the output divider `R1`,
 `R2` and the output capacitor `COUT`. The load is part of each testbench.
 
 ## Target specification
@@ -47,12 +47,12 @@ All numbers at the tt corner, 27 °C, unless stated.
 
 | Testbench | What it measures | Result |
 | :--- | :--- | :--- |
-| `char_pass_ron.fsch` | on-resistance of one pass-device unit, `pfet_g5v0d10v5` W = 20 µm, L = 0.5 µm, at \|Vds\| = 0.1 V | 1400 Ω at \|Vgs\| = 1.4 V, 952 Ω at 1.6 V, 736 Ω at 1.8 V, 607 Ω at 2.0 V (1239 Ω at 1.6 V in the ss corner at 125 °C) |
-| `char_pass_idvd.fsch` | output curves of the same unit, \|Vgs\| = 1.4 V to 2.0 V | saturation from \|Vds\| ≈ 0.3 V to 0.5 V; at \|Vgs\| = 1.8 V the unit carries 0.65 mA at \|Vds\| = 1.5 V |
-| `char_pass_cgate.fsch` | gate capacitance of the whole pass device (512 units) at a mid-load bias, from the corner frequency of a 10 kΩ gate resistor | 13.0 pF |
-| `char_nfet_gmid.fsch` | gm/Id of `nfet_g5v0d10v5` 5 µm / 1 µm (input pair, mirrors), from two devices 1 mV apart | Vgs = 0.81 V at 1 µA; gm/Id = 18.2 /V at 1 µA, 15.2 /V at 3 µA, 10.0 /V at 10 µA |
-| `char_pfet_gmid.fsch` | gm/Id of `pfet_g5v0d10v5` 5 µm / 1 µm (gate-driver input M6) | \|Vgs\| = 1.06 V at 1 µA; gm/Id = 15.5 /V at 1 µA, 11.2 /V at 3 µA, 6.3 /V at 10 µA |
-| `char_res_divider.fsch` | the output divider (0.35 µm wide `res_xhigh_po`) from -40 °C to 125 °C | R1 (5 µm) = 29.2 kΩ, R2 (10.3 µm) = 59.4 kΩ: 2.00 kΩ per square plus about 0.6 kΩ for the two contacts; -1370 ppm/K; the ratio R2/(R1+R2) moves by only -760 ppm over 165 K |
+| `char_pass_ron.lsch` | on-resistance of one pass-device unit, `pfet_g5v0d10v5` W = 20 µm, L = 0.5 µm, at \|Vds\| = 0.1 V | 1400 Ω at \|Vgs\| = 1.4 V, 952 Ω at 1.6 V, 736 Ω at 1.8 V, 607 Ω at 2.0 V (1239 Ω at 1.6 V in the ss corner at 125 °C) |
+| `char_pass_idvd.lsch` | output curves of the same unit, \|Vgs\| = 1.4 V to 2.0 V | saturation from \|Vds\| ≈ 0.3 V to 0.5 V; at \|Vgs\| = 1.8 V the unit carries 0.65 mA at \|Vds\| = 1.5 V |
+| `char_pass_cgate.lsch` | gate capacitance of the whole pass device (512 units) at a mid-load bias, from the corner frequency of a 10 kΩ gate resistor | 13.0 pF |
+| `char_nfet_gmid.lsch` | gm/Id of `nfet_g5v0d10v5` 5 µm / 1 µm (input pair, mirrors), from two devices 1 mV apart | Vgs = 0.81 V at 1 µA; gm/Id = 18.2 /V at 1 µA, 15.2 /V at 3 µA, 10.0 /V at 10 µA |
+| `char_pfet_gmid.lsch` | gm/Id of `pfet_g5v0d10v5` 5 µm / 1 µm (gate-driver input M6) | \|Vgs\| = 1.06 V at 1 µA; gm/Id = 15.5 /V at 1 µA, 11.2 /V at 3 µA, 6.3 /V at 10 µA |
+| `char_res_divider.lsch` | the output divider (0.35 µm wide `res_xhigh_po`) from -40 °C to 125 °C | R1 (5 µm) = 29.2 kΩ, R2 (10.3 µm) = 59.4 kΩ: 2.00 kΩ per square plus about 0.6 kΩ for the two contacts; -1370 ppm/K; the ratio R2/(R1+R2) moves by only -760 ppm over 165 K |
 
 The 5 V devices have high thresholds (about 0.8 V for the NMOS and 1.06 V for the PMOS at
 1 µA), which shapes the whole design: at VIN = 2.2 V a PMOS input pair biased at the 1.2 V
@@ -99,7 +99,7 @@ which gives about 75° of phase margin at no load and at 1 mA (simulated 75.7° 
 50 mA the devices leave weak inversion and the first-stage output pole starts to count, and the
 margin drops to 64° (worst corner 58°).
 
-### 4. Error amplifier (`designs/ldo_ea.fsch`)
+### 4. Error amplifier (`designs/ldo_ea.lsch`)
 
 ![Error amplifier](results/schematic_ea.png)
 
@@ -128,7 +128,7 @@ margin drops to 64° (worst corner 58°).
   leakage of M8 at 125 °C into pass-device current that the 20 µA divider has to absorb, so K
   is not made larger.
 
-The amplifier on its own (`tb/tb_ldo_ea_ac.fsch`, loaded with the 13 pF gate capacitance) has
+The amplifier on its own (`tb/tb_ldo_ea_ac.lsch`, loaded with the 13 pF gate capacitance) has
 38 dB of gain and a 62 MHz unity-gain frequency; with its input 100 mV below the reference it
 pulls the gate to 0.48 V (2.8 V of source-gate drive at VIN = 3.3 V, 1.86 V at VIN = 2.2 V and
 125 °C).
@@ -149,7 +149,7 @@ centred on 1.8 V.
 Quiescent current at no load is 40 µA: divider 20 µA, bias reference 6.6 µA, tail 12.7 µA,
 start-up pull-up 0.6 µA. The output stays between 1.782 V and 1.821 V (-1.0 % to +1.2 %) over
 0 to 50 mA, 2.2 V to 3.6 V and all corners. The load step is the showcase testbench
-`tb/tb_ldo_load_step.fsch` (1 mA to 50 mA in 100 ns at 10 µs, ten times faster than the 1 µs
+`tb/tb_ldo_load_step.lsch` (1 mA to 50 mA in 100 ns at 10 µs, ten times faster than the 1 µs
 target): the output dips 9.4 mV, recovers within a microsecond to its new value 8.4 mV lower
 (the load regulation), and does not ring.
 
@@ -157,7 +157,7 @@ target): the output dips 9.4 mV, recovers within a microsecond to its new value 
 
 ![Loop gain at 50 mA](results/loop_gain_50ma.png)
 
-The loop gain at 50 mA (`tb/tb_ldo_loop_50ma.fsch`): 52 dB at DC, the output pole near 5 kHz,
+The loop gain at 50 mA (`tb/tb_ldo_loop_50ma.lsch`): 52 dB at DC, the output pole near 5 kHz,
 unity gain at 2.3 MHz with 64° of margin; the phase reaches -180° only near 11 MHz, about 20 dB
 below unity gain.
 
@@ -169,30 +169,30 @@ below unity gain.
 
 ## Open and run it
 
-In FerroSchem, open the folder `ldo-regulator` as a workspace (it has its own
-`ferroschem.toml`), open `tb/tb_ldo_load_step.fsch` and press Run. The waveform viewer shows
+In LunarSchem, open the folder `ldo-regulator` as a workspace (it has its own
+`lunarschem.toml`), open `tb/tb_ldo_load_step.lsch` and press Run. The waveform viewer shows
 `v(vout)` and the load current `i(vprobe)`; descend into `X1` to see the regulator. Every other
 testbench runs the same way. From a shell, with `PDK_ROOT` pointing at the folder that holds
 `sky130A`:
 
     cd ldo-regulator
-    ferroschem-cli test                                # quick checks in ferroschem.toml
+    lunarschem-cli test                                # quick checks in lunarschem.toml
     python3 ../scripts/verify.py ldo-regulator --jobs 2   # the whole specification, 7 corners
 
 | Testbench | Analysis | Checks |
 | :--- | :--- | :--- |
-| `tb/tb_ldo_load_step.fsch` | transient, 40 µs (showcase) | undershoot, settling |
-| `tb/tb_ldo_load_reg.fsch` | slow load ramp 0, 1 mA, 50 mA | output range, load regulation, quiescent and ground current |
-| `tb/tb_ldo_line_reg.fsch` | slow VIN ramp 2.2 V to 3.6 V at 50 mA | line regulation, output range |
-| `tb/tb_ldo_dropout.fsch` | slow VIN ramp down at 50 mA | dropout |
-| `tb/tb_ldo_psrr.fsch` | AC from VIN to VOUT at 50 mA | PSRR |
-| `tb/tb_ldo_loop_0ma.fsch`, `_1ma`, `_50ma` | AC, loop broken at the EA's + input | loop gain, unity-gain frequency, phase margin |
-| `tb/tb_ldo_startup.fsch` | VIN ramp from 0 V in 100 µs | start-up time and overshoot |
-| `tb/tb_ldo_ea_dc.fsch`, `tb/tb_ldo_ea_ac.fsch` | error amplifier alone | gate-drive range, gain, unity-gain frequency |
+| `tb/tb_ldo_load_step.lsch` | transient, 40 µs (showcase) | undershoot, settling |
+| `tb/tb_ldo_load_reg.lsch` | slow load ramp 0, 1 mA, 50 mA | output range, load regulation, quiescent and ground current |
+| `tb/tb_ldo_line_reg.lsch` | slow VIN ramp 2.2 V to 3.6 V at 50 mA | line regulation, output range |
+| `tb/tb_ldo_dropout.lsch` | slow VIN ramp down at 50 mA | dropout |
+| `tb/tb_ldo_psrr.lsch` | AC from VIN to VOUT at 50 mA | PSRR |
+| `tb/tb_ldo_loop_0ma.lsch`, `_1ma`, `_50ma` | AC, loop broken at the EA's + input | loop gain, unity-gain frequency, phase margin |
+| `tb/tb_ldo_startup.lsch` | VIN ramp from 0 V in 100 µs | start-up time and overshoot |
+| `tb/tb_ldo_ea_dc.lsch`, `tb/tb_ldo_ea_ac.lsch` | error amplifier alone | gate-drive range, gain, unity-gain frequency |
 
 ## Verification summary
 
-Every limit at the seven corners of `ferroschem.toml` (tt, ss and ff at -40 °C and 125 °C, sf,
+Every limit at the seven corners of `lunarschem.toml` (tt, ss and ff at -40 °C and 125 °C, sf,
 fs; VIN = 3.3 V, 2.2 V at the ss corners and 3.6 V at the ff corners). The table is copied from
 [results.md](results.md), which `scripts/verify.py` writes with the value at every corner.
 
@@ -230,15 +230,15 @@ PSRR is at least 55.8 dB in every corner.
 
 `layout/` holds the error amplifier `ldo_ea` and the regulator `ldo`, drawn in the SKY130
 (`sky130A`) layers. The 1 µF output capacitor COUT is an external part, so it is not drawn, and
-`lvs_ignore=open` on it in `designs/ldo.fsch` leaves it out of LVS.
+`lvs_ignore=open` on it in `designs/ldo.lsch` leaves it out of LVS.
 
 From a terminal, in this folder:
 
 ```sh
-ferroschem-cli drc layout/ldo.gds --pdk sky130A --tool magic
-ferroschem-cli drc layout/ldo.gds --pdk sky130A --tool klayout --timeout 3600
-ferroschem-cli lvs layout/ldo.gds designs/ldo.fsch --pdk sky130A
-ferroschem-cli pex layout/ldo.gds --pdk sky130A -o ldo_extracted.spice
+lunarschem-cli drc layout/ldo.gds --pdk sky130A --tool magic
+lunarschem-cli drc layout/ldo.gds --pdk sky130A --tool klayout --timeout 3600
+lunarschem-cli lvs layout/ldo.gds designs/ldo.lsch --pdk sky130A
+lunarschem-cli pex layout/ldo.gds --pdk sky130A -o ldo_extracted.spice
 ```
 
 KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
@@ -250,7 +250,7 @@ default limit of 10 minutes, hence `--timeout`.
 
 The extracted `ldo` (90 capacitors, 5.4 pF together) has no output capacitor, and without one the
 regulator oscillates. To simulate it with `--testbench`, first add `CEXT vout 0 1u` to the code
-block of a copy of the testbench. With it, `tb/tb_ldo_startup.fsch` starts up and settles at the
+block of a copy of the testbench. With it, `tb/tb_ldo_startup.lsch` starts up and settles at the
 same output voltage as the schematic at tt.
 
 ## Ideal elements and limitations
@@ -260,14 +260,14 @@ same output voltage as the schematic at tt.
   sources and resistors), the 0 V probe VPROBE, the loop-break inductor, capacitor and
   sign-inverting source of the loop-gain testbenches, the slow servo and the 13 pF load of the
   amplifier's AC testbench.
-- COUT (1 µF) is drawn in `designs/ldo.fsch`, as in the reference drawing, but it is an
+- COUT (1 µF) is drawn in `designs/ldo.lsch`, as in the reference drawing, but it is an
   off-chip part and an ideal capacitor. The closed-loop testbenches use it without ESR (the worst
   case for stability); the loop-gain testbenches use 10 mΩ, the low end of the 10 mΩ to 50 mΩ
   range. Its zero (16 MHz at 10 mΩ, 3.2 MHz at 50 mΩ) lies above the loop's unity-gain
   frequency, so more ESR only adds phase margin.
 - The loop-gain testbenches cannot break the loop inside the `X1` instance, so they draw the
   regulator again from the same parts (EA, MPASS 512 × 20 µm / 0.5 µm, R1 5 µm, R2 10.3 µm).
-  These sizes must be kept equal to `designs/ldo.fsch` when the design changes.
+  These sizes must be kept equal to `designs/ldo.lsch` when the design changes.
 - The specification is checked on the schematic; with the layout only the start-up run was made,
   at tt. No Monte Carlo mismatch: input-pair mismatch adds offset to VOUT (VOUT moves by 1.5 times
   the input offset); the ± 2 % window has at least 15 mV of margin left for it. The amplifier and
@@ -283,13 +283,13 @@ same output voltage as the schematic at tt.
 
 ## Files
 
-    ferroschem.toml        workspace: PDK, symbol search path, corners, quick testbench checks
+    lunarschem.toml        workspace: PDK, symbol search path, corners, quick testbench checks
     specs.toml             the specification (23 limits)
     char/                  characterization: pass-device on-resistance, output curves and gate
                            capacitance; gm/Id of the NMOS and PMOS; the poly divider over temperature
-    designs/ldo.fsch       the regulator (EA, MPASS, R1, R2, COUT) and its symbol ldo.fsym
-    designs/ldo_ea.fsch    the error amplifier and its symbol ldo_ea.fsym
+    designs/ldo.lsch       the regulator (EA, MPASS, R1, R2, COUT) and its symbol ldo.lsym
+    designs/ldo_ea.lsch    the error amplifier and its symbol ldo_ea.lsym
     layout/                ldo.gds and ldo_ea.gds
     tb/                    testbenches (table above)
-    results/               plots made with FerroSchem
+    results/               plots made with LunarSchem
     results.md, results.json   written by scripts/verify.py

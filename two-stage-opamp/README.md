@@ -9,19 +9,19 @@ every process, supply and temperature corner.
 
 ![Two-stage op-amp, drawn as a unity-gain buffer driving CL](results/schematic.png)
 
-In the FerroSchem desktop app, after pressing Run on `tb/tb_opamp_buffer_step.fsch` and descending into `X1`:
+In the LunarSchem desktop app, after pressing Run on `tb/tb_opamp_buffer_step.lsch` and descending into `X1`:
 
-![tb/tb_opamp_buffer_step.fsch after Run in FerroSchem, with the circuit above and the waveform viewer below](results/ferroschem-window.png)
+![tb/tb_opamp_buffer_step.lsch after Run in LunarSchem, with the circuit above and the waveform viewer below](results/lunarschem-window.png)
 
-The drawing above is `designs/opamp_buffer.fsch`: the op-amp wired as a unity-gain buffer, with
+The drawing above is `designs/opamp_buffer.lsch`: the op-amp wired as a unity-gain buffer, with
 `vout` fed back to the gate of M1 and the 2 pF load CL drawn in. The same circuit with the
-inverting input brought out as a port (`vinn`) and no load is `designs/opamp.fsch`, which the
+inverting input brought out as a port (`vinn`) and no load is `designs/opamp.lsch`, which the
 open-loop testbenches use. Both have the same devices and sizes.
 
 ## Specification
 
 Targets were set from the application (a buffer or feedback amplifier driving an on-chip 2 pF load
-at 1.8 V) before the design. Every number is checked at all seven corners in `ferroschem.toml`:
+at 1.8 V) before the design. Every number is checked at all seven corners in `lunarschem.toml`:
 tt, ss and ff at −40 °C and 125 °C with the supply 10 % low (ss) or high (ff), sf and fs.
 The reference current is 10 µA and the input common mode 0.9 V unless a row says otherwise.
 
@@ -96,7 +96,7 @@ and of the mirror PMOS (40/0.5 µm, nf = 4). The NMOS unit at Vgs = 0.65 V carri
 resistor (W = 0.35 µm, L = 2.15 µm) is 3.09 kΩ and the 22 µm × 22 µm MIM capacitor 0.98 pF at
 tt.
 
-### 2. Bias generator (`designs/bias.fsch`)
+### 2. Bias generator (`designs/bias.lsch`)
 
 A diode-connected NMOS, MB, takes the reference current from the testbench (IREF = 10 µA, an
 ideal current source from VDD) and sets `vbias`. MB is the unit device, W/L = 8/1 µm: at 10 µA
@@ -107,7 +107,7 @@ nine units (90 µA), so every current tracks IREF and, through MB, the process.
 copy of the tail held at 0.3 V drain, the lowest the tail sees: it carries 2.88 × IREF, the
 missing 4 % being channel-length modulation between 0.3 V and the 0.66 V of MB.
 
-### 3. First stage as a 5-transistor OTA (`designs/ota5t.fsch`)
+### 3. First stage as a 5-transistor OTA (`designs/ota5t.lsch`)
 
 ![Five-transistor OTA, drawn as a buffer](results/ota5t_schematic.png)
 
@@ -131,7 +131,7 @@ enough, which is why a second stage follows.
 
 ![5T OTA buffer step response](results/ota5t_buffer.png)
 
-### 4. Two-stage amplifier (`designs/opamp.fsch`)
+### 4. Two-stage amplifier (`designs/opamp.lsch`)
 
 The first stage is kept as it is, and a second stage and Miller compensation are added:
 
@@ -223,9 +223,9 @@ single stage drives the 2 pF load directly.
 From a terminal, in this folder:
 
 ```sh
-ferroschem-cli drc layout/opamp.gds --pdk sky130A   # KLayout; Magic with --tool magic
-ferroschem-cli lvs layout/opamp.gds designs/opamp.fsch --pdk sky130A
-ferroschem-cli pex layout/opamp.gds --pdk sky130A --testbench tb/tb_opamp_ac.fsch --plot post.png
+lunarschem-cli drc layout/opamp.gds --pdk sky130A   # KLayout; Magic with --tool magic
+lunarschem-cli lvs layout/opamp.gds designs/opamp.lsch --pdk sky130A
+lunarschem-cli pex layout/opamp.gds --pdk sky130A --testbench tb/tb_opamp_ac.lsch --plot post.png
 ```
 
 KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
@@ -241,15 +241,15 @@ runs lie on top of each other up to about 100 MHz, past the unity-gain frequency
 | Folder | Files |
 | :--- | :--- |
 | `char/` | `char_nfet_gmid`, `char_pfet_gmid` (gm/Id, gm·ro, Id/W), `char_nfet_output`, `char_pfet_output` (output curves), `char_passives` (RZ and CC) |
-| `designs/` | `bias` (MB), `ota5t` (5T OTA buffer), `opamp` (two-stage op-amp, ports vin, vinn, vout, vbias), `opamp_buffer` (the same op-amp as a unity-gain buffer with CL, drawn like the reference); each with a `.fsym` symbol |
+| `designs/` | `bias` (MB), `ota5t` (5T OTA buffer), `opamp` (two-stage op-amp, ports vin, vinn, vout, vbias), `opamp_buffer` (the same op-amp as a unity-gain buffer with CL, drawn like the reference); each with a `.lsym` symbol |
 | `tb/` | `tb_bias`, `tb_ota5t_buffer`, `tb_ota5t_dc`, `tb_opamp_ac`, `tb_opamp_icmr`, `tb_opamp_swing`, `tb_opamp_cmrr`, `tb_opamp_psrr`, `tb_opamp_step`, `tb_opamp_dc`, `tb_opamp_buffer_step` |
 | `layout/` | `bias`, `ota5t`, `opamp`, `opamp_buffer` (`.gds`) |
-| `results/` | the plots in this file, made with `ferroschem-cli sim --plot`, and the schematic pictures |
+| `results/` | the plots in this file, made with `lunarschem-cli sim --plot`, and the schematic pictures |
 
 ## Running it
 
-Open this folder in FerroSchem as a workspace (it reads `ferroschem.toml` and finds the SKY130
-PDK through `$PDK_ROOT`). Open a testbench, for example `tb/tb_opamp_buffer_step.fsch`, and
+Open this folder in LunarSchem as a workspace (it reads `lunarschem.toml` and finds the SKY130
+PDK through `$PDK_ROOT`). Open a testbench, for example `tb/tb_opamp_buffer_step.lsch`, and
 press Run; the waveform viewer shows `vin` and `vout`, and descending into `X1` shows the
 transistor-level circuit. The analyses and measurements are dot commands in each testbench's
 SPICE block, so Run needs no other setup.
@@ -257,9 +257,9 @@ SPICE block, so Run needs no other setup.
 From a terminal, inside this folder:
 
 ```sh
-ferroschem-cli check                                   # workspace settings
-ferroschem-cli test                                    # the [testbenches.*] limits
-ferroschem-cli sim tb/tb_opamp_ac.fsch --plot ac.png --signal 'v(vout)'
+lunarschem-cli check                                   # workspace settings
+lunarschem-cli test                                    # the [testbenches.*] limits
+lunarschem-cli sim tb/tb_opamp_ac.lsch --plot ac.png --signal 'v(vout)'
 python3 ../scripts/verify.py two-stage-opamp --jobs 2  # the full specification, all corners
 ```
 

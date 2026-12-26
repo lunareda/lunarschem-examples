@@ -9,9 +9,9 @@ state.
 
 ![Bandgap schematic](results/schematic.png)
 
-In the FerroSchem desktop app, after pressing Run on `tb/tb_bandgap_temp.fsch` and descending into `X1`:
+In the LunarSchem desktop app, after pressing Run on `tb/tb_bandgap_temp.lsch` and descending into `X1`:
 
-![tb/tb_bandgap_temp.fsch after Run in FerroSchem, with the circuit above and the waveform viewer below](results/ferroschem-window.png)
+![tb/tb_bandgap_temp.lsch after Run in LunarSchem, with the circuit above and the waveform viewer below](results/lunarschem-window.png)
 
 ## Specification
 
@@ -20,15 +20,15 @@ without trimming) before the circuit was sized.
 
 | Parameter | Target | Testbench |
 | :--- | :--- | :--- |
-| Output voltage | 1.18 V ± 2 % at every corner, untrimmed | `tb/tb_bandgap_dc.fsch` |
-| Temperature coefficient, −40 to 125 °C (box method) | ≤ 30 ppm/°C typical, ≤ 60 ppm/°C other process corners | `tb/tb_bandgap_temp.fsch` |
-| Line regulation, 1.62 to 1.98 V | ≤ 5 mV/V | `tb/tb_bandgap_dc.fsch` |
-| PSRR at 1 kHz | ≥ 40 dB | `tb/tb_bandgap_psrr.fsch` |
-| Start-up after a 1 µs and a 1 ms supply ramp | within 1 % of the final value 20 µs after the ramp, never stuck at zero current | `tb/tb_bandgap_startup.fsch`, `tb/tb_bandgap_startup_slow.fsch` |
-| Start-up circuit released in operation | v(st) ≤ 0.1 V | `tb/tb_bandgap_dc.fsch` |
-| Loop stability | phase margin ≥ 45°, loop gain ≥ 50 dB | `tb/tb_bandgap_loop.fsch` |
-| Supply current | ≤ 50 µA | `tb/tb_bandgap_dc.fsch` |
-| Error amplifier | gain ≥ 60 dB, unity-gain frequency ≥ 0.5 MHz with the core as load, systematic offset within ±200 µV | `tb/tb_bgr_amp_ac.fsch`, `tb/tb_bgr_amp_dc.fsch` |
+| Output voltage | 1.18 V ± 2 % at every corner, untrimmed | `tb/tb_bandgap_dc.lsch` |
+| Temperature coefficient, −40 to 125 °C (box method) | ≤ 30 ppm/°C typical, ≤ 60 ppm/°C other process corners | `tb/tb_bandgap_temp.lsch` |
+| Line regulation, 1.62 to 1.98 V | ≤ 5 mV/V | `tb/tb_bandgap_dc.lsch` |
+| PSRR at 1 kHz | ≥ 40 dB | `tb/tb_bandgap_psrr.lsch` |
+| Start-up after a 1 µs and a 1 ms supply ramp | within 1 % of the final value 20 µs after the ramp, never stuck at zero current | `tb/tb_bandgap_startup.lsch`, `tb/tb_bandgap_startup_slow.lsch` |
+| Start-up circuit released in operation | v(st) ≤ 0.1 V | `tb/tb_bandgap_dc.lsch` |
+| Loop stability | phase margin ≥ 45°, loop gain ≥ 50 dB | `tb/tb_bandgap_loop.lsch` |
+| Supply current | ≤ 50 µA | `tb/tb_bandgap_dc.lsch` |
+| Error amplifier | gain ≥ 60 dB, unity-gain frequency ≥ 0.5 MHz with the core as load, systematic offset within ±200 µV | `tb/tb_bgr_amp_ac.lsch`, `tb/tb_bgr_amp_dc.lsch` |
 
 The output target was centred on 1.18 V rather than the textbook 1.2 V after the PNP
 characterization: the zero-tempco point of this PNP model lies there (see the design story). Supply corners are the repository's: 1.62 V at
@@ -68,7 +68,7 @@ grounded stays at vref = 0.09 V for the whole 60 µs, so the start-up branch is 
 All numbers are at the tt corner and 27 °C unless stated; open each testbench and press Run to
 reproduce them.
 
-**PNP** (`char/char_pnp_veb.fsch`): `pnp_05v5` with the 0.68 µm × 0.68 µm emitter, 4 µA into a 1×
+**PNP** (`char/char_pnp_veb.lsch`): `pnp_05v5` with the 0.68 µm × 0.68 µm emitter, 4 µA into a 1×
 and an 8× device, temperature swept.
 
 | | −40 °C | 27 °C | 125 °C | slope |
@@ -85,7 +85,7 @@ The small device also has about 80 mV more Veb, which the amplifier's input stag
 
 ![PNP emitter voltages](results/char_pnp_veb.png)
 
-**Poly resistors** (`char/char_poly_res.fsch`), 1 V across each:
+**Poly resistors** (`char/char_poly_res.lsch`), 1 V across each:
 
 | Resistor | Device | Value at 27 °C | Temperature coefficient |
 | :--- | :--- | :---: | :---: |
@@ -100,7 +100,7 @@ the core, the temperature sweep converged to a wrong operating point at one temp
 early run, while the linear high-sheet model converged everywhere. RS only pulls a node up, so it
 uses the compact extra-high resistor.
 
-**PMOS mirror** (`char/char_pmos_mirror.fsch`): a diode at 4 µA mirrored into a drain swept from
+**PMOS mirror** (`char/char_pmos_mirror.lsch`): a diode at 4 µA mirrored into a drain swept from
 0 to 1.8 V. M1 and M2 have their drains at about 0.78 V (Vsd ≈ 1.0 V), M3 at vref (Vsd = 0.62 V
 at 1.8 V, 0.44 V at 1.62 V). The output current at a drain of 1.37 V against 0.78 V:
 
@@ -115,7 +115,7 @@ needed for headroom: the same diode in the standard `pfet_01v8` needs Vsg = 1.10
 −40 °C), which would put vg at 0.39 V with a 1.62 V supply, below what the amplifier's input pair
 needs; the low-threshold device needs 0.77 V there, leaving vg at 0.85 V.
 
-**Amplifier transistors** (`char/char_nfet_amp.fsch`), diode-connected at their bias:
+**Amplifier transistors** (`char/char_nfet_amp.lsch`), diode-connected at their bias:
 
 | Device | −40 °C | 27 °C | 125 °C | at ss, 125 °C |
 | :--- | :---: | :---: | :---: | :---: |
@@ -127,7 +127,7 @@ core current is higher there). In the circuit the tail node then sits at 0.21 V 
 case (ss, 125 °C), above the 0.14 V saturation voltage of the tail transistor M5; at ss and
 −40 °C it sits at 0.34 V and the output vg at 0.86 V, so M2 keeps 0.53 V across it.
 
-### 2. Error amplifier A1 (`designs/bgr_amp.fsch`)
+### 2. Error amplifier A1 (`designs/bgr_amp.lsch`)
 
 ![Error amplifier](results/bgr_amp.png)
 
@@ -137,7 +137,7 @@ needs when M3/M4 run at the core's current density. They do: M7 (gate on the out
 device as M1 to M3 of the core) copies the core current, the M6/M5 mirror (8 µm : 12 µm) makes
 the tail 1.5 times that, and each load (3 units against 4 units in a core branch) carries 0.75 of
 the core current. The systematic offset is therefore small at every supply and temperature:
-−22 µV at tt, −39 to +7 µV over the corners (`tb/tb_bgr_amp_dc.fsch`), and A1 needs no bias
+−22 µV at tt, −39 to +7 µV over the corners (`tb/tb_bgr_amp_dc.lsch`), and A1 needs no bias
 reference of its own. The price is that A1 is off in the zero-current state, which the start-up
 circuit handles.
 
@@ -151,12 +151,12 @@ Gain obtained: a plain five-transistor stage gives gm2/(gds2 + gds4) =
 75.4 µS / 0.77 µS = 98 (40 dB) at this bias. Because the tail current follows the output through
 M7, the common-mode path of the stage is a second, positive feedback loop with a gain just below
 one, and the low-frequency gain measured with the core gates as load is 75 dB at tt and 67 to
-76 dB over the corners (`tb/tb_bgr_amp_ac.fsch`). Unity-gain frequency: 0.96 MHz at tt. Since
+76 dB over the corners (`tb/tb_bgr_amp_ac.lsch`). Unity-gain frequency: 0.96 MHz at tt. Since
 A1's DC operating point depends on its own output, the amplifier testbenches hold the output at
 the gate voltage of a 4 µA core PMOS (vrep) with a servo that acts at DC only (E1 through LS, CS);
 the input common mode comes from a PNP at the core current.
 
-### 3. Core (`designs/bandgap.fsch`)
+### 3. Core (`designs/bandgap.lsch`)
 
 * **Current.** I = 4.2 µA per branch at 27 °C. Budget: 3 branches (12.6 µA), A1 (M7 4.2 µA plus
   tail 6.3 µA), start-up resistor (3 µA): 26 µA, and 34 µA at 125 °C where the PTAT current is
@@ -165,7 +165,7 @@ the input common mode comes from a PNP at the core current.
 * **R2.** First order, R2/R1 = −(dVeb/dT) / (dΔVeb/dT) = 1.59 / 0.208 = 7.6. In the circuit Q3
   runs at the PTAT current, not at a fixed 4 µA, so its Veb falls more slowly: the temperature
   testbench shows v(e3) going from 0.880 V to 0.634 V (−1.49 mV/K) and the PTAT voltage across R2
-  from 0.300 V to 0.546 V (+1.49 mV/K). Sweeping the length of R2 in `tb/tb_bandgap_temp.fsch`
+  from 0.300 V to 0.546 V (+1.49 mV/K). Sweeping the length of R2 in `tb/tb_bandgap_temp.lsch`
   gives the smallest box tempco at L = 192.5 µm (95.0 kΩ, R2/R1 = 6.71): 8 ppm/°C, with
   vref = 1.180 V. ±2.5 µm changes the tempco to 17 to 21 ppm/°C.
 * **PMOS.** `pfet_01v8_lvt`, 4 × 32 µm / 8 µm per branch, each in two 16 µm fingers (`nf=2`). A
@@ -176,22 +176,22 @@ the input common mode comes from a PNP at the core current.
 * **Start-up.** RS = 600 kΩ pulls st up (3 µA); MS1 (1 / 1) and MS2 (1 / 0.5) are small NMOS.
 * **Compensation.** None is added. The dominant pole is at vg: A1's output resistance times the
   gates of M1 to M3 and M7. The loop gain is 72 dB, the unity-gain frequency 0.79 MHz and the
-  phase margin 54° at tt (`tb/tb_bandgap_loop.fsch`); the next poles are at the mirror node d1
+  phase margin 54° at tt (`tb/tb_bandgap_loop.lsch`); the next poles are at the mirror node d1
   of A1 and at nodes a and b.
 
 ### 4. Full circuit
 
-Temperature sweep at tt (`tb/tb_bandgap_temp.fsch`, the testbench opened for the screenshots):
+Temperature sweep at tt (`tb/tb_bandgap_temp.lsch`, the testbench opened for the screenshots):
 vref changes by 1.5 mV over −40 to 125 °C (8.0 ppm/°C); v(x1.e3) is the emitter of Q3 and vptat
 the voltage across R2.
 
 ![vref, Veb of Q3 and the PTAT voltage versus temperature](results/vref_temp.png)
 ![vref versus temperature, zoomed](results/vref_temp_zoom.png)
 
-Start-up with a 1 µs ramp (`tb/tb_bandgap_startup.fsch`): vref overshoots to 1.42 to 1.55 V
+Start-up with a 1 µs ramp (`tb/tb_bandgap_startup.lsch`): vref overshoots to 1.42 to 1.55 V
 (1.48 V at tt) while the start-up branch still pulls vg down, and is within 1 % of its final
 value 2.3 to 3.1 µs after the ramp starts at every corner. With a 1 ms ramp
-(`tb/tb_bandgap_startup_slow.fsch`) vref reaches 1.1 V when the supply passes about 1.2 V and is
+(`tb/tb_bandgap_startup_slow.lsch`) vref reaches 1.1 V when the supply passes about 1.2 V and is
 settled when the ramp ends.
 
 ![Start-up](results/startup.png)
@@ -201,19 +201,19 @@ phase margin where the magnitude crosses 0 dB):
 
 ![Loop gain](results/loop_gain.png)
 
-Supply rejection (`tb/tb_bandgap_psrr.fsch`, magnitude of vref for 1 V on the supply): −59.5 dB
+Supply rejection (`tb/tb_bandgap_psrr.lsch`, magnitude of vref for 1 V on the supply): −59.5 dB
 from DC to 10 kHz at tt, −24 dB at 1 MHz.
 
 ![PSRR](results/psrr.png)
 
-Supply sweep (`tb/tb_bandgap_dc.fsch`): 1.32 mV/V from 1.62 to 1.98 V at tt.
+Supply sweep (`tb/tb_bandgap_dc.lsch`): 1.32 mV/V from 1.62 to 1.98 V at tt.
 
 ![vref versus supply](results/line.png)
 
 ## Open and run it
 
-In FerroSchem: open this folder (`bandgap-reference`) as a workspace, open
-`tb/tb_bandgap_temp.fsch` and press Run; the waveform panel shows vref, the emitter of Q3 and the
+In LunarSchem: open this folder (`bandgap-reference`) as a workspace, open
+`tb/tb_bandgap_temp.lsch` and press Run; the waveform panel shows vref, the emitter of Q3 and the
 PTAT voltage over temperature. Descend into X1 to see the circuit. Every other testbench runs the
 same way.
 
@@ -221,14 +221,14 @@ From a terminal, with the SKY130 PDK under `$PDK_ROOT`:
 
 ```sh
 cd bandgap-reference
-ferroschem-cli test                                   # limits in ferroschem.toml
+lunarschem-cli test                                   # limits in lunarschem.toml
 python3 ../scripts/verify.py bandgap-reference --jobs 2   # every specification at every corner
 ```
 
 ## Verification summary
 
 From [results.md](results.md), written by `scripts/verify.py`: every specification at the seven
-corners of `ferroschem.toml` (tt; ss and ff at 125 °C and −40 °C with the supply at 1.62 V and
+corners of `lunarschem.toml` (tt; ss and ff at 125 °C and −40 °C with the supply at 1.62 V and
 1.98 V; sf and fs). The temperature-sweep testbench sets its own temperature, so the tempco runs
 once per process corner: tt, sf and fs at 1.8 V, ss at 1.62 V (the `ss_hot` corner) and ff at
 1.98 V (`ff_hot`).
@@ -263,9 +263,9 @@ SKY130 (`sky130A`) layers.
 From a terminal, in this folder:
 
 ```sh
-ferroschem-cli drc layout/bandgap.gds --pdk sky130A
-ferroschem-cli lvs layout/bandgap.gds designs/bandgap.fsch --pdk sky130A
-ferroschem-cli pex layout/bandgap.gds --pdk sky130A --testbench tb/tb_bandgap_startup.fsch --plot post.png
+lunarschem-cli drc layout/bandgap.gds --pdk sky130A
+lunarschem-cli lvs layout/bandgap.gds designs/bandgap.lsch --pdk sky130A
+lunarschem-cli pex layout/bandgap.gds --pdk sky130A --testbench tb/tb_bandgap_startup.lsch --plot post.png
 ```
 
 KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
@@ -282,7 +282,7 @@ settle at the same vref.
   characterization benches and of the amplifier benches (IQ, IR); the DC servo E1, LS, CS of the
   amplifier benches; the loop-break elements LB, CB, VINJ; the behavioural source BPTAT that
   forms vref − v(e3) for the plot; the 1 pF load CL on vref; the 0 V ammeters VM2, VM8.
-* The loop has to be opened inside the circuit, so `tb/tb_bandgap_loop.fsch` redraws the core
+* The loop has to be opened inside the circuit, so `tb/tb_bandgap_loop.lsch` redraws the core
   with the same devices and sizes and opens it between A1's output (vgo) and the PMOS gates
   (vg); MD1 to MD4 give vgo the load of those gates. Its operating point matches the closed-loop
   circuit (vref 1.1799 V in both at tt).

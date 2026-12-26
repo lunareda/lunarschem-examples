@@ -1,6 +1,6 @@
-# FerroSchem examples
+# LunarSchem examples
 
-Seven designs, analog, digital and mixed-signal, made in [FerroSchem](https://ferromicro.org) on
+Seven designs, analog, digital and mixed-signal, made in [LunarSchem](https://lunareda.org) on
 the open-source SkyWater SKY130 process, simulated with ngspice. The first five start from device
 characterization, build their sub-blocks, put the full circuit together, and check it against a
 written specification at seven process, supply and temperature corners. The sixth starts from
@@ -16,12 +16,12 @@ Verilog and goes all the way to a chip layout, and the seventh is Verilog alone.
 | [pwm-led-driver](pwm-led-driver/) | Pulse width modulator in Verilog, made into a standard-cell layout and placed beside a transistor output stage | 5/16 duty within 0.1 % at every corner, chip layout DRC clean and LVS matched |
 | [pwm-controller](pwm-controller/) | Three pulse width modulators for a colour LED, in Verilog alone | Both testbenches pass |
 
-![The two-stage op-amp open in FerroSchem: the circuit, and its step response in the waveform viewer](two-stage-opamp/results/ferroschem-window.png)
+![The two-stage op-amp open in LunarSchem: the circuit, and its step response in the waveform viewer](two-stage-opamp/results/lunarschem-window.png)
 
 ## What you need
 
-- FerroSchem (desktop app, web app or `ferroschem-cli`), from [ferromicro.org](https://ferromicro.org).
-- ngspice. The FerroSchem desktop installers include it.
+- LunarSchem (desktop app, web app or `lunarschem-cli`), from [lunareda.org](https://lunareda.org).
+- ngspice. The LunarSchem desktop installers include it.
 - The SKY130 PDK (`sky130A`), with `$PDK_ROOT` pointing at the folder that holds it. The examples
   were checked with open_pdks snapshot `354ca965b3ea7bc881dc849e27f00d1e1d7a2376`, which the
   `ciel` PDK manager installs with
@@ -33,8 +33,8 @@ Verilog and goes all the way to a chip layout, and the seventh is Verilog alone.
 
 ## Open an example
 
-1. Open an example's folder in FerroSchem as a workspace (Open Workspace... on the Start page,
-   or `ferroschem-desktop <folder>`).
+1. Open an example's folder in LunarSchem as a workspace (Open Workspace... on the Start page,
+   or `lunarschem-desktop <folder>`).
 2. Open a testbench in its `tb/` folder and press Run. The waveforms open below the schematic.
 3. Right-click the circuit instance (`X1`) and choose Descend into Subcircuit to see the circuit
    and probe its nets.
@@ -44,8 +44,8 @@ characterization runs, and links its verification results.
 
 ## Layouts
 
-Each example has a `layout/` folder with GDS layouts of its blocks. Open one in FerroSchem to view
-it, and use Checks there for DRC, LVS and parasitic extraction, or run `ferroschem-cli drc`, `lvs`
+Each example has a `layout/` folder with GDS layouts of its blocks. Open one in LunarSchem to view
+it, and use Checks there for DRC, LVS and parasitic extraction, or run `lunarschem-cli drc`, `lvs`
 and `pex`: each README has the commands and the results. These need Magic, Netgen or KLayout:
 
 | Check | Tools |
@@ -62,11 +62,11 @@ python3 scripts/verify.py ldo-regulator      # one example
 python3 scripts/verify.py --corners tt       # nominal corner only, quicker
 ```
 
-`verify.py` nets each testbench with `ferroschem-cli`, sets the corner the way FerroSchem's own
-corner runs do (model section, temperature and supply from `ferroschem.toml`), runs ngspice and
+`verify.py` nets each testbench with `lunarschem-cli`, sets the corner the way LunarSchem's own
+corner runs do (model section, temperature and supply from `lunarschem.toml`), runs ngspice and
 compares every `.meas` result with the limits in the example's `specs.toml`. It writes
-`results.md` in each example. Inside an example, `ferroschem-cli test` runs the quicker signal
-checks listed under `[testbenches]` in its `ferroschem.toml`.
+`results.md` in each example. Inside an example, `lunarschem-cli test` runs the quicker signal
+checks listed under `[testbenches]` in its `lunarschem.toml`.
 
 ## What these examples do not cover
 

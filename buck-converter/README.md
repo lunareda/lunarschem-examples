@@ -9,18 +9,18 @@ drivers. The reference voltage and the 1 MHz ramp are ideal testbench sources.
 
 ![Buck converter: power stage, output filter, divider and PWM controller](results/schematic.png)
 
-In the FerroSchem desktop app, after pressing Run on `tb/tb_buck_steady.fsch` and descending into `X1`:
+In the LunarSchem desktop app, after pressing Run on `tb/tb_buck_steady.lsch` and descending into `X1`:
 
-![tb/tb_buck_steady.fsch after Run in FerroSchem, with the circuit above and the waveform viewer below](results/ferroschem-window.png)
+![tb/tb_buck_steady.lsch after Run in LunarSchem, with the circuit above and the waveform viewer below](results/lunarschem-window.png)
 
-The PWM controller (`designs/pwm_controller.fsch`) one level down:
+The PWM controller (`designs/pwm_controller.lsch`) one level down:
 
 ![PWM controller: error amplifier, PWM comparator, dead-time generator and gate drivers](results/controller.png)
 
 ## Target specification
 
 The converter supplies a 1.8 V rail from a 5 V input. All numbers are checked at every corner
-in `ferroschem.toml`: tt, ss and ff at −40 °C and 125 °C, sf and fs at 27 °C; `supply` is the
+in `lunarschem.toml`: tt, ss and ff at −40 °C and 125 °C, sf and fs at 27 °C; `supply` is the
 input voltage, 5.0 V nominal, 4.5 V at the ss corners and 5.5 V at the ff corners (a 5 V rail
 ± 10 %).
 
@@ -65,20 +65,20 @@ Inductor and capacitor at 5 V in, 1.8 V out (duty cycle D = 0.36), 1 MHz:
   well below the 18 mV limit;
 - LC resonance f0 = 1/(2π√(LC)) = 15.6 kHz; ESR zero 1/(2π·ESR·C) = 680 kHz.
 
-The inductor (`designs/inductor.fsch`: 2.2 µH with 30 mΩ winding resistance) and the capacitor
-(`designs/capacitor.fsch`: 47 µF with 5 mΩ ESR) are drawn with their own symbols so the top
+The inductor (`designs/inductor.lsch`: 2.2 µH with 30 mΩ winding resistance) and the capacitor
+(`designs/capacitor.lsch`: 47 µF with 5 mΩ ESR) are drawn with their own symbols so the top
 schematic matches the reference drawing. They and `RLOAD` are ideal elements.
 
 ### 1. Device characterization (`char/`)
 
 | Bench | What it measures | Result (tt, 27 °C unless noted) |
 | :--- | :--- | :--- |
-| `char_ron.fsch` | on-resistance at full gate drive (\|Vgs\| = VIN), Vds = 0.1 V, −40 °C to 125 °C, for a 20 µm unit and for the full switches | NMOS 1690 Ω·µm (2256 at 125 °C), PMOS 4685 Ω·µm (5921 at 125 °C); MN 42 mΩ / 56 mΩ, MP 78 mΩ / 99 mΩ at 27 / 125 °C; worst case (ss, 4.5 V, 125 °C) MN 80 mΩ, MP 120 mΩ |
-| `char_gate_charge.fsch` | gate charge from 0 V to full drive at a load current of one 20 µm unit at 0.5 A | NMOS 9.8 fC/µm, PMOS 8.4 fC/µm |
-| `char_inverter_delay.fsch` | 5 V inverter (Wp = 2 Wn, L = 0.5 µm) driving 8 times its size | 0.22 ns / 0.25 ns (fall / rise); 0.34 ns / 0.39 ns at ss, 125 °C |
-| `char_mos_analog.fsch` | threshold (Id = 100 nA·W/L) and gm/Id at 5 µA for the amplifier devices | Vth: NMOS 0.78 V, PMOS 1.02 V (0.68 V / 0.89 V at ss, 125 °C); gm/Id: NMOS 1.5/2 at 5 µA 4.9 V⁻¹, PMOS 4 × 5/1 at 5 µA 14.4 V⁻¹ |
-| `char_poly_resistor.fsch` | xhigh poly, W = 0.35 µm, 100 squares, −40 °C to 125 °C | 2004 Ω/square, −1380 ppm/K |
-| `char_mim_cap.fsch` | MIM capacitor 25 µm × 25 µm at 1 MHz | 1.27 pF, 2.03 fF/µm² |
+| `char_ron.lsch` | on-resistance at full gate drive (\|Vgs\| = VIN), Vds = 0.1 V, −40 °C to 125 °C, for a 20 µm unit and for the full switches | NMOS 1690 Ω·µm (2256 at 125 °C), PMOS 4685 Ω·µm (5921 at 125 °C); MN 42 mΩ / 56 mΩ, MP 78 mΩ / 99 mΩ at 27 / 125 °C; worst case (ss, 4.5 V, 125 °C) MN 80 mΩ, MP 120 mΩ |
+| `char_gate_charge.lsch` | gate charge from 0 V to full drive at a load current of one 20 µm unit at 0.5 A | NMOS 9.8 fC/µm, PMOS 8.4 fC/µm |
+| `char_inverter_delay.lsch` | 5 V inverter (Wp = 2 Wn, L = 0.5 µm) driving 8 times its size | 0.22 ns / 0.25 ns (fall / rise); 0.34 ns / 0.39 ns at ss, 125 °C |
+| `char_mos_analog.lsch` | threshold (Id = 100 nA·W/L) and gm/Id at 5 µA for the amplifier devices | Vth: NMOS 0.78 V, PMOS 1.02 V (0.68 V / 0.89 V at ss, 125 °C); gm/Id: NMOS 1.5/2 at 5 µA 4.9 V⁻¹, PMOS 4 × 5/1 at 5 µA 14.4 V⁻¹ |
+| `char_poly_resistor.lsch` | xhigh poly, W = 0.35 µm, 100 squares, −40 °C to 125 °C | 2004 Ω/square, −1380 ppm/K |
+| `char_mim_cap.lsch` | MIM capacitor 25 µm × 25 µm at 1 MHz | 1.27 pF, 2.03 fF/µm² |
 
 The PMOS needs 2.8 times the width of the NMOS for the same on-resistance.
 
@@ -93,8 +93,8 @@ P(W) = I²rms · D · (Ron·W)/W + Qg/W · W · VIN · f · 1.2
 minimum, W = √(I²rms·D·Ron·W / (1.2·Qg/W·VIN·f)), is at 96 mm for the PMOS (D = 0.36) and
 71 mm for the NMOS (1 − D = 0.64). That model leaves out the body-diode conduction in the dead
 time and the switch-node capacitance, which also grow with width, so the widths were chosen with
-the full converter (`tb_efficiency.fsch`, 0.5 A, tt, with `mult` of MP and MN changed in
-`designs/buck.fsch`):
+the full converter (`tb_efficiency.lsch`, 0.5 A, tt, with `mult` of MP and MN changed in
+`designs/buck.lsch`):
 
 | MP width | MN width | Loss at 0.5 A | Efficiency |
 | :---: | :---: | :---: | :---: |
@@ -112,7 +112,7 @@ tt: MP conduction 7.7 mW, MN conduction 7.3 mW, inductor winding 8.2 mW, gate dr
 body diodes in the two dead times about 9 mW; the rest is switching and controller bias,
 matching the 38 mW above.
 
-### 3. Gate drivers (`gate_driver_hs.fsch`, `gate_driver_ls.fsch`)
+### 3. Gate drivers (`gate_driver_hs.lsch`, `gate_driver_ls.lsch`)
 
 Four inverters each, each stage 5 to 8 times wider than the one before (a fan-out-of-8 stage
 takes 0.2 ns to 0.4 ns, so the chain adds about 1 ns); the last stage drives a gate 12 to 14
@@ -124,9 +124,9 @@ rises: the switch-node edge couples through MN's gate-drain capacitance into MN'
 1.8 mm NMOS in the high-side driver and 0.8 mm in the low-side driver, that bounce reached
 0.73 V at tt; 0.6 mm in the high-side driver brought it to 0.50 V at tt but still 0.77 V at the
 fs corner, above the threshold. The sizes above keep it below 0.47 V at every corner
-(`tb_deadtime.fsch`, `ls_bounce`).
+(`tb_deadtime.lsch`, `ls_bounce`).
 
-### 4. Dead-time generator (`deadtime.fsch`)
+### 4. Dead-time generator (`deadtime.lsch`)
 
 Break-before-make with gate sensing. A switch may turn on only after the other switch's gate
 has been seen off:
@@ -143,7 +143,7 @@ dead time on top of the sensing and the driver delay. Without the RC the dead ti
 directly. Result at 1 A (a MOSFET counts as off below |Vgs| = 0.5 V): 11 ns and 16 ns at tt,
 10 ns to 26 ns over all corners.
 
-### 5. PWM comparator (`pwm_comparator.fsch`)
+### 5. PWM comparator (`pwm_comparator.lsch`)
 
 PMOS input pair (2 × 5/0.5 µm each, inputs 0.5 V to 1.6 V) with an NMOS mirror load, a
 common-source gain stage and two inverters. A poly resistor (65 µm, 371 kΩ) sets the bias,
@@ -152,7 +152,7 @@ ramp crossing `vc` to the output edge, with the 1 V/µs ramp: 4 ns to 8 ns, agai
 limit; the residual offset makes one corner switch 0.2 ns before the crossing. At 1 MHz a
 delay of a few ns is a duty-cycle offset that the integrator removes.
 
-### 6. Error amplifier (`error_amp.fsch`)
+### 6. Error amplifier (`error_amp.lsch`)
 
 Two-stage Miller amplifier: PMOS input pair M1/M2 (4 × 5/1 µm each) for the 0.6 V input
 common-mode level, NMOS mirror M3/M4 (1.5/2), NMOS gain stage M6 (4 × 1.5/2) with a PMOS current
@@ -168,7 +168,7 @@ tail, the gate of M6 sits at the mirror voltage (no systematic offset).
 Simulated with a 5 pF load: 58.5 dB DC gain (53 dB worst case), phase margin 87° (77° worst
 case).
 
-### 7. Type III compensation (`compensator.fsch`)
+### 7. Type III compensation (`compensator.lsch`)
 
 The network sits around the error amplifier: R1 (the upper divider resistor, in the top
 schematic) and R3 + C3 from `vout` to the inverting input `fb`, R4 + C1 and C2 from `vc` back to
@@ -189,7 +189,7 @@ Above f0 the power stage with its modulator falls as 5·(f0/f)², and between fz
 compensator rises as 2π·f·R4·C3, so the crossover is at
 fc ≈ 5·f0²·2π·R4·C3 = 5 × (15.6 kHz)² × 2π × 794 kΩ × 10.1 pF ≈ 61 kHz.
 
-The loop gain is measured in `tb_loop_gain.fsch` (1 A) and `tb_loop_gain_light.fsch` (0.1 A):
+The loop gain is measured in `tb_loop_gain.lsch` (1 A) and `tb_loop_gain_light.lsch` (0.1 A):
 the transistor-level compensator and the poly divider drive an averaged model of the PWM and the
 power stage (a behavioral source V = 5·(vc − 0.5 V) for the modulator with the feed-forward
 ramp, 55 mΩ average switch resistance, the inductor and capacitor models and the load). The loop
@@ -203,38 +203,38 @@ load-step response below agrees: a single dip and a recovery without ringing.
 
 ### 8. Full circuit
 
-`designs/buck.fsch` connects MP, MN, L1, COUT, RLOAD, R1, R2 and the controller exactly as in
+`designs/buck.lsch` connects MP, MN, L1, COUT, RLOAD, R1, R2 and the controller exactly as in
 the reference drawing. The closed-loop benches start near steady state: `.ic` holds `vout` at
 1.8 V, the gates off and `vc` at its steady value while the operating point is computed, and
 sets the switch node 30 mΩ × (valley current) above `vout`, which starts the inductor at the
 valley of its ripple. The output starts within a few mV of its final value instead of going
 through a 140 µs start-up.
 
-Steady state at 1 A (`tb_buck_steady.fsch`, the bench for the screenshot; it simulates 16 µs and
+Steady state at 1 A (`tb_buck_steady.lsch`, the bench for the screenshot; it simulates 16 µs and
 keeps the last 6 µs): switch node, inductor current and output.
 
 ![Steady state at 1 A: sw, inductor current, vout](results/steady_state.png)
 
-Load step 0.25 A → 0.75 A at 40 µs (`tb_load_step.fsch`): the output dips 25 mV (1.4 %), as
+Load step 0.25 A → 0.75 A at 40 µs (`tb_load_step.lsch`): the output dips 25 mV (1.4 %), as
 ΔI/(2π·fc·C) = 0.5 A / (2π × 68.6 kHz × 47 µF) = 25 mV predicts, and is back within 0.5 % of
 1.8 V 20 µs after the step (1.5 % undershoot and 1.790 V after 20 µs in the worst corner).
 
 ![Load step: vout](results/load_step.png)
 
-Start-up with the reference ramped from 0 to 0.6 V in 100 µs (`tb_startup.fsch`); the
+Start-up with the reference ramped from 0 to 0.6 V in 100 µs (`tb_startup.lsch`); the
 compensation capacitors start discharged. The output starts rising once `vc` reaches the ramp
 valley (about 18 µs), tracks the reference and settles with less than 0.5 % overshoot; the
 inductor peaks at 2.1 A while it charges the output capacitor.
 
 ![Start-up: vout, inductor current and reference](results/startup.png)
 
-## Open and run it in FerroSchem
+## Open and run it in LunarSchem
 
 1. Install the SKY130 PDK (`sky130A`, open_pdks) and point `PDK_ROOT` at the folder that
    holds it.
 2. Open the `buck-converter` folder as a workspace (File > Open Workspace). The workspace file
-   `ferroschem.toml` sets the PDK, the library path `designs` and the corners.
-3. Open `tb/tb_buck_steady.fsch` and press Run. The waveform panel shows `v(x1.sw)`,
+   `lunarschem.toml` sets the PDK, the library path `designs` and the corners.
+3. Open `tb/tb_buck_steady.lsch` and press Run. The waveform panel shows `v(x1.sw)`,
    `i(l.x1.xl1.l1)` (the inductor current) and `v(vout)`. Descend into `X1` to see the
    converter. The run takes about 20 s.
 4. The other benches work the same way; the measured values (`.meas`) appear in the
@@ -243,8 +243,8 @@ inductor peaks at 2.1 A while it charges the output capacitor.
 From the command line, in this folder:
 
 ```sh
-ferroschem-cli check                                   # workspace settings
-ferroschem-cli test                                    # quick signal limits at tt (about 1 minute)
+lunarschem-cli check                                   # workspace settings
+lunarschem-cli test                                    # quick signal limits at tt (about 1 minute)
 python3 ../scripts/verify.py buck-converter --jobs 2   # every spec at every corner
 ```
 
@@ -282,7 +282,7 @@ Summary of `python3 ../scripts/verify.py buck-converter` (all checks pass):
 | High-side switch MP on-resistance at 125 degC | ≤ 130 mOhm | 98.7 mOhm | 82.8 to 120.4 mOhm | pass |
 | Low-side switch MN on-resistance at 125 degC | ≤ 90 mOhm | 56.4 mOhm | 40.9 to 80.1 mOhm | pass |
 
-Each value is a `.meas` result simulated with ngspice from FerroSchem's netlist; every corner is
+Each value is a `.meas` result simulated with ngspice from LunarSchem's netlist; every corner is
 listed in [results.md](results.md).
 
 ## Layout
@@ -295,9 +295,9 @@ is not drawn, and the inductor and output capacitor are off-chip parts.
 From a terminal, in this folder:
 
 ```sh
-ferroschem-cli drc layout/pwm_comparator.gds --pdk sky130A
-ferroschem-cli lvs layout/pwm_comparator.gds designs/pwm_comparator.fsch --pdk sky130A
-ferroschem-cli pex layout/pwm_comparator.gds --pdk sky130A --testbench tb/tb_comparator.fsch --plot post.png
+lunarschem-cli drc layout/pwm_comparator.gds --pdk sky130A
+lunarschem-cli lvs layout/pwm_comparator.gds designs/pwm_comparator.lsch --pdk sky130A
+lunarschem-cli pex layout/pwm_comparator.gds --pdk sky130A --testbench tb/tb_comparator.lsch --plot post.png
 ```
 
 KLayout's DRC is clean and LVS matches (Netgen and KLayout) for every layout here. Magic's DRC
@@ -313,11 +313,11 @@ switches off about 10 ns to 20 ns later with the layout.
 
 | Folder | Files |
 | :--- | :--- |
-| `designs/` | `buck` (top, as in the reference drawing), `pwm_controller`, `compensator`, `error_amp`, `pwm_comparator`, `deadtime`, `nand2_hv`, `nor2_hv`, `gate_driver_hs`, `gate_driver_ls`, and the off-chip `inductor` and `capacitor` models; each a `.fsch` with its `.fsym` |
+| `designs/` | `buck` (top, as in the reference drawing), `pwm_controller`, `compensator`, `error_amp`, `pwm_comparator`, `deadtime`, `nand2_hv`, `nor2_hv`, `gate_driver_hs`, `gate_driver_ls`, and the off-chip `inductor` and `capacitor` models; each a `.lsch` with its `.lsym` |
 | `char/` | `char_ron`, `char_gate_charge`, `char_inverter_delay`, `char_mos_analog`, `char_poly_resistor`, `char_mim_cap` |
 | `tb/` | `tb_error_amp_ac`, `tb_comparator`, `tb_deadtime` (dead-time generator, drivers and switches with a 1 A load current), `tb_power_stage_ol` (open-loop power stage at fixed duty), `tb_loop_gain`, `tb_loop_gain_light`, `tb_buck_steady`, `tb_efficiency`, `tb_light_load`, `tb_load_step`, `tb_startup` |
 | `layout/` | the eight blocks named under Layout (`.gds`) |
-| `results/` | plots made with `ferroschem-cli sim --plot` and the schematic renderings |
+| `results/` | plots made with `lunarschem-cli sim --plot` and the schematic renderings |
 
 ## Limitations
 
@@ -333,7 +333,7 @@ switches off about 10 ns to 20 ns later with the layout.
 - No Monte Carlo mismatch. The SKY130 process corners used here move the MOSFETs only; the poly
   resistors and MIM capacitors keep their typical values at every corner, so the compensation
   time constants and the dead-time RC are not varied by these runs. A separate run of
-  `tb_loop_gain.fsch` at tt with every poly resistor 20 % longer or shorter and every MIM
+  `tb_loop_gain.lsch` at tt with every poly resistor 20 % longer or shorter and every MIM
   capacitor 10 % wider or narrower moved the crossover to 54 kHz to 85 kHz and the phase margin
   to 52° to 61° (gain margin at least 15.7 dB).
 - No reverse recovery of the body diodes in the models, so the turn-on loss of the high-side
@@ -344,5 +344,5 @@ switches off about 10 ns to 20 ns later with the layout.
 - The closed-loop benches start from initial conditions near steady state, with the control
   voltage of the tt corner. Where the steady control voltage differs most, at ss and 125 °C
   (0.913 V against 0.893 V), the output is still settling in the measured window: 1.786 V at 1 A
-  in `tb_buck_steady.fsch` against 1.799 V after 100 µs. The accuracy figures above are
+  in `tb_buck_steady.lsch` against 1.799 V after 100 µs. The accuracy figures above are
   therefore slightly pessimistic at that corner.

@@ -18,7 +18,7 @@
         "fs": 1.79688
       },
       "pass": true,
-      "testbench": "tb/tb_buck_steady.fsch",
+      "testbench": "tb/tb_buck_steady.lsch",
       "note": ""
     },
     {
@@ -38,7 +38,7 @@
         "fs": 3.04388
       },
       "pass": true,
-      "testbench": "tb/tb_buck_steady.fsch",
+      "testbench": "tb/tb_buck_steady.lsch",
       "note": ""
     },
     {
@@ -58,7 +58,7 @@
         "fs": 1.79814
       },
       "pass": true,
-      "testbench": "tb/tb_efficiency.fsch",
+      "testbench": "tb/tb_efficiency.lsch",
       "note": ""
     },
     {
@@ -78,7 +78,7 @@
         "fs": 1.79893
       },
       "pass": true,
-      "testbench": "tb/tb_light_load.fsch",
+      "testbench": "tb/tb_light_load.lsch",
       "note": ""
     },
     {
@@ -98,7 +98,7 @@
         "fs": 95.7676
       },
       "pass": true,
-      "testbench": "tb/tb_efficiency.fsch",
+      "testbench": "tb/tb_efficiency.lsch",
       "note": ""
     },
     {
@@ -118,7 +118,7 @@
         "fs": 1.36893
       },
       "pass": true,
-      "testbench": "tb/tb_load_step.fsch",
+      "testbench": "tb/tb_load_step.lsch",
       "note": ""
     },
     {
@@ -138,7 +138,7 @@
         "fs": 1.79047
       },
       "pass": true,
-      "testbench": "tb/tb_load_step.fsch",
+      "testbench": "tb/tb_load_step.lsch",
       "note": "within 1 % of 1.8 V 20 us after the step, a stricter form of the 50 us recovery target"
     },
     {
@@ -158,7 +158,7 @@
         "fs": 1.80259
       },
       "pass": true,
-      "testbench": "tb/tb_startup.fsch",
+      "testbench": "tb/tb_startup.lsch",
       "note": ""
     },
     {
@@ -178,7 +178,7 @@
         "fs": 0.110029
       },
       "pass": true,
-      "testbench": "tb/tb_startup.fsch",
+      "testbench": "tb/tb_startup.lsch",
       "note": ""
     },
     {
@@ -198,7 +198,7 @@
         "fs": 68.5602
       },
       "pass": true,
-      "testbench": "tb/tb_loop_gain.fsch",
+      "testbench": "tb/tb_loop_gain.lsch",
       "note": ""
     },
     {
@@ -218,7 +218,7 @@
         "fs": 60.6381
       },
       "pass": true,
-      "testbench": "tb/tb_loop_gain.fsch",
+      "testbench": "tb/tb_loop_gain.lsch",
       "note": ""
     },
     {
@@ -238,7 +238,7 @@
         "fs": 22.5812
       },
       "pass": true,
-      "testbench": "tb/tb_loop_gain.fsch",
+      "testbench": "tb/tb_loop_gain.lsch",
       "note": ""
     },
     {
@@ -258,7 +258,7 @@
         "fs": 59.1346
       },
       "pass": true,
-      "testbench": "tb/tb_loop_gain_light.fsch",
+      "testbench": "tb/tb_loop_gain_light.lsch",
       "note": ""
     },
     {
@@ -278,7 +278,7 @@
         "fs": 56.777
       },
       "pass": true,
-      "testbench": "tb/tb_error_amp_ac.fsch",
+      "testbench": "tb/tb_error_amp_ac.lsch",
       "note": ""
     },
     {
@@ -298,7 +298,7 @@
         "fs": 8.06814
       },
       "pass": true,
-      "testbench": "tb/tb_error_amp_ac.fsch",
+      "testbench": "tb/tb_error_amp_ac.lsch",
       "note": ""
     },
     {
@@ -318,7 +318,7 @@
         "fs": 86.6577
       },
       "pass": true,
-      "testbench": "tb/tb_error_amp_ac.fsch",
+      "testbench": "tb/tb_error_amp_ac.lsch",
       "note": ""
     },
     {
@@ -338,7 +338,7 @@
         "fs": 2.48384
       },
       "pass": true,
-      "testbench": "tb/tb_comparator.fsch",
+      "testbench": "tb/tb_comparator.lsch",
       "note": ""
     },
     {
@@ -358,7 +358,7 @@
         "fs": 4.50134
       },
       "pass": true,
-      "testbench": "tb/tb_comparator.fsch",
+      "testbench": "tb/tb_comparator.lsch",
       "note": ""
     },
     {
@@ -378,7 +378,7 @@
         "fs": 10.8962
       },
       "pass": true,
-      "testbench": "tb/tb_deadtime.fsch",
+      "testbench": "tb/tb_deadtime.lsch",
       "note": ""
     },
     {
@@ -398,7 +398,7 @@
         "fs": 15.5434
       },
       "pass": true,
-      "testbench": "tb/tb_deadtime.fsch",
+      "testbench": "tb/tb_deadtime.lsch",
       "note": ""
     },
     {
@@ -418,7 +418,7 @@
         "fs": 0.464235
       },
       "pass": true,
-      "testbench": "tb/tb_deadtime.fsch",
+      "testbench": "tb/tb_deadtime.lsch",
       "note": "below the low-side threshold (0.68 V at ss, 125 degC, from char_mos_analog)"
     },
     {
@@ -436,7 +436,7 @@
         "fs": 87.1527
       },
       "pass": true,
-      "testbench": "char/char_ron.fsch",
+      "testbench": "char/char_ron.lsch",
       "note": "temperature is swept in the bench (.dc temp), so one run per process and supply corner"
     },
     {
@@ -454,7 +454,7 @@
         "fs": 80.0509
       },
       "pass": true,
-      "testbench": "char/char_ron.fsch",
+      "testbench": "char/char_ron.lsch",
       "note": "temperature is swept in the bench (.dc temp), so one run per process and supply corner"
     }
   ]

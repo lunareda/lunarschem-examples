@@ -1,0 +1,11 @@
+(lunarschem_sch
+  (version 1)
+  (instance "sky130_fd_pr/nfet3_01v8.sym" (at 0 0) (rot 0) (flip false) (prop "name" "MB") (prop "W" "8") (prop "L" "1") (prop "body" "0") (prop "nf" "1") (prop "mult" "1") (prop "model" "nfet_01v8") (prop "spiceprefix" "X") (hidden_label 1) (hidden_label 2) (hidden_label 3) (hidden_label 5) (hidden_label 6) (hidden_label 7) (hidden_label 8) (hidden_label 9) (hidden_label 10))
+  (wire (from 20 -30) (to 20 -60))
+  (wire (from 20 -60) (to -100 -60))
+  (wire (from -20 0) (to -40 0))
+  (wire (from -40 0) (to -40 -60))
+  (wire (from 20 30) (to 20 60))
+  (instance "devices/gnd.sym" (at 20 60) (rot 0) (flip false) (prop "name" "l101") (prop "lab" "0"))
+  (instance "devices/iopin.sym" (at -100 -60) (rot 0) (flip true) (prop "name" "p81") (prop "lab" "vbias"))
+)

@@ -18,20 +18,20 @@ transistor or an output pad after it.
 | :--- | :--- |
 | `rtl/pwm.v` | The digital block |
 | `test/tb_pwm.v` | Its testbench, which counts the high periods for all 16 duty values |
-| `layout/pwm/` | The block's finished layout and netlists, written by `ferroschem-cli hdl layout` |
-| `designs/pwm.fsym` | The block's symbol, made from the Verilog and the finished layout |
-| `designs/pwm_driver.fsch` | The chip's schematic |
-| `tb/tb_pwm_driver.fsch` | The mixed testbench of the chip |
+| `layout/pwm/` | The block's finished layout and netlists, written by `lunarschem-cli hdl layout` |
+| `designs/pwm.lsym` | The block's symbol, made from the Verilog and the finished layout |
+| `designs/pwm_driver.lsch` | The chip's schematic |
+| `tb/tb_pwm_driver.lsch` | The mixed testbench of the chip |
 | `layout/pwm_driver.gds` | The chip's layout |
 
 ## From Verilog to a chip
 
-Every step works in the FerroSchem app too, with this folder open as a workspace. The commands are
+Every step works in the LunarSchem app too, with this folder open as a workspace. The commands are
 run in this folder, with `$PDK_ROOT` pointing at the folder that holds `sky130A`.
 
 ### 1. Test the Verilog
 
-    ferroschem-cli hdl test
+    lunarschem-cli hdl test
 
 In the app: open `rtl/pwm.v`, then **Run All** under **Tests** in the Digital panel. **Schematic** above
 the text draws the block as registers and operators, which is a quick way to see whether the
@@ -41,10 +41,10 @@ Verilog says what was meant:
 
 ### 2. Make the block's layout
 
-    ferroschem-cli hdl layout
+    lunarschem-cli hdl layout
 
 LibreLane does the work, with Yosys for the synthesis and OpenROAD for placing and routing. It takes
-about a minute. The settings are in `ferroschem.toml`: the top module, the clock port and a clock
+about a minute. The settings are in `lunarschem.toml`: the top module, the clock port and a clock
 period of 20 ns.
 
 | Result | |
@@ -59,14 +59,14 @@ In the app: **Make Layout** in the Digital panel.
 
 ### 3. Make its symbol
 
-    ferroschem-cli hdl symbol --module pwm --out designs/pwm.fsym --force
+    lunarschem-cli hdl symbol --module pwm --out designs/pwm.lsym --force
 
 Because the layout exists, the symbol has the supply pins `VPWR` and `VGND` as well. In the app:
 **Make Symbol**. The symbol is then placed and wired like any other part.
 
 ### 4. Simulate the chip
 
-    ferroschem-cli test
+    lunarschem-cli test
 
 ngspice simulates the transistors and Icarus Verilog runs `pwm.v`, in one run on one time axis. With
 `duty` = 5, `led` must be high for 5/16 = 0.3125 of the time:
@@ -80,7 +80,7 @@ ngspice simulates the transistors and Icarus Verilog runs `pwm.v`, in one run on
 | Rise time, 10 % to 90 % | ≤ 500 ps | 195 ps | 136 to 372 ps |
 | Fall time, 90 % to 10 % | ≤ 500 ps | 138 ps | 97 to 226 ps |
 
-The corners are the seven in `ferroschem.toml`. They change the transistors of the driver. The
+The corners are the seven in `lunarschem.toml`. They change the transistors of the driver. The
 Verilog has no delays, so the block's own delay is not in these numbers; its timing is what step 2
 checked.
 
@@ -88,13 +88,13 @@ checked.
 
 ![The chip: the block above, the output stage at the lower left](results/layout.png)
 
-In the app: open `designs/pwm_driver.fsch`, choose **New Layout**, then **Place Missing Devices**. That
+In the app: open `designs/pwm_driver.lsch`, choose **New Layout**, then **Place Missing Devices**. That
 places the block's finished layout and the four transistors, and shows the wires that are still
 missing. The rest is wiring and the pin labels.
 
-    ferroschem-cli drc layout/pwm_driver.gds --tool magic
-    ferroschem-cli drc layout/pwm_driver.gds --tool klayout
-    ferroschem-cli lvs layout/pwm_driver.gds designs/pwm_driver.fsch --lib designs --lib $PDK_ROOT/sky130A/libs.tech/xschem
+    lunarschem-cli drc layout/pwm_driver.gds --tool magic
+    lunarschem-cli drc layout/pwm_driver.gds --tool klayout
+    lunarschem-cli lvs layout/pwm_driver.gds designs/pwm_driver.lsch --lib designs --lib $PDK_ROOT/sky130A/libs.tech/xschem
 
 | Check | Result |
 | :--- | :--- |

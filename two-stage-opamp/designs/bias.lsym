@@ -1,0 +1,13 @@
+(lunarschem_sym
+  (version 1)
+  (prop "type" "subcircuit")
+  (prop "format" "@name @pinlist @symname")
+  (prop "template" "name=X1")
+  (pin "vbias" (dir inout) (at 40 0) (size 2.5 2.5))
+  (rect (layer symbol_body) (from -30 -30) (to 20 30))
+  (line (layer symbol_body) (from 20 0) (to 40 0))
+  (text "bias" (layer text) (at -24 -8) (rot 0) (flip false) (scale 0.22 0.22))
+  (text "@name" (layer text) (at -30 -54) (rot 0) (flip false) (scale 0.2 0.2))
+  (text "@symname" (layer text) (at -30 -44) (rot 0) (flip false) (scale 0.16 0.16))
+  (text "vbias" (layer text) (at 22 -14) (rot 0) (flip false) (scale 0.15 0.15))
+)

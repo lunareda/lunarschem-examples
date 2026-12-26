@@ -18,7 +18,7 @@
         "fs": 75.635
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_ac.fsch",
+      "testbench": "tb/tb_opamp_ac.lsch",
       "note": ""
     },
     {
@@ -38,7 +38,7 @@
         "fs": 36.5213
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_ac.fsch",
+      "testbench": "tb/tb_opamp_ac.lsch",
       "note": ""
     },
     {
@@ -58,7 +58,7 @@
         "fs": 75.4944
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_ac.fsch",
+      "testbench": "tb/tb_opamp_ac.lsch",
       "note": ""
     },
     {
@@ -78,7 +78,7 @@
         "fs": 75.9406
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_icmr.fsch",
+      "testbench": "tb/tb_opamp_icmr.lsch",
       "note": ""
     },
     {
@@ -98,7 +98,7 @@
         "fs": 32.414699999999996
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_icmr.fsch",
+      "testbench": "tb/tb_opamp_icmr.lsch",
       "note": ""
     },
     {
@@ -118,7 +118,7 @@
         "fs": 74.7413
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_icmr.fsch",
+      "testbench": "tb/tb_opamp_icmr.lsch",
       "note": ""
     },
     {
@@ -138,7 +138,7 @@
         "fs": 37.7149
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_icmr.fsch",
+      "testbench": "tb/tb_opamp_icmr.lsch",
       "note": ""
     },
     {
@@ -158,7 +158,7 @@
         "fs": 68.2756
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_swing.fsch",
+      "testbench": "tb/tb_opamp_swing.lsch",
       "note": ""
     },
     {
@@ -178,7 +178,7 @@
         "fs": 70.0141
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_swing.fsch",
+      "testbench": "tb/tb_opamp_swing.lsch",
       "note": ""
     },
     {
@@ -198,7 +198,7 @@
         "fs": 69.2768
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_cmrr.fsch",
+      "testbench": "tb/tb_opamp_cmrr.lsch",
       "note": ""
     },
     {
@@ -218,7 +218,7 @@
         "fs": 77.8932
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_psrr.fsch",
+      "testbench": "tb/tb_opamp_psrr.lsch",
       "note": ""
     },
     {
@@ -238,7 +238,7 @@
         "fs": 27.885299999999997
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_step.fsch",
+      "testbench": "tb/tb_opamp_step.lsch",
       "note": ""
     },
     {
@@ -258,7 +258,7 @@
         "fs": 19.8961
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_step.fsch",
+      "testbench": "tb/tb_opamp_step.lsch",
       "note": ""
     },
     {
@@ -278,7 +278,7 @@
         "fs": 19.356
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_step.fsch",
+      "testbench": "tb/tb_opamp_step.lsch",
       "note": ""
     },
     {
@@ -298,7 +298,7 @@
         "fs": 31.098599999999998
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_step.fsch",
+      "testbench": "tb/tb_opamp_step.lsch",
       "note": ""
     },
     {
@@ -318,7 +318,7 @@
         "fs": 0.131626
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_step.fsch",
+      "testbench": "tb/tb_opamp_step.lsch",
       "note": ""
     },
     {
@@ -338,7 +338,7 @@
         "fs": -0.0868316
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_dc.fsch",
+      "testbench": "tb/tb_opamp_dc.lsch",
       "note": ""
     },
     {
@@ -358,7 +358,7 @@
         "fs": 129.168
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_dc.fsch",
+      "testbench": "tb/tb_opamp_dc.lsch",
       "note": ""
     },
     {
@@ -378,7 +378,7 @@
         "fs": 20.084
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_buffer_step.fsch",
+      "testbench": "tb/tb_opamp_buffer_step.lsch",
       "note": ""
     },
     {
@@ -398,7 +398,7 @@
         "fs": -0.0859281
       },
       "pass": true,
-      "testbench": "tb/tb_opamp_buffer_step.fsch",
+      "testbench": "tb/tb_opamp_buffer_step.lsch",
       "note": ""
     },
     {
@@ -418,7 +418,7 @@
         "fs": 36.8579
       },
       "pass": true,
-      "testbench": "tb/tb_ota5t_dc.fsch",
+      "testbench": "tb/tb_ota5t_dc.lsch",
       "note": "The single stage reaches only 35 to 40 dB, which is why a second stage follows."
     },
     {
@@ -438,7 +438,7 @@
         "fs": 10.9839
       },
       "pass": true,
-      "testbench": "tb/tb_ota5t_buffer.fsch",
+      "testbench": "tb/tb_ota5t_buffer.lsch",
       "note": "Set from I5 / (CL + parasitics) = 30 uA / 2.3 pF = 13 V/us, measured from 20 % to 80 % of the step."
     },
     {
@@ -458,7 +458,7 @@
         "fs": 11.0383
       },
       "pass": true,
-      "testbench": "tb/tb_ota5t_buffer.fsch",
+      "testbench": "tb/tb_ota5t_buffer.lsch",
       "note": "Set from I5 / (CL + parasitics) = 30 uA / 2.3 pF = 13 V/us, measured from 20 % to 80 % of the step."
     },
     {
@@ -478,7 +478,7 @@
         "fs": 0.695592
       },
       "pass": true,
-      "testbench": "tb/tb_bias.fsch",
+      "testbench": "tb/tb_bias.lsch",
       "note": "Operating-point check: the unit NMOS sits in moderate inversion, so vbias stays a little above Vth."
     },
     {
@@ -498,7 +498,7 @@
         "fs": 2.87419
       },
       "pass": true,
-      "testbench": "tb/tb_bias.fsch",
+      "testbench": "tb/tb_bias.lsch",
       "note": ""
     }
   ]

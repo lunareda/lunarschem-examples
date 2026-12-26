@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Behavioural model of the ring oscillator and divide-by-two (designs/ring_divider.fsch).
+// Behavioural model of the ring oscillator and divide-by-two (designs/ring_divider.lsch).
 // Delays are the typical-corner (tt, 1.8 V, 27 °C) values from the transistor-level runs:
 // one delay stage (seven clock inverters) 202 ps, flip-flop clk-to-q 186 ps.
 `timescale 1ps / 1ps

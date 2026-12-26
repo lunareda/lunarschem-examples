@@ -1,0 +1,17 @@
+# LunarSchem examples: one workspace per circuit. Open a circuit's folder in LunarSchem, or open
+# this folder to see them all. Paths for one machine only go in lunarschem.local.toml, which is
+# not committed.
+
+[workspace]
+schema = 1
+members = [
+  "two-stage-opamp",
+  "bandgap-reference",
+  "buck-converter",
+  "ldo-regulator",
+  "ring-oscillator-divider",
+  "pwm-led-driver",
+]
+
+[pdk]
+name = "sky130"

@@ -18,7 +18,7 @@
         "fs": 1.80275
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_reg.fsch",
+      "testbench": "tb/tb_ldo_load_reg.lsch",
       "note": ""
     },
     {
@@ -38,7 +38,7 @@
         "fs": 1.78465
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_reg.fsch",
+      "testbench": "tb/tb_ldo_load_reg.lsch",
       "note": ""
     },
     {
@@ -58,7 +58,7 @@
         "fs": 0.20046
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_reg.fsch",
+      "testbench": "tb/tb_ldo_load_reg.lsch",
       "note": ""
     },
     {
@@ -78,7 +78,7 @@
         "fs": 2.18837
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_line_reg.fsch",
+      "testbench": "tb/tb_ldo_line_reg.lsch",
       "note": "The testbench sweeps VIN over the whole input range itself; the corner sets process and temperature."
     },
     {
@@ -98,7 +98,7 @@
         "fs": 1.78203
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_line_reg.fsch",
+      "testbench": "tb/tb_ldo_line_reg.lsch",
       "note": "The testbench sweeps VIN over the whole input range itself; the corner sets process and temperature."
     },
     {
@@ -118,7 +118,7 @@
         "fs": 80.9739
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_dropout.fsch",
+      "testbench": "tb/tb_ldo_dropout.lsch",
       "note": ""
     },
     {
@@ -138,7 +138,7 @@
         "fs": 40.445299999999996
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_reg.fsch",
+      "testbench": "tb/tb_ldo_load_reg.lsch",
       "note": ""
     },
     {
@@ -158,7 +158,7 @@
         "fs": 135.0
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_reg.fsch",
+      "testbench": "tb/tb_ldo_load_reg.lsch",
       "note": ""
     },
     {
@@ -178,7 +178,7 @@
         "fs": 56.6819
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_psrr.fsch",
+      "testbench": "tb/tb_ldo_psrr.lsch",
       "note": ""
     },
     {
@@ -198,7 +198,7 @@
         "fs": 56.6756
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_psrr.fsch",
+      "testbench": "tb/tb_ldo_psrr.lsch",
       "note": ""
     },
     {
@@ -218,7 +218,7 @@
         "fs": 10.2463
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_step.fsch",
+      "testbench": "tb/tb_ldo_load_step.lsch",
       "note": ""
     },
     {
@@ -238,7 +238,7 @@
         "fs": 2.1087500000000001e-07
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_load_step.fsch",
+      "testbench": "tb/tb_ldo_load_step.lsch",
       "note": ""
     },
     {
@@ -258,7 +258,7 @@
         "fs": 77.3246
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_loop_0ma.fsch",
+      "testbench": "tb/tb_ldo_loop_0ma.lsch",
       "note": ""
     },
     {
@@ -278,7 +278,7 @@
         "fs": 77.1949
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_loop_1ma.fsch",
+      "testbench": "tb/tb_ldo_loop_1ma.lsch",
       "note": ""
     },
     {
@@ -298,7 +298,7 @@
         "fs": 70.5612
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_loop_50ma.fsch",
+      "testbench": "tb/tb_ldo_loop_50ma.lsch",
       "note": ""
     },
     {
@@ -318,7 +318,7 @@
         "fs": 50.8009
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_loop_50ma.fsch",
+      "testbench": "tb/tb_ldo_loop_50ma.lsch",
       "note": ""
     },
     {
@@ -338,7 +338,7 @@
         "fs": 2.1078799999999998
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_loop_50ma.fsch",
+      "testbench": "tb/tb_ldo_loop_50ma.lsch",
       "note": ""
     },
     {
@@ -358,7 +358,7 @@
         "fs": 55.569599999999994
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_startup.fsch",
+      "testbench": "tb/tb_ldo_startup.lsch",
       "note": ""
     },
     {
@@ -378,7 +378,7 @@
         "fs": 1.7945
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_startup.fsch",
+      "testbench": "tb/tb_ldo_startup.lsch",
       "note": ""
     },
     {
@@ -398,7 +398,7 @@
         "fs": 36.9428
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_ea_ac.fsch",
+      "testbench": "tb/tb_ldo_ea_ac.lsch",
       "note": ""
     },
     {
@@ -418,7 +418,7 @@
         "fs": 73.3363
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_ea_ac.fsch",
+      "testbench": "tb/tb_ldo_ea_ac.lsch",
       "note": ""
     },
     {
@@ -438,7 +438,7 @@
         "fs": 2.73317
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_ea_dc.fsch",
+      "testbench": "tb/tb_ldo_ea_dc.lsch",
       "note": ""
     },
     {
@@ -458,7 +458,7 @@
         "fs": 0.32954
       },
       "pass": true,
-      "testbench": "tb/tb_ldo_ea_dc.fsch",
+      "testbench": "tb/tb_ldo_ea_dc.lsch",
       "note": ""
     }
   ]
