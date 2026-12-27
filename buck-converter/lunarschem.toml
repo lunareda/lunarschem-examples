@@ -13,6 +13,13 @@ corner = "tt"
 [libraries]
 search_paths = ["designs"]
 
+# Smaller time steps at the switching edges, and Gear, which fits a circuit that switches hard. With ngspice's
+# default steps an edge can throw the solver onto a wrong solution of the PDK's poly resistor, without a message:
+# the timing node runs to thousands of volts and the converter stops.
+[sim]
+method = "gear"
+trtol = 1
+
 # Process, supply and temperature corners. `supply` sets `.param supply` in each testbench.
 [corners.tt]
 lib = "tt"

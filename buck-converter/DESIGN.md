@@ -209,6 +209,11 @@ sets the switch node 30 mΩ × (valley current) above `vout`, which starts the i
 valley of its ripple. The output starts within a few mV of its final value instead of going
 through a 140 µs start-up.
 
+The workspace sets the Gear method and `trtol = 1` (`[sim]` in `lunarschem.toml`), so ngspice takes smaller steps at the
+switching edges. With its default steps an edge can throw it onto a wrong solution: the resistance in SKY130's poly
+resistor model falls with the voltage and turns negative near 760 V for the dead-time resistors, so a second,
+impossible solution exists there. The node then runs to thousands of volts without a message and the converter stops.
+
 Steady state at 1 A (`tb_buck_steady.lsch`, the bench for the screenshot; it simulates 16 µs and
 keeps the last 6 µs): switch node, inductor current and output.
 

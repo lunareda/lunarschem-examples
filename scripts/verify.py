@@ -120,8 +120,16 @@ def set_param(deck: str, name: str, value: str) -> str:
     return pattern.sub(lambda m: m.group(1) + value, deck, count=1)
 
 
-def corner_deck(netlist: str, corner: Corner) -> str:
+def sim_options(ws: Path) -> str:
+    """The workspace's integration settings as an `.options` line, as LunarSchem adds them to a run."""
+    sim = load_toml(ws / "lunarschem.toml").get("sim", {})
+    return "".join(f".options {key}={sim[key]}\n" for key in ("method", "trtol") if key in sim)
+
+
+def corner_deck(netlist: str, corner: Corner, options: str = "") -> str:
     deck = netlist
+    if options:
+        deck = re.sub(r"^\.end\s*$", f"{options}.end", deck, flags=re.M | re.I)
     if corner.lib:
         deck, n = LIB_LINE.subn(lambda m: m.group(1) + corner.lib, deck)
         if n == 0:
@@ -218,6 +226,7 @@ def verify_workspace(ws: Path, only: list[str] | None, jobs: int, timeout: int) 
     spinit = Path(pdk_root) / "sky130A" / "libs.tech" / "ngspice" / "spinit"
     corners = load_corners(ws)
     specs = load_specs(ws, corners)
+    options = sim_options(ws)
     if only:
         for s in specs:
             s.corners = [c for c in s.corners if c in only]
@@ -241,7 +250,7 @@ def verify_workspace(ws: Path, only: list[str] | None, jobs: int, timeout: int) 
 
     def one(key: tuple[str, str]):
         tb, cname = key
-        deck = corner_deck(netlists[tb], corners[cname])
+        deck = corner_deck(netlists[tb], corners[cname], options)
         return key, *run_ngspice(ngspice, deck, spinit, timeout)
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
