@@ -37,20 +37,27 @@ They are in a good order to go through. All of them pass every check.
 
 ## What you need
 
-1. **LunarSchem**, from [lunareda.org](https://lunareda.org). The desktop installers include ngspice, the simulator.
-2. **The SKY130 PDK**, the files that describe the chip process. The [`ciel`](https://github.com/fossi-foundation/ciel)
-   manager installs it. This is the version the examples were checked with:
+1. **LunarSchem.** [Install it](https://docs.lunareda.org/install/) on macOS, Windows or Linux. It comes with ngspice, the simulator.
+2. **The SKY130 PDK**, the files that describe the chip process. Every example but `pwm-controller` needs it. The steps for
+   your system are in the table below; give `ciel` this version, the one the examples were checked with:
 
    ```sh
    ciel enable --pdk-family sky130 354ca965b3ea7bc881dc849e27f00d1e1d7a2376
    ```
 
-   Then point `PDK_ROOT` at the folder that holds `sky130A`. `pwm-controller` does not need the PDK.
-3. **Only for some examples:** Icarus Verilog for the two PWM examples. KLayout, Magic and Netgen to check layouts.
-   For two optional steps of `pwm-led-driver`, Yosys to draw Verilog as a schematic and LibreLane to make its digital
-   layout again.
+   Then point `PDK_ROOT` at the folder that holds `sky130A`. [Set up a PDK](https://docs.lunareda.org/guides/pdks/) has more on this.
+3. **More tools, only for some examples.** Pick your system for the install steps:
 
-`lunarschem-cli doctor` tells you which of these it finds.
+| Tool | What the examples use it for | Install steps |
+| :--- | :--- | :--- |
+| SKY130 PDK | Every example but `pwm-controller` | [macOS](https://docs.lunareda.org/toolchains/macos/#a-pdk) · [Windows](https://docs.lunareda.org/toolchains/windows/#a-pdk) · [Linux](https://docs.lunareda.org/toolchains/linux/#a-pdk) |
+| Icarus Verilog (on Ubuntu, add Verilator for `pwm-led-driver`) | `pwm-controller` and `pwm-led-driver` | [macOS](https://docs.lunareda.org/toolchains/macos/#verilog-and-vhdl) · [Windows](https://docs.lunareda.org/toolchains/windows/#verilog-and-vhdl) · [Linux](https://docs.lunareda.org/toolchains/linux/#verilog-and-vhdl) |
+| KLayout, Magic, Netgen | Checking the layouts | [macOS](https://docs.lunareda.org/toolchains/macos/#layout-tools) · [Windows](https://docs.lunareda.org/toolchains/windows/#layout-tools) · [Linux](https://docs.lunareda.org/toolchains/linux/#layout-tools) |
+| Yosys | Optional: drawing the Verilog of `pwm-led-driver` as a schematic | [macOS](https://docs.lunareda.org/toolchains/macos/#yosys) · [Linux](https://docs.lunareda.org/toolchains/linux/#yosys) |
+| LibreLane | Optional: making the digital layout of `pwm-led-driver` again | [macOS](https://docs.lunareda.org/toolchains/macos/#librelane) · [Linux](https://docs.lunareda.org/toolchains/linux/#librelane) |
+
+`lunarschem-cli doctor` tells you which of these it finds. If it misses one, see
+[how LunarSchem finds tools](https://docs.lunareda.org/toolchains/finding-tools/).
 
 ## Run your first example
 
@@ -58,6 +65,9 @@ They are in a good order to go through. All of them pass every check.
 2. Open a file from its `tb/` folder. These are **testbenches**: a circuit with everything around it that it needs to run.
 3. Press **Run** (or F5). The waveforms open.
 4. Right-click the circuit, usually called `X1`, and choose **Descend into Subcircuit** to look inside.
+
+New to LunarSchem? [Your first schematic](https://docs.lunareda.org/start/first-schematic/) draws and simulates an inverter step by step, and
+[Read waveforms in LunarWave](https://docs.lunareda.org/guides/lunarwave/) explains the plots.
 
 ## How each example is laid out
 
@@ -91,6 +101,8 @@ LunarSchem to view it. **Checks** there, or the commands in each README, run the
 | DRC | Does the drawing keep the factory's rules? | KLayout or Magic |
 | LVS | Does the drawing match the schematic? | Netgen with Magic, or KLayout |
 | Parasitic extraction | How much do the real wires slow the circuit down? | Magic |
+
+[Draw and check a layout](https://docs.lunareda.org/guides/layout/) explains each check and how to read its results.
 
 ## What these examples do not cover
 
