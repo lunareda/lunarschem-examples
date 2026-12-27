@@ -14,4 +14,4 @@ members = [
 ]
 
 [pdk]
-name = "sky130"
+name = "sky130A"

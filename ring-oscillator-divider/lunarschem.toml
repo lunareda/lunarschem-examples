@@ -7,7 +7,7 @@ schema = 1
 name = "ring-oscillator-divider"
 
 [pdk]
-name = "sky130"
+name = "sky130A"
 corner = "tt"
 
 [libraries]

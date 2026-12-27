@@ -7,7 +7,7 @@ schema = 1
 name = "buck-converter"
 
 [pdk]
-name = "sky130"
+name = "sky130A"
 corner = "tt"
 
 [libraries]
