@@ -122,7 +122,11 @@ and simulation rules every example follows.
 
 Designs, testbenches and scripts are licensed under GPL-3.0-or-later ([LICENSE](LICENSE)).
 Written text, figures and screenshots are licensed under CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
-The SKY130 PDK is not part of this repository; it is published under the Apache-2.0 licence.
+Some layouts include cells from the SkyWater SKY130 PDK, Copyright 2020 The SkyWater PDK Authors,
+licensed under the Apache License 2.0 ([LICENSE-SKY130](LICENSE-SKY130)): standard cells from
+`sky130_fd_sc_hd` in `pwm-led-driver/layout/` and `ring-oscillator-divider/layout/`, and a device from
+`sky130_fd_pr` in `bandgap-reference/layout/bandgap.gds`. They are copied unchanged from the PDK. The rest
+of the PDK is not part of this repository: install it to run the examples.
 
 <div align="center"><br><sub>Part of <a href="https://github.com/lunareda">LunarEDA</a>:
 <a href="https://github.com/lunareda/lunarschem">LunarSchem</a> · <a href="https://github.com/lunareda/lunarwave">LunarWave</a> ·
