@@ -21,7 +21,7 @@
   (instance "devices/vsource.sym" (at -240 60) (rot 0) (flip false) (prop "name" "VREF") (prop "value" "0.6") (prop "savecurrent" "false"))
   (instance "devices/lab_wire.sym" (at -200 0) (rot 0) (flip false) (prop "name" "lvref") (prop "lab" "vref"))
   (instance "devices/gnd.sym" (at -240 120) (rot 0) (flip false) (prop "name" "g8") (prop "lab" "0"))
-  (instance "devices/vsource.sym" (at -120 60) (rot 0) (flip false) (prop "name" "VRAMP") (prop "value" "PULSE(0.5 {0.5+supply/5} 0 980n 20n 0 1u)") (prop "savecurrent" "false"))
+  (instance "devices/vsource.sym" (at -120 60) (rot 0) (flip false) (prop "name" "VRAMP") (prop "value" "PULSE(0.5 {0.5+supply/5} 0 980n 20n 0 1u)") (prop "savecurrent" "false") (label_offset 1 0 12))
   (instance "devices/lab_wire.sym" (at -80 30) (rot 0) (flip false) (prop "name" "lramp") (prop "lab" "ramp"))
   (instance "devices/gnd.sym" (at -120 120) (rot 0) (flip false) (prop "name" "g11") (prop "lab" "0"))
   (instance "devices/lab_pin.sym" (at 260 0) (rot 0) (flip true) (prop "name" "l12") (prop "lab" "vout"))

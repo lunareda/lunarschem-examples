@@ -11,12 +11,13 @@ Each circuit is a LunarSchem workspace of its own:
 <circuit>/
   lunarschem.toml   workspace settings: PDK, library search path, corners, testbenches
   specs.toml        the specification, one [[spec]] per number that is checked
-  README.md         what the circuit is, how it was designed, and the results
+  README.md         for newcomers: what the circuit does, how to run it, what to see and what to try
+  DESIGN.md         the full design story: sizes, formulas, characterization, results and limits
   char/             device characterization testbenches (step 1)
   designs/          the circuit and its sub-blocks: schematics (.lsch) and symbols (.lsym)
   layout/           layouts (.gds) of the circuit and its sub-blocks, named like the schematics
   tb/               testbenches for the sub-blocks and the full circuit
-  results/          plots made with LunarSchem for the README
+  results/          pictures of the LunarSchem window for the README and DESIGN.md
   results.md        the verification results written by scripts/verify.py (and results.json)
 ```
 
@@ -37,9 +38,17 @@ layout of each digital block in `layout/<module>/`. Its limits are `[testbenches
 4. **Verify across corners.** `scripts/verify.py` runs every specification at every process,
    supply and temperature corner in `lunarschem.toml` and writes `results.md`.
 5. **Draw the layout.** One `.gds` per block in `layout/`, with the schematic's cell and pin names.
-   DRC (KLayout and Magic) and LVS (Netgen and KLayout) are run on each, and the README names every
+   DRC (KLayout and Magic) and LVS (Netgen and KLayout) are run on each, and DESIGN.md names every
    message that is left and why. Parts that are not on the chip get `lvs_ignore=open` in the
    schematic. Extract the wiring and simulate at least one testbench with it.
+
+## README and DESIGN.md
+
+- The README is for someone who has never seen the circuit. Short sentences, everyday words, and each technical word is
+  explained where it first appears. It says what to press, what appears, and one thing to change, with the result.
+- DESIGN.md keeps the detail. Nothing is left out of it to make it shorter.
+- Every command, name in the app and number in both comes from a run, never from memory.
+- Pictures are taken from the real LunarSchem window with its default look, at twice the normal size so that they stay sharp.
 
 ## Simulation rules
 

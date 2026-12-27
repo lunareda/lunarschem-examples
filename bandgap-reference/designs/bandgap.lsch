@@ -55,7 +55,7 @@
   (instance "devices/lab_pin.sym" (at 600 180) (rot 0) (flip false) (prop "name" "lp3") (prop "lab" "vg"))
   (instance "sky130_fd_pr/pnp_05v5.sym" (at 180 470) (rot 0) (flip false) (prop "name" "Q1") (prop "model" "pnp_05v5_W0p68L0p68") (prop "m" "1") (prop "spiceprefix" "X") (hidden_label 0) (hidden_label 2) (hidden_label 3) (hidden_label 4))
   (instance "devices/gnd.sym" (at 200 540) (rot 0) (flip false) (prop "name" "l1") (prop "lab" "0"))
-  (instance "sky130_fd_pr/res_high_po_0p69.sym" (at 440 370) (rot 0) (flip false) (prop "name" "R1") (prop "L" "28") (prop "model" "res_high_po_0p69") (prop "spiceprefix" "X") (prop "mult" "1") (hidden_label 0) (hidden_label 3) (hidden_label 4))
+  (instance "sky130_fd_pr/res_high_po_0p69.sym" (at 440 370) (rot 0) (flip false) (prop "name" "R1") (prop "L" "28") (prop "model" "res_high_po_0p69") (prop "spiceprefix" "X") (prop "mult" "1") (label_offset 2 -5 0) (hidden_label 0) (hidden_label 3) (hidden_label 4))
   (instance "devices/gnd.sym" (at 400 370) (rot 0) (flip false) (prop "name" "l2") (prop "lab" "0"))
   (instance "sky130_fd_pr/pnp_05v5.sym" (at 420 470) (rot 0) (flip false) (prop "name" "Q2") (prop "model" "pnp_05v5_W0p68L0p68") (prop "m" "8") (prop "spiceprefix" "X") (hidden_label 0) (hidden_label 2) (hidden_label 3) (hidden_label 4))
   (instance "devices/gnd.sym" (at 440 540) (rot 0) (flip false) (prop "name" "l3") (prop "lab" "0"))

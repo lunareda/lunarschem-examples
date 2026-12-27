@@ -1,81 +1,105 @@
+<div align="center">
+
+<img src=".github/readme/logo.svg" width="112" alt="">
+
 # LunarSchem examples
 
-Seven designs, analog, digital and mixed-signal, made in [LunarSchem](https://lunareda.org) on
-the open-source SkyWater SKY130 process, simulated with ngspice. The first five start from device
-characterization, build their sub-blocks, put the full circuit together, and check it against a
-written specification at seven process, supply and temperature corners. The sixth starts from
-Verilog and goes all the way to a chip layout, and the seventh is Verilog alone.
+**Seven chip designs to open, run and take apart.**
 
-| Example | What it is | Headline results (typical, all corners pass) |
-| :--- | :--- | :--- |
-| [two-stage-opamp](two-stage-opamp/) | Two-stage Miller op-amp, 1.8 V, 2 pF load, with a 5-transistor OTA as its first step | 77 dB gain, 38 MHz unity-gain frequency, 74° phase margin, 130 µA |
-| [bandgap-reference](bandgap-reference/) | Bandgap voltage reference with its own error amplifier and start-up circuit | 1.180 V, 8 ppm/°C from −40 to 125 °C, 26 µA |
-| [buck-converter](buck-converter/) | Synchronous step-down converter, 5 V to 1.8 V at 1 A, 1 MHz, transistor-level controller | 96 % efficiency at 0.5 A, 3 mV ripple, 61° loop phase margin |
-| [ldo-regulator](ldo-regulator/) | Low-dropout regulator, 2.2-3.6 V in, 1.8 V out, 0 to 50 mA | 95 mV dropout at 50 mA, 9 mV dip on a 1-50 mA step, 40 µA quiescent |
-| [ring-oscillator-divider](ring-oscillator-divider/) | Ring oscillator clocking a divide-by-two flip-flop, from SKY130 standard cells | 0.81 GHz clock, divides by exactly two at every corner |
-| [pwm-led-driver](pwm-led-driver/) | Pulse width modulator in Verilog, made into a standard-cell layout and placed beside a transistor output stage | 5/16 duty within 0.1 % at every corner, chip layout DRC clean and LVS matched |
-| [pwm-controller](pwm-controller/) | Three pulse width modulators for a colour LED, in Verilog alone | Both testbenches pass |
+Analog, digital and mixed-signal circuits on the open SkyWater SKY130 process, made in
+[LunarSchem](https://github.com/lunareda/lunarschem) and simulated with ngspice.
+
+[![Designs: GPL-3.0-or-later](https://img.shields.io/badge/designs-GPL--3.0--or--later-fabd2f)](LICENSE)
+[![Text and pictures: CC BY 4.0](https://img.shields.io/badge/text%20and%20pictures-CC%20BY%204.0-fabd2f)](LICENSE-DOCS)
+[![PDK: SKY130](https://img.shields.io/badge/PDK-SKY130-83a598)](#what-you-need)
 
 ![The two-stage op-amp open in LunarSchem: the circuit, and its step response in the waveform viewer](two-stage-opamp/results/lunarschem-window.png)
 
+</div>
+
+Everything here uses only free, open-source tools, so anyone can run it at home. You do not need to know much to start:
+every example explains its circuit in plain words, tells you what to press and what you should see, and suggests something
+to change.
+
+## Which one first?
+
+They are in a good order to go through. All of them pass every check.
+
+| | Example | What it does | Level |
+| :---: | :--- | :--- | :--- |
+| 1 | [pwm-controller](pwm-controller/) | Mixes colours on an RGB LED. Verilog only, and the quickest to run | Beginner |
+| 2 | [ring-oscillator-divider](ring-oscillator-divider/) | Makes a clock of 0.8 GHz from a loop of inverters, and divides it by two | Beginner |
+| 3 | [two-stage-opamp](two-stage-opamp/) | An amplifier: 77 dB of gain at 130 µA | First analog circuit |
+| 4 | [ldo-regulator](ldo-regulator/) | Makes a steady 1.8 V from a supply that is not steady, up to 50 mA | Analog |
+| 5 | [bandgap-reference](bandgap-reference/) | Makes 1.18 V that hardly changes between −40 °C and 125 °C | Analog |
+| 6 | [pwm-led-driver](pwm-led-driver/) | Goes from Verilog all the way to a chip layout, with transistors beside it | Mixed |
+| 7 | [buck-converter](buck-converter/) | Steps 5 V down to 1.8 V at 1 A with 96 % efficiency, with a complete controller | Large |
+
 ## What you need
 
-- LunarSchem (desktop app, web app or `lunarschem-cli`), from [lunareda.org](https://lunareda.org).
-- ngspice. The LunarSchem desktop installers include it.
-- The SKY130 PDK (`sky130A`), with `$PDK_ROOT` pointing at the folder that holds it. The examples
-  were checked with open_pdks snapshot `354ca965b3ea7bc881dc849e27f00d1e1d7a2376`, which the
-  `ciel` PDK manager installs with
-  `ciel enable --pdk-family sky130 354ca965b3ea7bc881dc849e27f00d1e1d7a2376`. The ring oscillator
-  also needs the `sky130_fd_sc_hd` standard-cell library, which that command includes.
-- For `pwm-led-driver`: Icarus Verilog for its testbench and the mixed run, and
-  [LibreLane](https://librelane.readthedocs.io) to make its digital layout again. The finished
-  layout is in the folder, so LibreLane is optional.
+1. **LunarSchem**, from [lunareda.org](https://lunareda.org). The desktop installers include ngspice, the simulator.
+2. **The SKY130 PDK**, the files that describe the chip process. The [`ciel`](https://github.com/fossi-foundation/ciel)
+   manager installs it. This is the version the examples were checked with:
 
-## Open an example
+   ```sh
+   ciel enable --pdk-family sky130 354ca965b3ea7bc881dc849e27f00d1e1d7a2376
+   ```
 
-1. Open an example's folder in LunarSchem as a workspace (Open Workspace... on the Start page,
-   or `lunarschem-desktop <folder>`).
-2. Open a testbench in its `tb/` folder and press Run. The waveforms open below the schematic.
-3. Right-click the circuit instance (`X1`) and choose Descend into Subcircuit to see the circuit
-   and probe its nets.
+   Then point `PDK_ROOT` at the folder that holds `sky130A`. `pwm-controller` does not need the PDK.
+3. **Only for some examples:** Icarus Verilog for the two PWM examples. KLayout, Magic and Netgen to check layouts.
+   For two optional steps of `pwm-led-driver`, Yosys to draw Verilog as a schematic and LibreLane to make its digital
+   layout again.
 
-Each example's README explains the design step by step, with the numbers from its
-characterization runs, and links its verification results.
+`lunarschem-cli doctor` tells you which of these it finds.
+
+## Run your first example
+
+1. In LunarSchem, choose **Open Workspace...** and pick one example's folder, such as `two-stage-opamp`.
+2. Open a file from its `tb/` folder. These are **testbenches**: a circuit with everything around it that it needs to run.
+3. Press **Run** (or F5). The waveforms open.
+4. Right-click the circuit, usually called `X1`, and choose **Descend into Subcircuit** to look inside.
+
+## How each example is laid out
+
+- **README.md** explains the circuit for newcomers. Start there.
+- **DESIGN.md** is the full engineering story: how every part got its size, with the formulas, the measurements and the limits
+  of the design. `pwm-controller` is small enough to do without one.
+- **results.md** lists every number that was checked, at every corner. The two PWM examples keep theirs in the README.
+
+A **corner** is one combination of slow or fast transistors, temperature and supply voltage. Real chips differ from each
+other, so each circuit is checked at seven corners.
+
+## Check every number
+
+```sh
+python3 scripts/verify.py                    # the five analog examples at every corner
+python3 scripts/verify.py ldo-regulator      # one example
+python3 scripts/verify.py --corners tt       # typical corner only, much quicker
+```
+
+`verify.py` turns each testbench into a netlist with `lunarschem-cli`, sets the corner, runs ngspice and compares every
+measured value with the limits in the example's `specs.toml`. All corners of all five examples take an hour or more. Inside
+an example, `lunarschem-cli test` runs a quicker check.
 
 ## Layouts
 
-Each example has a `layout/` folder with GDS layouts of its blocks. Open one in LunarSchem to view
-it, and use Checks there for DRC, LVS and parasitic extraction, or run `lunarschem-cli drc`, `lvs`
-and `pex`: each README has the commands and the results. These need Magic, Netgen or KLayout:
+Every example except `pwm-controller` has a `layout/` folder with the drawings a chip factory would use (`.gds`). Open one in
+LunarSchem to view it. **Checks** there, or the commands in each README, run the usual three checks:
 
-| Check | Tools |
-| :--- | :--- |
-| DRC | KLayout or Magic |
-| LVS | Netgen with Magic, or KLayout |
-| Parasitic extraction | Magic |
-
-## Check every specification
-
-```sh
-python3 scripts/verify.py                    # every example at every corner
-python3 scripts/verify.py ldo-regulator      # one example
-python3 scripts/verify.py --corners tt       # nominal corner only, quicker
-```
-
-`verify.py` nets each testbench with `lunarschem-cli`, sets the corner the way LunarSchem's own
-corner runs do (model section, temperature and supply from `lunarschem.toml`), runs ngspice and
-compares every `.meas` result with the limits in the example's `specs.toml`. It writes
-`results.md` in each example. Inside an example, `lunarschem-cli test` runs the quicker signal
-checks listed under `[testbenches]` in its `lunarschem.toml`.
+| Check | What it asks | Tools |
+| :--- | :--- | :--- |
+| DRC | Does the drawing keep the factory's rules? | KLayout or Magic |
+| LVS | Does the drawing match the schematic? | Netgen with Magic, or KLayout |
+| Parasitic extraction | How much do the real wires slow the circuit down? | Magic |
 
 ## What these examples do not cover
 
 The specifications are checked on the schematics; the layouts were simulated only in the runs each
-README names, at the typical corner. The assembled buck converter chip has no layout, only its
+DESIGN.md names, at the typical corner. The assembled buck converter chip has no layout, only its
 blocks. There is no Monte Carlo mismatch analysis; resistor and capacitor process spread is
 discussed where it matters. Elements that are off-chip or come from another block (supplies,
 references, loads, the buck converter's inductor and capacitor) are ideal testbench elements,
-listed in each README.
+listed in each DESIGN.md.
 
 ## How the examples are built
 
@@ -87,3 +111,7 @@ and simulation rules every example follows.
 Designs, testbenches and scripts are licensed under GPL-3.0-or-later ([LICENSE](LICENSE)).
 Written text, figures and screenshots are licensed under CC BY 4.0 ([LICENSE-DOCS](LICENSE-DOCS)).
 The SKY130 PDK is not part of this repository; it is published under the Apache-2.0 licence.
+
+<div align="center"><br><sub>Part of <a href="https://github.com/lunareda">LunarEDA</a>:
+<a href="https://github.com/lunareda/lunarschem">LunarSchem</a> · <a href="https://github.com/lunareda/lunarwave">LunarWave</a> ·
+<a href="https://github.com/lunareda/lunarlayout">LunarLayout</a></sub></div>

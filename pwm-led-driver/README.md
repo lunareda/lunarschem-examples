@@ -1,112 +1,126 @@
-# PWM block with a transistor output stage (SKY130, 1.8 V)
+# PWM LED driver: from Verilog to a chip
 
-A small mixed-signal chip that starts from Verilog. The digital block `pwm` is written in Verilog,
-tested, turned into a layout of SKY130 standard cells, and then used like any other part: it sits
-in a schematic beside a two-stage transistor driver, is simulated together with it, and is placed
-and wired in the chip's layout, which passes DRC and LVS.
+This example takes you through the whole journey. You start with a few lines of **Verilog**, turn them into a real
+**chip layout**, put the result in a schematic next to transistors, and simulate both together.
 
-![The chip: the PWM block and its output stage](results/schematic.png)
+![The chip in LunarSchem after a run: the Verilog block and its transistor driver above, clock and LED signal below](results/lunarschem-window.png)
 
-`led` is high for `duty` of every 16 clock periods. The driver is a tapered pair of inverters
-(M1 and M2, then M3 and M4, six times wider), so `led` has the polarity of the block's `out`. It is
-sized for a small on-chip load of 200 fF, not for the current of a real LED; that needs a power
-transistor or an output pad after it.
-
-## Files
-
-| Folder | What is in it |
+| | |
 | :--- | :--- |
-| `rtl/pwm.v` | The digital block |
-| `test/tb_pwm.v` | Its testbench, which counts the high periods for all 16 duty values |
-| `layout/pwm/` | The block's finished layout and netlists, written by `lunarschem-cli hdl layout` |
-| `designs/pwm.lsym` | The block's symbol, made from the Verilog and the finished layout |
-| `designs/pwm_driver.lsch` | The chip's schematic |
-| `tb/tb_pwm_driver.lsch` | The mixed testbench of the chip |
-| `layout/pwm_driver.gds` | The chip's layout |
+| **Level** | Try [pwm-controller](../pwm-controller/) first |
+| **You need** | LunarSchem, ngspice, [Icarus Verilog](https://github.com/steveicarus/iverilog) and the SKY130 PDK ([how to install](../README.md#what-you-need)) |
+| **You learn** | How digital code and transistors end up on the same chip |
+| **Time to run** | A few seconds |
 
-## From Verilog to a chip
+## The idea in one minute
 
-Every step works in the LunarSchem app too, with this folder open as a workspace. The commands are
-run in this folder, with `$PDK_ROOT` pointing at the folder that holds `sky130A`.
+The digital block dims an LED by blinking it very fast (**PWM**). A 4-bit number called `duty` says for how many of
+every 16 clock ticks the output is on. A logic gate is too weak to drive much, so four transistors behind it make
+the signal stronger.
 
-### 1. Test the Verilog
+## Run it
 
-    lunarschem-cli hdl test
+1. In LunarSchem, choose **Open Workspace...** and pick this folder, `pwm-led-driver`.
+2. Open `tb/tb_pwm_driver.lsch`. The chip is the block `X1`.
+3. Press **Run** (or F5). Icarus Verilog runs the digital part and ngspice the transistors, together.
+4. Right-click `X1` and choose **Descend into Subcircuit** to look inside, as in the picture.
 
-In the app: open `rtl/pwm.v`, then **Run All** under **Tests** in the Digital panel. **Schematic** above
-the text draws the block as registers and operators, which is a quick way to see whether the
-Verilog says what was meant:
+## What you should see
 
-![The schematic drawn from pwm.v](results/drawn-from-source.png)
+- `v(clk)` is the clock, one tick every 20 ns.
+- `v(led)` is the output. Here `duty` is 5, so it is on for 5 of every 16 ticks: 100 ns on, 220 ns off.
 
-### 2. Make the block's layout
+![The clock and the LED signal](results/waveform.png)
 
-    lunarschem-cli hdl layout
+## How it works
 
-LibreLane does the work, with Yosys for the synthesis and OpenROAD for placing and routing. It takes
-about a minute. The settings are in `lunarschem.toml`: the top module, the clock port and a clock
-period of 20 ns.
-
-| Result | |
+| Part | Job |
 | :--- | :--- |
-| Size | 70 µm × 70 µm |
-| Standard cells | 86, with 609 µm² |
-| Setup slack at 50 MHz | 14.1 ns |
-| Hold slack | 0.11 ns |
-| Routing, DRC (Magic and KLayout), LVS and antenna errors | 0 |
+| U1 | The digital block `pwm`. Its behaviour comes from the Verilog file `rtl/pwm.v` |
+| M1, M2 | A small inverter |
+| M3, M4 | A second inverter, six times wider, that drives the output |
 
-In the app: **Make Layout** in the Digital panel.
+Two inverters in a row give back the same signal, only stronger. The output can drive a small on-chip load of
+200 fF. A real LED needs far more current, from a power transistor after this stage.
 
-### 3. Make its symbol
+## The journey, step by step
 
-    lunarschem-cli hdl symbol --module pwm --out designs/pwm.lsym --force
+Every step also works from a terminal, in this folder. The results of the last two steps are already here, so you
+can skip any of them.
 
-Because the layout exists, the symbol has the supply pins `VPWR` and `VGND` as well. In the app:
-**Make Symbol**. The symbol is then placed and wired like any other part.
+**1. Test the Verilog.** Open `rtl/pwm.v` and press **Run** above the text. The waveforms open, and the **Digital**
+panel below them has **Run All** next to **Tests**. Or, in a terminal:
 
-### 4. Simulate the chip
+```sh
+lunarschem-cli hdl test
+```
 
-    lunarschem-cli test
+**2. See what you wrote.** Press **Schematic** above the Verilog text. LunarSchem draws the code as registers and
+operators. This step needs [Yosys](https://github.com/YosysHQ/oss-cad-suite-build):
 
-ngspice simulates the transistors and Icarus Verilog runs `pwm.v`, in one run on one time axis. With
-`duty` = 5, `led` must be high for 5/16 = 0.3125 of the time:
+![The schematic that LunarSchem draws from the Verilog](results/drawn-from-source.png)
 
-![Clock and led](results/waveform.png)
+**3. Simulate the chip.** Press **Run** as above, or check it at all seven corners:
 
-| Quantity | Limit | Typical (tt) | Over all corners |
+```sh
+lunarschem-cli test
+```
+
+**4. Make the digital layout.** Press **Make Layout** in the Digital panel, or:
+
+```sh
+lunarschem-cli hdl layout
+```
+
+This step needs [LibreLane](https://librelane.readthedocs.io). It picks 86 standard cells that behave like the
+Verilog, places them and draws the wires.
+
+**5. Put the chip together.** `layout/pwm_driver.gds` holds the digital block and the four transistors, wired up:
+
+![The layout of the chip in LunarSchem: the digital block, and the four transistors at the lower left](results/layout.png)
+
+```sh
+lunarschem-cli drc layout/pwm_driver.gds --tool magic      # are the drawing rules kept?
+lunarschem-cli lvs layout/pwm_driver.gds designs/pwm_driver.lsch --lib designs --lib $PDK_ROOT/sky130A/libs.tech/xschem
+```
+
+The second command checks that the layout matches the schematic. These need Magic and Netgen.
+
+## Try this
+
+Change the brightness:
+
+1. In the testbench, double-click the label `0,VPWR,0,VPWR` at the `duty` input. It is the number 5 in binary,
+   0101, with `VPWR` for 1. Change it to `VPWR,0,VPWR,0`, which is 1010, or 10.
+2. Press **Run**.
+
+`v(led)` is now on for 10 of 16 ticks, twice as long. Undo the change when you are done.
+
+## Results
+
+Checked at seven **corners**: slow, typical and fast transistors, hot and cold, with a low and a high supply.
+
+| What | Goal | Typical | Over the corners |
 | :--- | :---: | :---: | :---: |
-| Average of `led` / supply | 0.307 to 0.318 | 0.3125 | 0.3124 to 0.3126 |
-| Period | 319 to 321 ns | 320 ns | 320 ns |
-| Rise time, 10 % to 90 % | ≤ 500 ps | 195 ps | 136 to 372 ps |
-| Fall time, 90 % to 10 % | ≤ 500 ps | 138 ps | 97 to 226 ps |
+| Share of time `led` is on (5/16 = 0.3125) | 0.307 to 0.318 | 0.3125 | 0.3124 to 0.3126 |
+| Length of one PWM period | 319 to 321 ns | 320 ns | 320 ns |
+| Time to switch on | at most 500 ps | 195 ps | 136 to 372 ps |
+| Time to switch off | at most 500 ps | 138 ps | 97 to 226 ps |
 
-The corners are the seven in `lunarschem.toml`. They change the transistors of the driver. The
-Verilog has no delays, so the block's own delay is not in these numbers; its timing is what step 2
-checked.
+The layout keeps every drawing rule and matches the schematic.
 
-### 5. Draw the chip's layout
+## What is in this folder
 
-![The chip: the block above, the output stage at the lower left](results/layout.png)
-
-In the app: open `designs/pwm_driver.lsch`, choose **New Layout**, then **Place Missing Devices**. That
-places the block's finished layout and the four transistors, and shows the wires that are still
-missing. The rest is wiring and the pin labels.
-
-    lunarschem-cli drc layout/pwm_driver.gds --tool magic
-    lunarschem-cli drc layout/pwm_driver.gds --tool klayout
-    lunarschem-cli lvs layout/pwm_driver.gds designs/pwm_driver.lsch --lib designs --lib $PDK_ROOT/sky130A/libs.tech/xschem
-
-| Check | Result |
+| Folder | What it holds |
 | :--- | :--- |
-| DRC, Magic | clean |
-| DRC, KLayout | clean |
-| LVS, Netgen | match: 5 devices, 11 nets, and the 86 cells inside the block |
+| `rtl/` | The Verilog |
+| `test/` | Its test |
+| `tb/` | The testbench of the whole chip: open it and press Run |
+| `designs/` | The chip's schematic, and the symbol of the digital block |
+| `layout/` | The chip drawings. `layout/pwm/` is what step 4 makes |
+| `results/` | The pictures shown here |
 
-LVS compares the inside of the block too, against the netlist in `layout/pwm/pwm.spice`. KLayout's LVS
-is not used here: it leaves out cells without devices, such as fill and well taps, so it reports a
-difference for every chip with a finished digital block in it.
+## Go deeper
 
-## What this example does not cover
-
-- The chip has no pads, and the block's clock comes from the testbench.
-- The wiring of the chip was not extracted; the simulation is of the schematic.
+- [DESIGN.md](DESIGN.md) has the numbers of every step, how the symbol is made, and what is not covered.
+- Next example: [buck-converter](../buck-converter/), a complete power converter and the largest design here.
