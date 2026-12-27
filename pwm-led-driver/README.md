@@ -3,6 +3,8 @@
 This example takes you through the whole journey. You start with a few lines of **Verilog**, turn them into a real
 **chip layout**, put the result in a schematic next to transistors, and simulate both together.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![The chip in LunarSchem after a run: the Verilog block and its transistor driver above, clock and LED signal below](results/lunarschem-window.png)
 
 | | |
@@ -122,5 +124,4 @@ The layout keeps every drawing rule and matches the schematic.
 
 ## Go deeper
 
-- [DESIGN.md](DESIGN.md) has the numbers of every step, how the symbol is made, and what is not covered.
 - Next example: [buck-converter](../buck-converter/), a complete power converter and the largest design here.

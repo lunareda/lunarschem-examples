@@ -4,6 +4,8 @@ An operational amplifier (op-amp) is the most used building block in analog elec
 is made of seven transistors, one resistor and one capacitor. Here it is wired as a **buffer**: the
 output copies the input, but can drive a load that the input could not.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![The op-amp in LunarSchem after a run: the circuit above, the input step and the output that follows it below](results/lunarschem-window.png)
 
 | | |
@@ -111,6 +113,5 @@ These need KLayout, Magic and Netgen. The [design notes](DESIGN.md#layout) have 
 
 ## Go deeper
 
-- [DESIGN.md](DESIGN.md) tells the whole design story: every size, every formula, and what is not covered.
 - Next example: [ldo-regulator](../ldo-regulator/), which uses an amplifier like this one to hold a supply
   voltage steady.

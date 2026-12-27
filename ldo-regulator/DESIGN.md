@@ -250,7 +250,7 @@ same output voltage as the schematic at tt.
   sources and resistors), the 0 V probe VPROBE, the loop-break inductor, capacitor and
   sign-inverting source of the loop-gain testbenches, the slow servo and the 13 pF load of the
   amplifier's AC testbench.
-- COUT (1 µF) is drawn in `designs/ldo.lsch`, as in the reference drawing, but it is an
+- COUT (1 µF) is drawn in `designs/ldo.lsch`, but it is an
   off-chip part and an ideal capacitor. The closed-loop testbenches use it without ESR (the worst
   case for stability); the loop-gain testbenches use 10 mΩ, the low end of the 10 mΩ to 50 mΩ
   range. Its zero (16 MHz at 10 mΩ, 3.2 MHz at 50 mΩ) lies above the loop's unity-gain

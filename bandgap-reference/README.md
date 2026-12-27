@@ -4,6 +4,8 @@ Almost everything in electronics changes with temperature. This circuit makes a 
 the same: **1.18 V**, whether the chip is at −40 °C or at 125 °C. Nearly every chip has one, because
 other circuits need something fixed to measure against.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![The bandgap reference in LunarSchem after a run: the circuit above, the voltages over temperature below](results/lunarschem-window.png)
 
 | | |
@@ -111,5 +113,4 @@ These need KLayout, Magic and Netgen. The [design notes](DESIGN.md#layout) have 
 
 ## Go deeper
 
-- [DESIGN.md](DESIGN.md) tells the whole design story: every size, every formula, and what is not covered.
 - Next example: [pwm-led-driver](../pwm-led-driver/), which starts as Verilog and ends as a chip layout.

@@ -174,7 +174,7 @@ the input common mode comes from a PNP at the core current.
   substrate, so base and collector both go to ground.
 * **Start-up.** RS = 600 kΩ pulls st up (3 µA); MS1 (1 / 1) and MS2 (1 / 0.5) are small NMOS.
 * **Compensation.** None is added. The dominant pole is at vg: A1's output resistance times the
-  gates of M1 to M3 and M7. The loop gain is 72 dB, the unity-gain frequency 0.79 MHz and the
+  gates of M1 to M3 and M7. The loop gain is 71 dB, the unity-gain frequency 0.79 MHz and the
   phase margin 54° at tt (`tb/tb_bandgap_loop.lsch`); the next poles are at the mirror node d1
   of A1 and at nodes a and b.
 
@@ -227,10 +227,10 @@ once per process corner: tt, sf and fs at 1.8 V, ss at 1.62 V (the `ss_hot` corn
 | Supply current | ≤ 50 µA | 26.2 µA | 20.6 to 33.7 µA | pass |
 | Start-up circuit released (v(st)) | ≤ 0.1 V | 0.0227 V | 0.0145 to 0.0379 V | pass |
 | Start-up, 1 µs supply ramp: final vref (no zero-current state) | ≥ 1.15 V | 1.18 V | 1.17 to 1.18 V | pass |
-| Start-up, 1 µs supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 3.44e-07 % | 8.49e-08 to 7.05e-07 % | pass |
+| Start-up, 1 µs supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 1.05e-06 % | 2.78e-07 to 1.05e-06 % | pass |
 | Start-up, 1 ms supply ramp: final vref (no zero-current state) | ≥ 1.15 V | 1.18 V | 1.17 to 1.18 V | pass |
-| Start-up, 1 ms supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 1.52e-06 % | 1.52e-06 to 4.64e-06 % | pass |
-| Loop gain at DC | ≥ 50 dB | 72.3 dB | 60.4 to 73 dB | pass |
+| Start-up, 1 ms supply ramp: vref within 1 % from 20 µs after the ramp | ≤ 1 % | 2.4e-06 % | 2.26e-06 to 5.6e-06 % | pass |
+| Loop gain at DC | ≥ 50 dB | 71.4 dB | 62.5 to 72.5 dB | pass |
 | Loop phase margin | ≥ 45 ° | 53.9 ° | 53.3 to 55.6 ° | pass |
 | Error amplifier: DC gain | ≥ 60 dB | 75.1 dB | 67.2 to 76.4 dB | pass |
 | Error amplifier: unity-gain frequency (core gates as load) | ≥ 0.5 MHz | 0.96 MHz | 0.669 to 1.29 MHz | pass |

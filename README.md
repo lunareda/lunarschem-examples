@@ -53,8 +53,8 @@ They are in a good order to go through. All of them pass every check.
 | SKY130 PDK | Every example but `pwm-controller` | [macOS](https://docs.lunareda.org/toolchains/macos/#a-pdk) · [Windows](https://docs.lunareda.org/toolchains/windows/#a-pdk) · [Linux](https://docs.lunareda.org/toolchains/linux/#a-pdk) |
 | Icarus Verilog (on Ubuntu, add Verilator for `pwm-led-driver`) | `pwm-controller` and `pwm-led-driver` | [macOS](https://docs.lunareda.org/toolchains/macos/#verilog-and-vhdl) · [Windows](https://docs.lunareda.org/toolchains/windows/#verilog-and-vhdl) · [Linux](https://docs.lunareda.org/toolchains/linux/#verilog-and-vhdl) |
 | KLayout, Magic, Netgen | Checking the layouts | [macOS](https://docs.lunareda.org/toolchains/macos/#layout-tools) · [Windows](https://docs.lunareda.org/toolchains/windows/#layout-tools) · [Linux](https://docs.lunareda.org/toolchains/linux/#layout-tools) |
-| Yosys | Optional: drawing the Verilog of `pwm-led-driver` as a schematic | [macOS](https://docs.lunareda.org/toolchains/macos/#yosys) · [Linux](https://docs.lunareda.org/toolchains/linux/#yosys) |
-| LibreLane | Optional: making the digital layout of `pwm-led-driver` again | [macOS](https://docs.lunareda.org/toolchains/macos/#librelane) · [Linux](https://docs.lunareda.org/toolchains/linux/#librelane) |
+| Yosys | Optional: drawing the Verilog of `pwm-led-driver` as a schematic | [macOS](https://docs.lunareda.org/toolchains/macos/#yosys) · [Windows](https://docs.lunareda.org/toolchains/windows/#yosys) · [Linux](https://docs.lunareda.org/toolchains/linux/#yosys) |
+| LibreLane | Optional: making the digital layout of `pwm-led-driver` again | [macOS](https://docs.lunareda.org/toolchains/macos/#librelane) · [Windows](https://docs.lunareda.org/toolchains/windows/#librelane) · [Linux](https://docs.lunareda.org/toolchains/linux/#librelane) |
 
 `lunarschem-cli doctor` tells you which of these it finds. If it misses one, see
 [how LunarSchem finds tools](https://docs.lunareda.org/toolchains/finding-tools/).
@@ -73,7 +73,7 @@ New to LunarSchem? [Your first schematic](https://docs.lunareda.org/start/first-
 
 - **README.md** explains the circuit for newcomers. Start there.
 - **DESIGN.md** is the full engineering story: how every part got its size, with the formulas, the measurements and the limits
-  of the design. `pwm-controller` is small enough to do without one.
+  of the design.
 - **results.md** lists every number that was checked, at every corner. The two PWM examples keep theirs in the README.
 
 A **corner** is one combination of slow or fast transistors, temperature and supply voltage. Real chips differ from each

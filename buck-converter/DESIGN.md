@@ -65,8 +65,8 @@ Inductor and capacitor at 5 V in, 1.8 V out (duty cycle D = 0.36), 1 MHz:
 - LC resonance f0 = 1/(2π√(LC)) = 15.6 kHz; ESR zero 1/(2π·ESR·C) = 680 kHz.
 
 The inductor (`designs/inductor.lsch`: 2.2 µH with 30 mΩ winding resistance) and the capacitor
-(`designs/capacitor.lsch`: 47 µF with 5 mΩ ESR) are drawn with their own symbols so the top
-schematic matches the reference drawing. They and `RLOAD` are ideal elements.
+(`designs/capacitor.lsch`: 47 µF with 5 mΩ ESR) are drawn with their own symbols, so the top
+schematic shows the whole converter. They and `RLOAD` are ideal elements.
 
 ### 1. Device characterization (`char/`)
 
@@ -202,8 +202,8 @@ load-step response below agrees: a single dip and a recovery without ringing.
 
 ### 8. Full circuit
 
-`designs/buck.lsch` connects MP, MN, L1, COUT, RLOAD, R1, R2 and the controller exactly as in
-the reference drawing. The closed-loop benches start near steady state: `.ic` holds `vout` at
+`designs/buck.lsch` connects MP, MN, L1, COUT, RLOAD, R1, R2 and the controller, as in
+the first picture above. The closed-loop benches start near steady state: `.ic` holds `vout` at
 1.8 V, the gates off and `vc` at its steady value while the operating point is computed, and
 sets the switch node 30 mΩ × (valley current) above `vout`, which starts the inductor at the
 valley of its ripple. The output starts within a few mV of its final value instead of going
@@ -288,7 +288,7 @@ switches off about 10 ns to 20 ns later with the layout.
 
 | Folder | Files |
 | :--- | :--- |
-| `designs/` | `buck` (top, as in the reference drawing), `pwm_controller`, `compensator`, `error_amp`, `pwm_comparator`, `deadtime`, `nand2_hv`, `nor2_hv`, `gate_driver_hs`, `gate_driver_ls`, and the off-chip `inductor` and `capacitor` models; each a `.lsch` with its `.lsym` |
+| `designs/` | `buck` (top), `pwm_controller`, `compensator`, `error_amp`, `pwm_comparator`, `deadtime`, `nand2_hv`, `nor2_hv`, `gate_driver_hs`, `gate_driver_ls`, and the off-chip `inductor` and `capacitor` models; each a `.lsch` with its `.lsym` |
 | `char/` | `char_ron`, `char_gate_charge`, `char_inverter_delay`, `char_mos_analog`, `char_poly_resistor`, `char_mim_cap` |
 | `tb/` | `tb_error_amp_ac`, `tb_comparator`, `tb_deadtime` (dead-time generator, drivers and switches with a 1 A load current), `tb_power_stage_ol` (open-loop power stage at fixed duty), `tb_loop_gain`, `tb_loop_gain_light`, `tb_buck_steady`, `tb_efficiency`, `tb_light_load`, `tb_load_step`, `tb_startup` |
 | `layout/` | the eight blocks named under Layout (`.gds`) |

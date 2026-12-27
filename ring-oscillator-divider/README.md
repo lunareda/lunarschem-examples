@@ -4,6 +4,8 @@ Every digital chip needs a clock, a signal that ticks. This circuit makes one fr
 **800 million ticks a second**. A flip-flop then divides it by two. It is built from ready-made logic gates,
 called **standard cells**.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![The oscillator in LunarSchem after a run: the ring and the flip-flop above, the clock and the divided clock below](results/lunarschem-window.png)
 
 | | |
@@ -113,5 +115,4 @@ These need KLayout, Magic and Netgen. The [design notes](DESIGN.md#layout) have 
 
 ## Go deeper
 
-- [DESIGN.md](DESIGN.md) tells the whole design story: why seven inverters, how start-up works, and what is not covered.
 - Next example: [two-stage-opamp](../two-stage-opamp/), your first analog circuit.

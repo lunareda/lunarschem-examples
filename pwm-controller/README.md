@@ -4,6 +4,8 @@ Mix any colour on an RGB LED by blinking its red, green and blue parts very fast
 **Verilog only**: no schematic, no transistors, no chip process to install. It is the quickest one
 to run.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![Both tests passed in LunarSchem, with the colour channels in the waveform viewer](results/lunarschem-window.png)
 
 | | |

@@ -4,6 +4,8 @@ A buck converter steps a voltage down and wastes almost nothing on the way: here
 1 A, with about **96 %** of the energy reaching the load. A linear regulator doing the same job would
 turn almost two thirds of it into heat. Buck converters feed the processors in phones and laptops.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![The converter in LunarSchem after a run: the circuit above, the switching waveforms below](results/lunarschem-window.png)
 
 | | |
@@ -117,7 +119,3 @@ block and the one known message.
 | `char/` | Measurements of single devices, used to choose the sizes |
 | `layout/` | The chip drawings |
 | `results/` | The pictures shown here |
-
-## Go deeper
-
-- [DESIGN.md](DESIGN.md) tells the whole design story: every size, every formula, and what is not covered.

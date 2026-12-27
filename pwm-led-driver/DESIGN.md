@@ -91,9 +91,9 @@ checked.
 
 ![The chip: the block above, the output stage at the lower left](results/layout.png)
 
-In the app: open `designs/pwm_driver.lsch`, choose **New Layout**, then **Place Missing Devices**. That
-places the block's finished layout and the four transistors, and shows the wires that are still
-missing. The rest is wiring and the pin labels.
+In the app: open `designs/pwm_driver.lsch`, choose **File > New Layout**, turn on **Schematic** and press
+**Place missing devices**. That places the block's finished layout and the four transistors, and shows the
+wires that are still missing. The rest is wiring and the pin labels.
 
     lunarschem-cli drc layout/pwm_driver.gds --tool magic
     lunarschem-cli drc layout/pwm_driver.gds --tool klayout

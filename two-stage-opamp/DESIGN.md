@@ -240,7 +240,7 @@ runs lie on top of each other up to about 100 MHz, past the unity-gain frequency
 | Folder | Files |
 | :--- | :--- |
 | `char/` | `char_nfet_gmid`, `char_pfet_gmid` (gm/Id, gm·ro, Id/W), `char_nfet_output`, `char_pfet_output` (output curves), `char_passives` (RZ and CC) |
-| `designs/` | `bias` (MB), `ota5t` (5T OTA buffer), `opamp` (two-stage op-amp, ports vin, vinn, vout, vbias), `opamp_buffer` (the same op-amp as a unity-gain buffer with CL, drawn like the reference); each with a `.lsym` symbol |
+| `designs/` | `bias` (MB), `ota5t` (5T OTA buffer), `opamp` (two-stage op-amp, ports vin, vinn, vout, vbias), `opamp_buffer` (the same op-amp as a unity-gain buffer with CL drawn in); each with a `.lsym` symbol |
 | `tb/` | `tb_bias`, `tb_ota5t_buffer`, `tb_ota5t_dc`, `tb_opamp_ac`, `tb_opamp_icmr`, `tb_opamp_swing`, `tb_opamp_cmrr`, `tb_opamp_psrr`, `tb_opamp_step`, `tb_opamp_dc`, `tb_opamp_buffer_step` |
 | `layout/` | `bias`, `ota5t`, `opamp`, `opamp_buffer` (`.gds`) |
 | `results/` | the pictures of the LunarSchem window in this file and the README |

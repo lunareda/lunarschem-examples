@@ -4,6 +4,8 @@ Batteries and power rails are not steady: they sag, drift and carry noise. A reg
 rough input and makes a clean, fixed supply from it. This one turns anything from 2.2 V to 3.6 V into
 **1.8 V**, for loads up to 50 mA. Every phone holds dozens of them.
 
+Full design details: [DESIGN.md](DESIGN.md).
+
 ![The regulator in LunarSchem after a run: the circuit above, the output voltage below](results/lunarschem-window.png)
 
 | | |
@@ -114,6 +116,5 @@ These need Magic and Netgen, and take a few minutes because the pass transistor 
 
 ## Go deeper
 
-- [DESIGN.md](DESIGN.md) tells the whole design story: every size, every formula, and what is not covered.
 - Next example: [bandgap-reference](../bandgap-reference/), which makes the kind of fixed voltage that this
   regulator compares with.
