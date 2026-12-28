@@ -1,0 +1,24 @@
+# A 4-to-1 multiplexer in Verilog, simulated together with a schematic. It needs no PDK.
+
+[workspace]
+schema = 1
+
+[project]
+name = "mux4x1"
+
+[libraries]
+search_paths = ["designs"]
+
+[digital]
+sources = ["rtl/*.v", "test/*.v"]
+default_testbench = "tb_mux4x1"
+
+# `lunarschem-cli test`: `y` follows each input in turn.
+[testbenches.mux]
+file = "tb/tb_mux4x1_mixed.lsch"
+
+[testbenches.mux.limits]
+y_d0 = { max = 0.01 }
+y_d1 = { min = 1.79, max = 1.81 }
+y_d2_period = { min = "9.99n", max = "10.01n" }
+y_d3_period = { min = "19.99n", max = "20.01n" }

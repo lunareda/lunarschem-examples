@@ -10,6 +10,7 @@ members = [
   "buck-converter",
   "ldo-regulator",
   "ring-oscillator-divider",
+  "mux4x1",
   "pwm-led-driver",
 ]
 

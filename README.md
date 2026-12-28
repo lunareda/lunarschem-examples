@@ -4,7 +4,7 @@
 
 # LunarSchem examples
 
-**Seven chip designs to open, run and take apart.**
+**Eight designs to open, run and take apart.**
 
 Analog, digital and mixed-signal circuits on the open SkyWater SKY130 process, made in
 [LunarSchem](https://github.com/lunareda/lunarschem) and simulated with ngspice.
@@ -28,18 +28,19 @@ They are in a good order to go through. All of them pass every check.
 | | Example | What it does | Level |
 | :---: | :--- | :--- | :--- |
 | 1 | [pwm-controller](pwm-controller/) | Mixes colours on an RGB LED. Verilog only, and the quickest to run | Beginner |
-| 2 | [ring-oscillator-divider](ring-oscillator-divider/) | Makes a clock of 0.8 GHz from a loop of inverters, and divides it by two | Beginner |
-| 3 | [two-stage-opamp](two-stage-opamp/) | An amplifier: 77 dB of gain at 130 µA | First analog circuit |
-| 4 | [ldo-regulator](ldo-regulator/) | Makes a steady 1.8 V from a supply that is not steady, up to 50 mA | Analog |
-| 5 | [bandgap-reference](bandgap-reference/) | Makes 1.18 V that hardly changes between −40 °C and 125 °C | Analog |
-| 6 | [pwm-led-driver](pwm-led-driver/) | Goes from Verilog all the way to a chip layout, with transistors beside it | Mixed |
-| 7 | [buck-converter](buck-converter/) | Steps 5 V down to 1.8 V at 1 A with 96 % efficiency, with a complete controller | Large |
+| 2 | [mux4x1](mux4x1/) | Picks one of four signals: a Verilog block inside a schematic, run together with it | Beginner |
+| 3 | [ring-oscillator-divider](ring-oscillator-divider/) | Makes a clock of 0.8 GHz from a loop of inverters, and divides it by two | Beginner |
+| 4 | [two-stage-opamp](two-stage-opamp/) | An amplifier: 77 dB of gain at 130 µA | First analog circuit |
+| 5 | [ldo-regulator](ldo-regulator/) | Makes a steady 1.8 V from a supply that is not steady, up to 50 mA | Analog |
+| 6 | [bandgap-reference](bandgap-reference/) | Makes 1.18 V that hardly changes between −40 °C and 125 °C | Analog |
+| 7 | [pwm-led-driver](pwm-led-driver/) | Goes from Verilog all the way to a chip layout, with transistors beside it | Mixed |
+| 8 | [buck-converter](buck-converter/) | Steps 5 V down to 1.8 V at 1 A with 96 % efficiency, with a complete controller | Large |
 
 ## What you need
 
 1. **LunarSchem.** [Install it](https://docs.lunareda.org/install/) on macOS, Windows or Linux. It comes with ngspice, the simulator.
-2. **The SKY130 PDK**, the files that describe the chip process. Every example but `pwm-controller` needs it. The steps for
-   your system are in the table below; give `ciel` this version, the one the examples were checked with:
+2. **The SKY130 PDK**, the files that describe the chip process. Every example but `pwm-controller` and `mux4x1` needs it. The
+   steps for your system are in the table below; give `ciel` this version, the one the examples were checked with:
 
    ```sh
    ciel enable --pdk-family sky130 354ca965b3ea7bc881dc849e27f00d1e1d7a2376
@@ -50,8 +51,9 @@ They are in a good order to go through. All of them pass every check.
 
 | Tool | What the examples use it for | Install steps |
 | :--- | :--- | :--- |
-| SKY130 PDK | Every example but `pwm-controller` | [macOS](https://docs.lunareda.org/toolchains/macos/#a-pdk) · [Windows](https://docs.lunareda.org/toolchains/windows/#a-pdk) · [Linux](https://docs.lunareda.org/toolchains/linux/#a-pdk) |
-| Icarus Verilog (on Ubuntu, add Verilator for `pwm-led-driver`) | `pwm-controller` and `pwm-led-driver` | [macOS](https://docs.lunareda.org/toolchains/macos/#verilog-and-vhdl) · [Windows](https://docs.lunareda.org/toolchains/windows/#verilog-and-vhdl) · [Linux](https://docs.lunareda.org/toolchains/linux/#verilog-and-vhdl) |
+| SKY130 PDK | Every example but `pwm-controller` and `mux4x1` | [macOS](https://docs.lunareda.org/toolchains/macos/#a-pdk) · [Windows](https://docs.lunareda.org/toolchains/windows/#a-pdk) · [Linux](https://docs.lunareda.org/toolchains/linux/#a-pdk) |
+| Icarus Verilog | The Verilog tests of `pwm-controller`, `mux4x1` and `pwm-led-driver` | [macOS](https://docs.lunareda.org/toolchains/macos/#verilog-and-vhdl) · [Windows](https://docs.lunareda.org/toolchains/windows/#verilog-and-vhdl) · [Linux](https://docs.lunareda.org/toolchains/linux/#verilog-and-vhdl) |
+| Verilator | Running a Verilog block inside a schematic: `mux4x1` and `pwm-led-driver`. An Icarus built with its library `libvvp` does it too | [macOS](https://docs.lunareda.org/toolchains/macos/#verilog-and-vhdl) · [Windows](https://docs.lunareda.org/toolchains/windows/#verilog-and-vhdl) · [Linux](https://docs.lunareda.org/toolchains/linux/#verilog-and-vhdl) |
 | KLayout, Magic, Netgen | Checking the layouts | [macOS](https://docs.lunareda.org/toolchains/macos/#layout-tools) · [Windows](https://docs.lunareda.org/toolchains/windows/#layout-tools) · [Linux](https://docs.lunareda.org/toolchains/linux/#layout-tools) |
 | Yosys | Optional: drawing the Verilog of `pwm-led-driver` as a schematic | [macOS](https://docs.lunareda.org/toolchains/macos/#yosys) · [Windows](https://docs.lunareda.org/toolchains/windows/#yosys) · [Linux](https://docs.lunareda.org/toolchains/linux/#yosys) |
 | LibreLane | Optional: making the digital layout of `pwm-led-driver` again | [macOS](https://docs.lunareda.org/toolchains/macos/#librelane) · [Windows](https://docs.lunareda.org/toolchains/windows/#librelane) · [Linux](https://docs.lunareda.org/toolchains/linux/#librelane) |
@@ -74,10 +76,11 @@ New to LunarSchem? [Your first schematic](https://docs.lunareda.org/start/first-
 - **README.md** explains the circuit for newcomers. Start there.
 - **DESIGN.md** is the full engineering story: how every part got its size, with the formulas, the measurements and the limits
   of the design.
-- **results.md** lists every number that was checked, at every corner. The two PWM examples keep theirs in the README.
+- **results.md** lists every number that was checked, at every corner. The two PWM examples and `mux4x1` keep theirs in the
+  README or DESIGN.md.
 
 A **corner** is one combination of slow or fast transistors, temperature and supply voltage. Real chips differ from each
-other, so each circuit is checked at seven corners.
+other, so the five analog examples are checked at seven corners.
 
 ## Check every number
 
@@ -93,7 +96,7 @@ an example, `lunarschem-cli test` runs a quicker check.
 
 ## Layouts
 
-Every example except `pwm-controller` has a `layout/` folder with the drawings a chip factory would use (`.gds`). Open one in
+Every example except `pwm-controller` and `mux4x1` has a `layout/` folder with the drawings a chip factory would use (`.gds`). Open one in
 LunarSchem to view it. **Checks** there, or the commands in each README, run the usual three checks:
 
 | Check | What it asks | Tools |
