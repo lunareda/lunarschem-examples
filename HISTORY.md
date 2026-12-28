@@ -38,6 +38,10 @@ CC BY 4.0; the SKY130 cells in some layouts are Apache-2.0 (`LICENSE-SKY130`).
   PDK cells, and new pictures. 28 December: a readme step to press Esc before the double-click
   after a run.
 
+### 28 December: a smaller mixed example
+
+- `mux4x1`, a 4-to-1 multiplexer in Verilog as a block of a schematic. It needs no PDK.
+
 ## Before the public start
 
 The history was tidied before the repository went public. Branches, tags, dates and commit
@@ -46,4 +50,4 @@ public repository.
 
 ## State at the public start (28 December 2026)
 
-- Seven example workspaces for LunarSchem 0.1.0.
+- Seven example workspaces, and `mux4x1` as the eighth right after, for LunarSchem 0.1.0.
