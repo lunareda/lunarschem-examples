@@ -80,7 +80,7 @@ New to LunarSchem? [Your first schematic](https://docs.lunareda.org/start/first-
   README or DESIGN.md.
 
 A **corner** is one combination of slow or fast transistors, temperature and supply voltage. Real chips differ from each
-other, so each circuit is checked at seven corners.
+other, so the five analog examples are checked at seven corners.
 
 ## Check every number
 
