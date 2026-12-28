@@ -92,8 +92,9 @@ The second command checks that the layout matches the schematic. These need Magi
 
 Change the brightness:
 
-1. In the testbench, double-click the label `0,VPWR,0,VPWR` at the `duty` input. It is the number 5 in binary,
-   0101, with `VPWR` for 1. Change it to `VPWR,0,VPWR,0`, which is 1010, or 10.
+1. In the testbench, press **Esc** to stop probing, then double-click the label `0,VPWR,0,VPWR` at the
+   `duty` input. It is the number 5 in binary, 0101, with `VPWR` for 1. Change it to `VPWR,0,VPWR,0`, which
+   is 1010, or 10.
 2. Press **Run**.
 
 `v(led)` is now on for 10 of 16 ticks, twice as long. Undo the change when you are done.

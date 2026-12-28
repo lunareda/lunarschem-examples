@@ -55,7 +55,8 @@ load, hence the name *low-dropout*.
 
 Give the regulator too small an output capacitor:
 
-1. Inside `X1`, double-click `COUT` and change its `value` from `1u` to `100n`, a tenth.
+1. Inside `X1`, press **Esc** to stop probing, then double-click `COUT` and change its `value` from `1u` to
+   `100n`, a tenth.
 2. Go back up to the testbench (the arrow next to **Path**) and press **Run**.
 
 The first dip is now twice as deep, 20 mV, and then the output keeps swinging instead of settling. The loop

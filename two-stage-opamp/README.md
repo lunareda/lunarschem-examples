@@ -52,8 +52,8 @@ If `vout` is lower than `vin`, the input pair notices, M6 pushes more current in
 
 Make the compensation capacitor too small and watch the op-amp ring:
 
-1. Inside `X1`, double-click the capacitor `CC` and change both `W` and `L` from 22 to 11. It is now
-   a quarter of its size.
+1. Inside `X1`, press **Esc** to stop probing, then double-click the capacitor `CC` and change both `W` and
+   `L` from 22 to 11. It is now a quarter of its size.
 2. Go back up to the testbench (the arrow next to **Path**) and press **Run**.
 
 The output now shoots past the target by about half of the step and swings before it settles, after

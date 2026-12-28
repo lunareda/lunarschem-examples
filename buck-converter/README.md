@@ -61,7 +61,8 @@ switches are never on together (the **dead time**), and two drivers for the larg
 
 Halve the load:
 
-1. In the testbench, double-click the `SPICE` block and change `rload=1.8` to `rload=3.6`.
+1. In the testbench, press **Esc** to stop probing, then double-click the `SPICE` block and change
+   `rload=1.8` to `rload=3.6`.
 2. Press **Run**.
 
 The inductor current moves down to about half, and the output stays at 1.8 V: the controller has adapted.

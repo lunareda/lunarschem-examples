@@ -52,7 +52,8 @@ what it holds: 0, 1, 0, 1. One full swing of `q` takes two clock ticks, and that
 
 Lower the supply voltage:
 
-1. In the testbench, double-click the `SPICE` block and change `supply=1.8` to `supply=1.5`.
+1. In the testbench, press **Esc** to stop probing, then double-click the `SPICE` block and change
+   `supply=1.8` to `supply=1.5`.
 2. Press **Run**.
 
 The clock slows down from 809 MHz to 563 MHz, because the inverters have less voltage to push with. `q` still

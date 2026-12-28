@@ -58,7 +58,8 @@ The ratio of R2 to R1 decides how much of the rising part is added.
 
 Spoil the balance and see the output tilt:
 
-1. Inside `X1`, double-click the resistor `R2` and change its length `L` from 192.5 to 170.
+1. Inside `X1`, press **Esc** to stop probing, then double-click the resistor `R2` and change its length `L`
+   from 192.5 to 170.
 2. Go back up to the testbench (the arrow next to **Path**) and press **Run**.
 
 There is now too little of the rising part. `v(vref)` drops to 1.13 V at room temperature and falls by
