@@ -4,7 +4,7 @@
 
 # LunarSchem examples
 
-**Eight designs to open, run and take apart.**
+**Nine designs to open, run and take apart.**
 
 Analog, digital and mixed-signal circuits on the open SkyWater SKY130 process, made in
 [LunarSchem](https://github.com/lunareda/lunarschem) and simulated with ngspice.
@@ -29,12 +29,13 @@ They are in a good order to go through. All of them pass every check.
 | :---: | :--- | :--- | :--- |
 | 1 | [pwm-controller](pwm-controller/) | Mixes colours on an RGB LED. Verilog only, and the quickest to run | Beginner |
 | 2 | [mux4x1](mux4x1/) | Picks one of four signals: a Verilog block inside a schematic, run together with it | Beginner |
-| 3 | [ring-oscillator-divider](ring-oscillator-divider/) | Makes a clock of 0.8 GHz from a loop of inverters, and divides it by two | Beginner |
-| 4 | [two-stage-opamp](two-stage-opamp/) | An amplifier: 77 dB of gain at 130 µA | First analog circuit |
-| 5 | [ldo-regulator](ldo-regulator/) | Makes a steady 1.8 V from a supply that is not steady, up to 50 mA | Analog |
-| 6 | [bandgap-reference](bandgap-reference/) | Makes 1.18 V that hardly changes between −40 °C and 125 °C | Analog |
-| 7 | [pwm-led-driver](pwm-led-driver/) | Goes from Verilog all the way to a chip layout, with transistors beside it | Mixed |
-| 8 | [buck-converter](buck-converter/) | Steps 5 V down to 1.8 V at 1 A with 96 % efficiency, with a complete controller | Large |
+| 3 | [inverter](inverter/) | Turns 0 into 1 with two transistors: from the schematic to a layout, and back into the simulator | Beginner |
+| 4 | [ring-oscillator-divider](ring-oscillator-divider/) | Makes a clock of 0.8 GHz from a loop of inverters, and divides it by two | Beginner |
+| 5 | [two-stage-opamp](two-stage-opamp/) | An amplifier: 77 dB of gain at 130 µA | First analog circuit |
+| 6 | [ldo-regulator](ldo-regulator/) | Makes a steady 1.8 V from a supply that is not steady, up to 50 mA | Analog |
+| 7 | [bandgap-reference](bandgap-reference/) | Makes 1.18 V that hardly changes between −40 °C and 125 °C | Analog |
+| 8 | [pwm-led-driver](pwm-led-driver/) | Goes from Verilog all the way to a chip layout, with transistors beside it | Mixed |
+| 9 | [buck-converter](buck-converter/) | Steps 5 V down to 1.8 V at 1 A with 96 % efficiency, with a complete controller | Large |
 
 ## What you need
 
@@ -80,18 +81,18 @@ New to LunarSchem? [Your first schematic](https://docs.lunareda.org/start/first-
   README or DESIGN.md.
 
 A **corner** is one combination of slow or fast transistors, temperature and supply voltage. Real chips differ from each
-other, so the five analog examples are checked at seven corners.
+other, so the six analog examples are checked at seven corners.
 
 ## Check every number
 
 ```sh
-python3 scripts/verify.py                    # the five analog examples at every corner
+python3 scripts/verify.py                    # the six analog examples at every corner
 python3 scripts/verify.py ldo-regulator      # one example
 python3 scripts/verify.py --corners tt       # typical corner only, much quicker
 ```
 
 `verify.py` turns each testbench into a netlist with `lunarschem-cli`, sets the corner, runs ngspice and compares every
-measured value with the limits in the example's `specs.toml`. All corners of all five examples take an hour or more. Inside
+measured value with the limits in the example's `specs.toml`. All corners of all six examples take an hour or more. Inside
 an example, `lunarschem-cli test` runs a quicker check.
 
 ## Layouts

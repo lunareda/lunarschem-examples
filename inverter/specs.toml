@@ -1,0 +1,52 @@
+# Specification of the inverter. Every spec runs at all seven corners in lunarschem.toml
+# (tt; ss and ff at -40 and 125 °C with the supply 10 % low and high; sf; fs).
+# Checked with: python3 ../scripts/verify.py inverter
+
+[[spec]]
+name = "Output low level"
+testbench = "tb/tb_inverter.lsch"
+measure = "vol"
+unit = "µV"
+scale = 1e6
+max = 1000
+
+[[spec]]
+name = "Output high level, below the supply"
+testbench = "tb/tb_inverter.lsch"
+measure = "vdrop"
+unit = "µV"
+scale = 1e6
+max = 1000
+
+[[spec]]
+name = "Delay, output falling"
+testbench = "tb/tb_inverter.lsch"
+measure = "tphl"
+unit = "ps"
+scale = 1e12
+max = 200
+
+[[spec]]
+name = "Delay, output rising"
+testbench = "tb/tb_inverter.lsch"
+measure = "tplh"
+unit = "ps"
+scale = 1e12
+max = 900
+
+[[spec]]
+name = "Energy of one full cycle, 10 fF load"
+testbench = "tb/tb_inverter.lsch"
+measure = "ecycle"
+unit = "fJ"
+scale = 1e15
+max = 150
+
+[[spec]]
+name = "Input voltage where the output switches, share of the supply"
+testbench = "tb/tb_inverter_dc.lsch"
+measure = "vswitch_rel"
+unit = "%"
+scale = 100
+min = 30
+max = 60

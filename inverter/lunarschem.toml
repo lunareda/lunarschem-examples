@@ -1,0 +1,56 @@
+# LunarSchem workspace: CMOS inverter. Paths for one machine only go in lunarschem.local.toml.
+
+[workspace]
+schema = 1
+
+[project]
+name = "inverter"
+
+[pdk]
+name = "sky130A"
+corner = "tt"
+
+[libraries]
+search_paths = ["designs"]
+
+# Process, supply and temperature corners. `supply` sets `.param supply` in each testbench.
+[corners.tt]
+lib = "tt"
+temperature = 27
+supply = 1.8
+
+[corners.ss_hot]
+lib = "ss"
+temperature = 125
+supply = 1.62
+
+[corners.ss_cold]
+lib = "ss"
+temperature = -40
+supply = 1.62
+
+[corners.ff_hot]
+lib = "ff"
+temperature = 125
+supply = 1.98
+
+[corners.ff_cold]
+lib = "ff"
+temperature = -40
+supply = 1.98
+
+[corners.sf]
+lib = "sf"
+temperature = 27
+supply = 1.8
+
+[corners.fs]
+lib = "fs"
+temperature = 27
+supply = 1.8
+
+# `lunarschem-cli test`: the output must stay within the rails (small overshoot allowed).
+[testbenches.showcase]
+file = "tb/tb_inverter.lsch"
+corners = ["tt", "ss_cold", "ff_cold"]
+limits = { "v(vin)" = { min = -0.1, max = 2.1 }, "v(vout)" = { min = -0.4, max = 2.4 } }

@@ -1,0 +1,125 @@
+{
+  "pass": true,
+  "checks": [
+    {
+      "spec": "Output low level",
+      "unit": "\u00b5V",
+      "limit": "\u2264 1000",
+      "min": 0.00316439,
+      "max": 0.0273444,
+      "typical": 0.0130501,
+      "corners": {
+        "tt": 0.0130501,
+        "ss_hot": 0.0273444,
+        "ss_cold": 0.00433653,
+        "ff_hot": 0.019225,
+        "ff_cold": 0.009251579999999999,
+        "sf": 0.00316439,
+        "fs": 0.00656408
+      },
+      "pass": true,
+      "testbench": "tb/tb_inverter.lsch",
+      "note": ""
+    },
+    {
+      "spec": "Output high level, below the supply",
+      "unit": "\u00b5V",
+      "limit": "\u2264 1000",
+      "min": 0.009065670000000001,
+      "max": 1.19019,
+      "typical": 0.011688800000000001,
+      "corners": {
+        "tt": 0.011688800000000001,
+        "ss_hot": 0.138171,
+        "ss_cold": 0.0116975,
+        "ff_hot": 1.19019,
+        "ff_cold": 0.009065670000000001,
+        "sf": 0.0370097,
+        "fs": 0.011474000000000002
+      },
+      "pass": true,
+      "testbench": "tb/tb_inverter.lsch",
+      "note": ""
+    },
+    {
+      "spec": "Delay, output falling",
+      "unit": "ps",
+      "limit": "\u2264 200",
+      "min": 38.6743,
+      "max": 76.1854,
+      "typical": 53.0017,
+      "corners": {
+        "tt": 53.0017,
+        "ss_hot": 76.1854,
+        "ss_cold": 64.8748,
+        "ff_hot": 45.474799999999995,
+        "ff_cold": 38.6743,
+        "sf": 44.8111,
+        "fs": 62.4159
+      },
+      "pass": true,
+      "testbench": "tb/tb_inverter.lsch",
+      "note": ""
+    },
+    {
+      "spec": "Delay, output rising",
+      "unit": "ps",
+      "limit": "\u2264 900",
+      "min": 120.145,
+      "max": 326.50100000000003,
+      "typical": 177.371,
+      "corners": {
+        "tt": 177.371,
+        "ss_hot": 256.29200000000003,
+        "ss_cold": 326.50100000000003,
+        "ff_hot": 120.145,
+        "ff_cold": 125.36,
+        "sf": 213.979,
+        "fs": 153.17700000000002
+      },
+      "pass": true,
+      "testbench": "tb/tb_inverter.lsch",
+      "note": ""
+    },
+    {
+      "spec": "Energy of one full cycle, 10 fF load",
+      "unit": "fJ",
+      "limit": "\u2264 150",
+      "min": 35.710300000000004,
+      "max": 53.8445,
+      "typical": 44.3982,
+      "corners": {
+        "tt": 44.3982,
+        "ss_hot": 37.120400000000004,
+        "ss_cold": 35.710300000000004,
+        "ff_hot": 53.8445,
+        "ff_cold": 52.2877,
+        "sf": 44.23,
+        "fs": 44.684799999999996
+      },
+      "pass": true,
+      "testbench": "tb/tb_inverter.lsch",
+      "note": ""
+    },
+    {
+      "spec": "Input voltage where the output switches, share of the supply",
+      "unit": "%",
+      "limit": "30 to 60",
+      "min": 35.7508,
+      "max": 44.1258,
+      "typical": 39.9062,
+      "corners": {
+        "tt": 39.9062,
+        "ss_hot": 43.259,
+        "ss_cold": 39.4161,
+        "ff_hot": 39.089400000000005,
+        "ff_cold": 37.396,
+        "sf": 35.7508,
+        "fs": 44.1258
+      },
+      "pass": true,
+      "testbench": "tb/tb_inverter_dc.lsch",
+      "note": ""
+    }
+  ]
+}

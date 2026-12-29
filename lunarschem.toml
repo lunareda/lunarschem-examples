@@ -9,6 +9,7 @@ members = [
   "bandgap-reference",
   "buck-converter",
   "ldo-regulator",
+  "inverter",
   "ring-oscillator-divider",
   "mux4x1",
   "pwm-led-driver",
