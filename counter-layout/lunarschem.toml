@@ -1,0 +1,33 @@
+# LunarSchem workspace: digit counter, simulated from its layout. Paths for one machine only go in lunarschem.local.toml.
+
+[workspace]
+schema = 1
+
+[project]
+name = "counter-layout"
+
+[pdk]
+name = "sky130A"
+corner = "tt"
+
+[libraries]
+search_paths = ["designs"]
+
+[digital]
+sources = ["rtl/*.v", "test/*.v"]
+default_testbench = "tb_digit_counter"
+
+# `lunarschem-cli hdl layout` makes layout/digit_counter/ again.
+[digital.layout]
+top = "digit_counter"
+clock_port = "clk"
+clock_period_ns = 20
+
+[testbenches.count]
+file = "tb/tb_counter.lsch"
+
+[testbenches.count.limits]
+delay = { max = 3e-9 }
+digit0_period = { min = 39.9e-9, max = 40.1e-9 }
+eight = { min = 140e-9, max = 145e-9 }
+carry_width = { min = 19e-9, max = 21e-9 }

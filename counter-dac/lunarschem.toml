@@ -1,0 +1,47 @@
+# LunarSchem workspace: digit counter with a digital-to-analog converter. Paths for one machine only go in lunarschem.local.toml.
+
+[workspace]
+schema = 1
+
+[project]
+name = "counter-dac"
+
+[pdk]
+name = "sky130A"
+corner = "tt"
+
+[libraries]
+search_paths = ["designs"]
+
+[digital]
+sources = ["rtl/*.v", "test/*.v"]
+default_testbench = "tb_digit_counter"
+
+# `lunarschem-cli hdl layout` makes layout/digit_counter/ again.
+[digital.layout]
+top = "digit_counter"
+clock_port = "clk"
+clock_period_ns = 20
+
+[testbenches.ideal]
+file = "tb/tb_dac_ideal.lsch"
+
+[testbenches.ideal.limits]
+v7 = { min = 0.828, max = 0.852 }
+v8 = { min = 0.948, max = 0.972 }
+v9 = { min = 1.068, max = 1.092 }
+
+[testbenches.chip]
+file = "tb/tb_counter_dac.lsch"
+
+[testbenches.chip.limits]
+v0 = { max = 0.01 }
+v1 = { min = 0.108, max = 0.132 }
+v2 = { min = 0.228, max = 0.252 }
+v3 = { min = 0.348, max = 0.372 }
+v4 = { min = 0.468, max = 0.492 }
+v5 = { min = 0.588, max = 0.612 }
+v6 = { min = 0.708, max = 0.732 }
+v7 = { min = 0.828, max = 0.852 }
+v8 = { min = 0.948, max = 0.972 }
+v9 = { min = 1.068, max = 1.092 }
