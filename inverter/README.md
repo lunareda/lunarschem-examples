@@ -118,4 +118,4 @@ The last two need KLayout, Magic and Netgen.
 ## Go deeper
 
 - Draw an inverter yourself: [Your first schematic](https://docs.lunareda.org/start/first-schematic/).
-- Next example: [ring-oscillator-divider](../ring-oscillator-divider/), which makes a clock from a loop of inverters.
+- Next example: [counter-layout](../counter-layout/), which simulates the layout of a Verilog block.

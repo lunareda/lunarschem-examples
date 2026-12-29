@@ -1,0 +1,57 @@
+{
+  "ok": true,
+  "top": "digit_counter",
+  "pdk": "sky130A",
+  "clock": {
+    "port": "clk",
+    "period_ns": 20.0
+  },
+  "utilization": null,
+  "die_um": null,
+  "cells": 114,
+  "cell_area_um2": 735.706,
+  "size_um": [
+    70.0,
+    70.0
+  ],
+  "setup_slack_ns": 9.964765294960175,
+  "hold_slack_ns": 0.1779069442120686,
+  "max_clock_mhz": 294.7889732950398,
+  "power_w": 0.0002066560264211148,
+  "checks": [
+    {
+      "name": "Routing",
+      "count": 0
+    },
+    {
+      "name": "Magic DRC",
+      "count": 0
+    },
+    {
+      "name": "KLayout DRC",
+      "count": 0
+    },
+    {
+      "name": "LVS",
+      "count": 0
+    },
+    {
+      "name": "Antennas",
+      "count": 0
+    }
+  ],
+  "files": {
+    "constraints": "digit_counter.sdc",
+    "def": "digit_counter.def",
+    "gds": "digit_counter.gds",
+    "lef": "digit_counter.lef",
+    "netlist": "digit_counter.nl.v",
+    "powered_netlist": "digit_counter.pnl.v",
+    "spice": "digit_counter.spice"
+  },
+  "diagnostics": [],
+  "problems": [],
+  "stop": null,
+  "duration_ms": 51475,
+  "gds_sha256": "ccc4980b12abd9df583b06e9b0b89e33c692721efe8de34b23a66a2f2de22841"
+}
